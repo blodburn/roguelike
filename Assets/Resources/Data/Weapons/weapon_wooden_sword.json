@@ -1,0 +1,8 @@
+{
+  "weaponId": "weapon_wooden_sword",
+  "weaponName": "Wooden Sword",
+  "minAttack": 6,
+  "maxAttack": 10,
+  "requireLv": 1,
+  "requireStr": 1
+}

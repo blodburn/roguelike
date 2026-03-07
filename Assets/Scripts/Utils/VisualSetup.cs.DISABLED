@@ -1,0 +1,95 @@
+using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
+namespace Utils
+{
+    [ExecuteInEditMode]
+    public class VisualSetup : MonoBehaviour
+    {
+        private void Awake()
+        {
+            ApplyVisuals(); // Recompile Trigger 2
+        }
+
+        private void Update()
+        {
+            // DISABLED: Was overriding user's manual changes
+            // Continuously enforce in Edit Mode to ensure it sticks
+            // if (!Application.isPlaying)
+            // {
+            //     ApplyVisuals();
+            // }
+        }
+
+        private void ApplyVisuals()
+        {
+            // 1. Quarter-View Camera (3D Space with 2D Sprites)
+            Camera cam = Camera.main;
+            if (cam != null)
+            {
+                // Quarter-view uses PERSPECTIVE for depth
+                cam.orthographic = false;
+                cam.fieldOfView = 40f;
+                
+                // FIXED: Use Skybox instead of solid green color
+                cam.clearFlags = CameraClearFlags.Skybox;
+                // cam.backgroundColor = new Color(0.2f, 0.5f, 0.2f); // Green sky - REMOVED
+                
+                // Look down at angle (Diablo/POE style)
+                cam.transform.rotation = Quaternion.Euler(50, 0, 0);
+                
+                // Position above and behind
+                cam.transform.position = new Vector3(0, 8f, -7f);
+            }
+
+            // 2. Fix Ground as 3D Floor Plane
+            GameObject ground = GameObject.Find("Ground");
+            if (ground != null)
+            {
+                var sr = ground.GetComponent<SpriteRenderer>();
+                if (sr)
+                {
+                    sr.color = new Color(0.4f, 0.3f, 0.2f); // Brown ground
+                    sr.sortingOrder = -10;
+                }
+                // 3D floor: large X and Z, rotated to lay flat
+                ground.transform.localScale = new Vector3(500, 1, 500);
+                ground.transform.rotation = Quaternion.Euler(90, 0, 0); // Horizontal floor
+                ground.transform.position = new Vector3(0, 0, 0);
+            }
+
+            // 3. DISABLED: Player sprite handling (now managed manually via Sprite Library tool)
+            /*
+            GameObject player = GameObject.Find("Player");
+            if (player != null)
+            {
+                var sr = player.GetComponent<SpriteRenderer>();
+                if (sr) 
+                {
+                    sr.color = Color.white;
+                }
+            }
+            */
+
+            // 4. Fix Health Bar (Keep dark theme)
+            GameObject bg = GameObject.Find("HealthBar_BG");
+            if (bg != null)
+            {
+                bg.transform.localScale = new Vector3(1.2f, 0.2f, 1f);
+                var sr = bg.GetComponent<SpriteRenderer>();
+                if (sr) sr.color = Color.black;
+            }
+
+            GameObject fill = GameObject.Find("HealthBar_Fill");
+            if (fill != null)
+            {
+                fill.transform.localScale = new Vector3(1.2f, 0.2f, 1f);
+                var sr = fill.GetComponent<SpriteRenderer>();
+                if (sr) sr.color = Color.red;
+                fill.transform.localPosition = new Vector3(0, 0, -0.1f);
+            }
+        }
+    }
+}

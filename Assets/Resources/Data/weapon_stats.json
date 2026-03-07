@@ -1,0 +1,12 @@
+{
+  "entries": [
+    {
+      "weaponId": "weapon_yacha_basic",
+      "weaponName": "Yacha Basic Sword",
+      "minAttack": 12,
+      "maxAttack": 18,
+      "requireLv": 1,
+      "requireStr": 5
+    }
+  ]
+}

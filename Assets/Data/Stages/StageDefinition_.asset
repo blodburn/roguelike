@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70bc53cad64d14b96b7f682fae53cbab, type: 3}
+  m_Name: StageDefinition_
+  m_EditorClassIdentifier: Assembly-CSharp::World.StageDefinition
+  stageId: stage_01
+  displayName: Stage 01
+  mapArchetype: 0
+  mapWidth: 48
+  mapHeight: 48
+  backgroundTexture: {fileID: 2800000, guid: b520bd891a7764fa880f257d24c36e31, type: 3}
+  tilePaletteCatalog: {fileID: 0}
+  objectPrefabCatalog: {fileID: 0}
+  seed: 0
+  activeRadius: 20
+  keepRadius: 28
+  tileSize: 1
+  floorY: 0
+  floorThickness: 0.2
+  wallHeight: 2
+  playerSafeRadiusCells: 2
+  entranceCell: {x: -10, y: 0}
+  exitCell: {x: 10, y: 0}
+  routeWidth: 1
+  routePaddingCells: 1
+  overlapJunctionCount: 2
+  routeRandomness: 0.85
+  fieldArenaCount: 1
+  fieldArenaSize: {x: 10, y: 10}
+  fieldArenaSpacing: 4
+  fieldExtraConnections: 1
+  dungeonExtraCorridors: 1
+  savePointCount: 1
+  sideEntranceCount: 2
+  minSpecialPointSpacing: 6
+  fallbackSideEntranceTargetStageId: 
+  sideEntranceTargetStageIds: []
+  completionNextStageId: 
+  useAutoRespawnPoints: 1
+  autoRespawnPointCount: 3
+  minRespawnPointSpacing: 8
+  defaultRespawnEnemyId: brown_monkey
+  defaultRespawnMaxAlivePerPoint: 2
+  defaultRespawnSpawnRadius: 1.5
+  manualRespawnPointCells: []
+  manualRespawnPointSettings: []
+  monsterCatalog: {fileID: 11400000, guid: 0af56b2cc7671480eb8e69d337d2b8b8, type: 2}
+  stageMonsters:
+  - enemyId: brown_monkey
+    monsterPrefab: {fileID: 4602249506009019460, guid: 296824cf8ec334b15be4aa11735a4202, type: 3}
+    spawnScale: {x: 1, y: 1, z: 1}
+    enabled: 1
+  useAutoItemChests: 1
+  autoItemChestCount: 2
+  minItemChestSpacing: 8
+  defaultItemChestId: common_chest
+  manualItemChestSettings: []
+  heightStep: 1
+  defaultHeightValue: 1
+  heightOverrides: []
+  heightMinValue: 1
+  heightMaxValue: 1
+  heightChangeChance: 0.22
+  baseWallChance: 0.24
+  maxAdditionalWallChance: 0.24
+  noiseScale: 0.08
+  easyCorridorSpacing: 4
+  hardCorridorSpacing: 9
+  slowReliefSpeedThreshold: 0.8
+  slowReliefWallReduction: 0.12
+  useAdaptiveDifficulty: 1
+  fixedDifficulty: 0.35
+  speedWindowSeconds: 6
+  easySpeedThreshold: 1.2
+  hardSpeedThreshold: 4
+  speedWeight: 0.45
+  pressureWeight: 0.35
+  survivalWeight: 0.2
+  secondsToMaxSurvivalDifficulty: 240
+  adaptationChangePerSecond: 0.8
+  pressureCheckInterval: 1
+  pressureRadius: 12
+  enemiesForMaxPressure: 8
+  overrideVisuals: 0
+  floorPrefab: {fileID: 0}
+  wallPrefab: {fileID: 0}
+  floorMaterialA: {fileID: 0}
+  floorMaterialB: {fileID: 0}
+  wallMaterial: {fileID: 0}
+  cellOverrides: []
+  defaultRoadTileId: road_basic
+  defaultWallTileId: wall_basic
+  objectPoints: []
+  buildingPlacements: []
+  editorCenterCell: {x: 0, y: 0}
+  editorPreviewRadius: 16

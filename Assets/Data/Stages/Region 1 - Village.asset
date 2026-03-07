@@ -1,0 +1,188 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70bc53cad64d14b96b7f682fae53cbab, type: 3}
+  m_Name: Region 1 - Village
+  m_EditorClassIdentifier: Assembly-CSharp::World.StageDefinition
+  stageId: R1_V1
+  displayName: "\uC815\uAE00 \uC548"
+  mapArchetype: 1
+  mapWidth: 100
+  mapHeight: 100
+  backgroundTexture: {fileID: 0}
+  tilePaletteCatalog: {fileID: 11400000, guid: f08a11126358342d08c2038560ad74b0, type: 2}
+  objectPrefabCatalog: {fileID: 0}
+  seed: 0
+  activeRadius: 24
+  keepRadius: 36
+  tileSize: 1
+  floorY: 0
+  floorThickness: 0.2
+  wallHeight: 2
+  playerSafeRadiusCells: 2
+  entranceCell: {x: -2, y: -2}
+  exitCell: {x: 1, y: -2}
+  routeWidth: 2
+  routePaddingCells: 3
+  overlapJunctionCount: 2
+  routeRandomness: 1.2
+  fieldArenaCount: 1
+  fieldArenaSize: {x: 30, y: 30}
+  fieldArenaSpacing: 8
+  fieldExtraConnections: 3
+  dungeonExtraCorridors: 1
+  savePointCount: 1
+  sideEntranceCount: 0
+  minSpecialPointSpacing: 6
+  fallbackSideEntranceTargetStageId: 
+  sideEntranceTargetStageIds: []
+  completionNextStageId: 
+  useAutoRespawnPoints: 1
+  autoRespawnPointCount: 3
+  minRespawnPointSpacing: 8
+  defaultRespawnEnemyId: R1S1_boar
+  defaultRespawnMaxAlivePerPoint: 2
+  defaultRespawnSpawnRadius: 6
+  manualRespawnPointCells: []
+  manualRespawnPointSettings: []
+  monsterCatalog: {fileID: 11400000, guid: 0af56b2cc7671480eb8e69d337d2b8b8, type: 2}
+  stageMonsters:
+  - enemyId: R1S1_boar
+    monsterPrefab: {fileID: 5579938879348888760, guid: 78ea137c87ed24801b7b604f09bea7b4, type: 3}
+    spawnScale: {x: 1, y: 1, z: 1}
+    enabled: 1
+    preplacedCount: 8
+    preplacedPatrolRadius: 6
+    autoRespawnPointCount: 3
+    respawnMaxAlive: 4
+    respawnRadius: 6
+  - enemyId: R1S1_brown_monkey
+    monsterPrefab: {fileID: 4602249506009019460, guid: 296824cf8ec334b15be4aa11735a4202, type: 3}
+    spawnScale: {x: 1, y: 1, z: 1}
+    enabled: 1
+    preplacedCount: 4
+    preplacedPatrolRadius: 8
+    autoRespawnPointCount: 2
+    respawnMaxAlive: 2
+    respawnRadius: 5
+  useAutoItemChests: 1
+  autoItemChestCount: 2
+  minItemChestSpacing: 8
+  defaultItemChestId: common_chest
+  manualItemChestSettings: []
+  heightStep: 1
+  defaultHeightValue: 1
+  heightOverrides: []
+  heightMinValue: 1
+  heightMaxValue: 2
+  heightChangeChance: 0.22
+  baseWallChance: 0.24
+  maxAdditionalWallChance: 0.24
+  noiseScale: 0.08
+  easyCorridorSpacing: 4
+  hardCorridorSpacing: 9
+  slowReliefSpeedThreshold: 0.8
+  slowReliefWallReduction: 0.12
+  useAdaptiveDifficulty: 1
+  fixedDifficulty: 0.35
+  speedWindowSeconds: 6
+  easySpeedThreshold: 1.2
+  hardSpeedThreshold: 4
+  speedWeight: 0.45
+  pressureWeight: 0.35
+  survivalWeight: 0.2
+  secondsToMaxSurvivalDifficulty: 240
+  adaptationChangePerSecond: 0.8
+  pressureCheckInterval: 1
+  pressureRadius: 12
+  enemiesForMaxPressure: 8
+  overrideVisuals: 0
+  floorPrefab: {fileID: 0}
+  wallPrefab: {fileID: 0}
+  floorMaterialA: {fileID: 0}
+  floorMaterialB: {fileID: 0}
+  wallMaterial: {fileID: 0}
+  cellOverrides: []
+  defaultRoadTileId: road_basic
+  defaultWallTileId: wall_basic
+  objectPoints: []
+  buildingPlacements: []
+  useAutoTreePlacements: 1
+  autoObjectRules:
+  - ruleName: Dry_Trees
+    prefabFolder: Assets/Map/Map_Object/Dry_Trees/Prefab
+    prefabs:
+    - {fileID: 6013024405325220409, guid: 9046dd8040214c0458728201d824c41f, type: 3}
+    - {fileID: 1595839177971253161, guid: f2e54234007ec4543b62fd7788bcd725, type: 3}
+    - {fileID: 2836331978891831245, guid: 5fbfb820b09a96f47a16dc79c8539ec7, type: 3}
+    - {fileID: 5474788506171312319, guid: 8ea6769c115c9f841a7df2e330403985, type: 3}
+    - {fileID: 230006360637513423, guid: 6905bfb07dfcac5489e6daf8e7babe92, type: 3}
+    - {fileID: 8004922568447459907, guid: 0603828da9221ca4a9a54954ff8842ff, type: 3}
+    - {fileID: 5605882136043868659, guid: 10d8dedacc7c7804ea3893a4d74faea1, type: 3}
+    objectCount: 10
+    minSpacing: 5
+    edgePadding: 3
+    allowOnRoad: 0
+    yOffset: 0
+    randomYaw: 1
+    scaleRange: {x: 0.9, y: 1.3}
+  - ruleName: Rocks Stylized
+    prefabFolder: Assets/Map/Map_Object/Rocks Stylized/Prefabs
+    prefabs:
+    - {fileID: 4843524868254211946, guid: 0b7c39db641be5044ab85ba9f56a629a, type: 3}
+    - {fileID: 7105557981267009923, guid: 8b2f7789077f69f458e3919626d6ea22, type: 3}
+    - {fileID: 4356480299396696560, guid: c65625e040ac42e46ba4222b69c41558, type: 3}
+    - {fileID: 1604413879457636381, guid: 7cb1a6b5b01d08b449d57dfddf54dd44, type: 3}
+    - {fileID: 2586713759252572031, guid: 87123ac33e4f0f04bacc28c3d2dcb0f6, type: 3}
+    - {fileID: 5514129879276577408, guid: b2981534d2ac4244fafb153e0cb4c9c2, type: 3}
+    - {fileID: 6819962056721478856, guid: 6b03fd5ce97ca2449b3b9a92cfce1ec5, type: 3}
+    - {fileID: 1418860561918544383, guid: 21440718d3f07344e841a649af5745d8, type: 3}
+    - {fileID: 5389395240314065769, guid: 967b6a4dedfb5424f8c3a056595dab0e, type: 3}
+    - {fileID: 299869526856194824, guid: f4bf1f00267b19b4a8174c9b9a311b21, type: 3}
+    - {fileID: 2010085120437849477, guid: 9ec55189fab312141825d31ad5584d45, type: 3}
+    objectCount: 10
+    minSpacing: 5
+    edgePadding: 3
+    allowOnRoad: 0
+    yOffset: 0
+    randomYaw: 1
+    scaleRange: {x: 0.9, y: 1.3}
+  - ruleName: Yughues Free Palm Trees
+    prefabFolder: Assets/Map/Map_Object/Yughues Free Palm Trees/Prefabs
+    prefabs:
+    - {fileID: 109766, guid: 38291ecd3571d294ead9e9d15c345a6d, type: 3}
+    - {fileID: 119418, guid: 785bfd81c9fb838469851c06eb415f7a, type: 3}
+    - {fileID: 130684, guid: b9a200fc20bd2b54392b467e9411a431, type: 3}
+    - {fileID: 131444, guid: 5e617e90ac28ce7488be6a63235b1f32, type: 3}
+    - {fileID: 151538, guid: b22d7dcea44833b4ab41d64beb6e42c8, type: 3}
+    - {fileID: 118788, guid: 8d67c8074b567ec459905d65232f7154, type: 3}
+    - {fileID: 124274, guid: 20ddc844cd25b244f8005cba06955856, type: 3}
+    - {fileID: 161618, guid: 03566e50eb2d319468a8720030b6bcf6, type: 3}
+    - {fileID: 155934, guid: 2ed7cc7e3c944414d8f3fabb4d533018, type: 3}
+    - {fileID: 137888, guid: ecc2762d91d3584429565bde5fbede9e, type: 3}
+    objectCount: 3
+    minSpacing: 5
+    edgePadding: 3
+    allowOnRoad: 0
+    yOffset: 0
+    randomYaw: 1
+    scaleRange: {x: 0.9, y: 1.3}
+  autoTreePrefabFolder: 
+  autoTreePrefabs: []
+  autoTreeCount: 0
+  minTreeSpacing: 5
+  autoTreeEdgePadding: 3
+  allowTreesOnRoad: 0
+  autoTreeYOffset: 0
+  randomizeTreeYaw: 1
+  autoTreeScaleRange: {x: 0.9, y: 1.3}
+  editorCenterCell: {x: 0, y: 0}
+  editorPreviewRadius: 16

@@ -1,0 +1,19 @@
+=== Player Diagnosis ===
+Player found at position: (0.00, 0.00, 0.05)
+Player children count: 6
+
+[Model_Walk] Found!
+  - Active: False
+  - Position: (0.00, 0.00, 0.00)
+  - Animator Found: True
+  - Avatar: yacha_WalkAvatar
+  - Controller: WalkController
+  - ApplyRootMotion: False
+  - Controller layers: 1
+  - Default state: mixamo_com
+  - Children: 2
+    - mixamorig:Hips
+    - world
+
+[PlayerController] Found
+  - modelWalk reference: Model_Walk

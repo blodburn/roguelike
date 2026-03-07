@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99a05901bc08c4f2daaf745287a5a49e, type: 3}
+  m_Name: MonsterCatalog_Main
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy.MonsterCatalog
+  monsters:
+  - monsterId: R1S1_boar
+    displayName: Monster_Auto
+    monsterAsset: {fileID: 5579938879348888760, guid: 78ea137c87ed24801b7b604f09bea7b4, type: 3}
+    outputFolderPath: Assets/Model/Enemy/1-1/Boar
+    controllerFileName: Monster_Auto.controller
+    overwriteController: 1
+    saveAsPrefab: 0
+    prefabFileName: Monster_Auto.prefab
+    defaultSpawnScale: {x: 2, y: 2, z: 2}
+    attackArchetype: 3
+    sightRange: 15
+    useAmbientPatrolWhenPreplaced: 1
+    ambientPatrolRadius: 5
+    idleClip: {fileID: 6884699392894919607, guid: e988095ef8d5947cb8737ac2acf5cfaa, type: 3}
+    walkClip: {fileID: -5386268596122474135, guid: bf64ace0825a74cf988d2bedabcf7452, type: 3}
+    attackClips:
+    - {fileID: 371711451560562880, guid: 25d1e19dad0774b0fb9459f6dff7f218, type: 3}
+    deathClip: {fileID: 0}
+    useDefaultAttackClipsWhenEmpty: 1
+    defaultAttackClips: []
+    useDefaultDeathClipWhenEmpty: 0
+    defaultDeathClip: {fileID: 0}
+  - monsterId: R1S1_brown_monkey
+    displayName: Brown Monkey
+    monsterAsset: {fileID: 4602249506009019460, guid: 296824cf8ec334b15be4aa11735a4202, type: 3}
+    outputFolderPath: Assets/Model/Enemy/1-1/Brown Monkey
+    controllerFileName: Monster_Auto.controller
+    overwriteController: 1
+    saveAsPrefab: 0
+    prefabFileName: Monster_Auto.prefab
+    defaultSpawnScale: {x: 2, y: 2, z: 2}
+    attackArchetype: 1
+    sightRange: 16
+    useAmbientPatrolWhenPreplaced: 1
+    ambientPatrolRadius: 7
+    idleClip: {fileID: -203655887218126122, guid: 4136f6bfdf259477ab35168072290cf7, type: 3}
+    walkClip: {fileID: -203655887218126122, guid: c659c5afa4e3c47fca4ce7bb49270349, type: 3}
+    attackClips:
+    - {fileID: -203655887218126122, guid: 9024502d760b34b76ab518bb7e852914, type: 3}
+    - {fileID: -203655887218126122, guid: 40b47ffea37124ef6b66d02dda51dc76, type: 3}
+    - {fileID: -203655887218126122, guid: dace7c14b0a244bae9e92e47ad8509d6, type: 3}
+    deathClip: {fileID: -203655887218126122, guid: 27c3ca59b46b54aa4884977804dddbdb, type: 3}
+    useDefaultAttackClipsWhenEmpty: 1
+    defaultAttackClips: []
+    useDefaultDeathClipWhenEmpty: 0
+    defaultDeathClip: {fileID: 0}

@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce6276c155f814ae2b7a9315816fadbc, type: 3}
+  m_Name: PlayerDefinition_Main
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerDefinition
+  playerId: player_yacha
+  displayName: Yacha
+  startingStats:
+    keyId: player_yacha
+    displayName: Yacha
+    description: Default player definition for the main scene test character.
+    health: 120
+    mana: 40
+    stamina: 100
+    moveSpeed: 4
+    attack: 18
+    defense: 8
+    strength: 10
+    vitality: 10
+    agility: 8
+    focus: 6
+    intelligence: 6
+    masteryPhysicalDestructionPercent: 0
+    masteryMagicDestructionPercent: 0
+    masteryAttackSpeedPercent: 0
+    masteryCriticalChancePercent: 0
+    masteryCriticalDamagePercent: 0
+    masteryArmorPenetrationPercent: 0
+    masteryAreaRangePercent: 0
+    masteryMaxLifePercent: 0
+    masteryDefenseFlat: 0
+    masteryEvasionPercent: 0
+    masteryToughnessPercent: 0
+    masteryCooldownReductionPercent: 0
+    masteryMoveSpeedPercent: 0
+    masteryLuck: 0
+    masteryVitalityRegenPerSecond: 0
+    element:
+      elementKey: 
+      value: 0
+  levelProgressionConfig: {fileID: 11400000, guid: 91b3a8d90e1a41a4bb3083647796e7cc, type: 2}
+  itemCatalog: {fileID: 11400000, guid: 4b8a335c36e34545b6e0caa2c1d05d21, type: 2}
+  starterEquipment:
+  - slot: 0
+    itemId: starter_yacha_weapon
+  - slot: 1
+    itemId: 
+  - slot: 2
+    itemId: 
+  - slot: 3
+    itemId: 
+  - slot: 4
+    itemId: 
+  - slot: 5
+    itemId: 
+  - slot: 6
+    itemId: 

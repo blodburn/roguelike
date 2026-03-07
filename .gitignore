@@ -1,0 +1,49 @@
+# Unity generated folders
+/Library/
+/Temp/
+/Logs/
+/Obj/
+/Build/
+/Builds/
+/MemoryCaptures/
+/UserSettings/
+
+# Unity auto-generated files
+/Assets/AssetStoreTools*
+/Assets/StreamingAssets/aa.meta
+/Assets/StreamingAssets/aa/*
+
+# IDE / OS
+.DS_Store
+/.idea/
+/.vs/
+/.vscode/
+
+# Local tooling / debug artifacts
+/.codex_tmp_disabled/
+/.gemini/
+/_RecoveryCache/
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+/Assets/runtime_log.txt
+/Assets/runtime_log.txt.meta
+/Assets/DumpInfo.txt
+/Assets/DumpInfo.txt.meta
+/debug_mcp.py
+/mcp.json
+/proxy_debug.log
+/stderr.log
+/stderr_test.log
+/stdout.log
+/stdout_test.log
+/mono_crash.*.json
+/mono_crash.mem.*.blob
+
+# Optional local packages cache artifacts
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db

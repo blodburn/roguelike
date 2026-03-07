@@ -1,0 +1,8 @@
+{
+  "weaponId": "weapon_bamboo_sword",
+  "weaponName": "Bamboo Sword",
+  "minAttack": 8,
+  "maxAttack": 13,
+  "requireLv": 1,
+  "requireStr": 2
+}
