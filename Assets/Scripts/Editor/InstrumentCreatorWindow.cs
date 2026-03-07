@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
+using Combat;
 using Core.Stats;
 using Items;
 using Newtonsoft.Json;

@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "com.atteneder.gltfast": "6.16.0",
+    "com.coplaydev.unity-mcp": "file:com.coplaydev.unity-mcp",
     "com.unity.2d.enhancers": "1.0.0",
     "com.unity.2d.sprite": "1.0.0",
     "com.unity.ai.generators": "1.7.0-pre.1",
@@ -54,8 +54,7 @@
         "org.nuget.com.ivanmurzak",
         "org.nuget.microsoft",
         "org.nuget.system",
-        "org.nuget.r3",
-        "com.atteneder"
+        "org.nuget.r3"
       ]
     }
   ]
