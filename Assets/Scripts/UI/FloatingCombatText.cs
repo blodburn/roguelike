@@ -1,4 +1,3 @@
-using TMPro;
 using Combat;
 using UnityEngine;
 using UnityEngine.UI;
@@ -26,12 +25,14 @@ namespace UI
         private static Camera _mainCamera;
 
         private RectTransform _rectTransform;
-        private TMP_Text _text;
+        private Text _text;
         private Color _baseColor;
         private Vector3 _worldPosition;
         private Vector3 _velocity;
         private float _elapsed;
         private float _baseFontSize;
+        private static Font _fallbackFont;
+        private static bool _loggedSpawnFailure;
 
         public static void SpawnDamage(Vector3 worldPosition, int damage, DamagePopupStyle popupStyle = DamagePopupStyle.Default)
         {
@@ -51,15 +52,26 @@ namespace UI
             if (string.IsNullOrWhiteSpace(text))
                 return;
 
-            EnsureCanvas();
-            if (_overlayCanvas == null || _canvasRect == null)
-                return;
+            try
+            {
+                EnsureCanvas();
+                if (_overlayCanvas == null || _canvasRect == null)
+                    return;
 
-            GameObject go = new GameObject($"FloatingText_{text}", typeof(RectTransform));
-            go.transform.SetParent(_canvasRect, false);
+                GameObject go = new GameObject($"FloatingText_{text}", typeof(RectTransform));
+                go.transform.SetParent(_canvasRect, false);
 
-            FloatingCombatText popup = go.AddComponent<FloatingCombatText>();
-            popup.Initialize(worldPosition, text, color, fontSize);
+                FloatingCombatText popup = go.AddComponent<FloatingCombatText>();
+                popup.Initialize(worldPosition, text, color, fontSize);
+            }
+            catch (System.Exception ex)
+            {
+                if (_loggedSpawnFailure)
+                    return;
+
+                _loggedSpawnFailure = true;
+                Debug.LogWarning($"[FloatingCombatText] Failed to create popup text. Combat will continue without popups. {ex.GetType().Name}: {ex.Message}");
+            }
         }
 
         private static Color ResolveDamageColor(DamagePopupStyle popupStyle)
@@ -102,6 +114,13 @@ namespace UI
                 UnityEngine.Object.DontDestroyOnLoad(root);
             }
 
+            if (_fallbackFont == null)
+            {
+                _fallbackFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                if (_fallbackFont == null)
+                    _fallbackFont = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            }
+
             if (_mainCamera == null)
                 _mainCamera = ResolveAnyGameplayCamera();
         }
@@ -113,15 +132,22 @@ namespace UI
             _rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
             _rectTransform.pivot = new Vector2(0.5f, 0.5f);
 
-            _text = gameObject.AddComponent<TextMeshProUGUI>();
+            _rectTransform.sizeDelta = new Vector2(160f, 64f);
+
+            _text = gameObject.AddComponent<Text>();
+            _text.font = _fallbackFont;
             _text.raycastTarget = false;
-            _text.alignment = TextAlignmentOptions.Center;
+            _text.alignment = TextAnchor.MiddleCenter;
             _text.text = text;
-            _text.fontSize = Mathf.Max(16f, fontSize);
-            _text.fontStyle = FontStyles.Bold;
+            _text.fontSize = Mathf.RoundToInt(Mathf.Max(16f, fontSize));
+            _text.fontStyle = FontStyle.Bold;
+            _text.horizontalOverflow = HorizontalWrapMode.Overflow;
+            _text.verticalOverflow = VerticalWrapMode.Overflow;
             _text.color = color;
-            _text.outlineColor = new Color(0f, 0f, 0f, 0.85f);
-            _text.outlineWidth = 0.24f;
+
+            Outline outline = gameObject.AddComponent<Outline>();
+            outline.effectColor = new Color(0f, 0f, 0f, 0.85f);
+            outline.effectDistance = new Vector2(1.2f, -1.2f);
 
             _baseColor = color;
             _baseFontSize = _text.fontSize;
@@ -165,7 +191,7 @@ namespace UI
                 Color c = _baseColor;
                 c.a = 1f - t;
                 _text.color = c;
-                _text.fontSize = Mathf.Lerp(_baseFontSize, _baseFontSize * 0.78f, t);
+                _text.fontSize = Mathf.RoundToInt(Mathf.Lerp(_baseFontSize, _baseFontSize * 0.78f, t));
             }
 
             if (t >= 1f)

@@ -3,12 +3,12 @@ using UnityEngine;
 namespace Enemy
 {
     /// <summary>
-    /// Legacy compatibility wrapper.
-    /// Existing boar-prefab references can keep using this component,
+    /// Legacy prefab compatibility wrapper.
+    /// Existing prefab references can keep using this component,
     /// while actual behavior is implemented in EnemyController.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("SAMSARA/Enemy/Boar Enemy Controller (Legacy)")]
+    [AddComponentMenu("SAMSARA/Enemy/Legacy Enemy Controller Alias")]
     public class BoarEnemyController : EnemyController
     {
     }

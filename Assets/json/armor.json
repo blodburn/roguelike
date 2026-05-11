@@ -1,0 +1,2214 @@
+{
+    "수행자의 낡은 승복": {
+        "id": "arm_151",
+        "category": "Armors",
+        "grade": "일반",
+        "name": "수행자의 낡은 승복",
+        "defense": {
+            "min_def": 8,
+            "max_def": 12
+        },
+        "display_option": "MP +10",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MP",
+                "value": 10.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "마을 주민의 튜닉": {
+        "id": "arm_152",
+        "category": "Armors",
+        "grade": "일반",
+        "name": "마을 주민의 튜닉",
+        "defense": {
+            "min_def": 10,
+            "max_def": 15
+        },
+        "display_option": "HP +10",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 10.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "어부의 삿갓 조끼": {
+        "id": "arm_153",
+        "category": "Armors",
+        "grade": "일반",
+        "name": "어부의 삿갓 조끼",
+        "defense": {
+            "min_def": 12,
+            "max_def": 18
+        },
+        "display_option": "회피 +1%수속성 저항 +5%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "EVASION",
+                "value": 1.0,
+                "unit": "PERCENT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "수속성_RESIST",
+                "value": 5.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "정글 사냥꾼의 가죽옷": {
+        "id": "arm_154",
+        "category": "Armors",
+        "grade": "일반",
+        "name": "정글 사냥꾼의 가죽옷",
+        "defense": {
+            "min_def": 15,
+            "max_def": 22
+        },
+        "display_option": "HP +20독 저항 +5%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 20.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "독_RESIST",
+                "value": 5.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "병사의 징 박힌 갑옷": {
+        "id": "arm_155",
+        "category": "Armors",
+        "grade": "일반",
+        "name": "병사의 징 박힌 갑옷",
+        "defense": {
+            "min_def": 18,
+            "max_def": 25
+        },
+        "display_option": "HP +30",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 30.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "무거운 짐꾼의 옷": {
+        "id": "arm_156",
+        "category": "Armors",
+        "grade": "일반",
+        "name": "무거운 짐꾼의 옷",
+        "defense": {
+            "min_def": 14,
+            "max_def": 20
+        },
+        "display_option": "무게 한도 +10%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "무게 한도 +10%"
+            }
+        ]
+    },
+    "녹슨 사슬 갑옷": {
+        "id": "arm_157",
+        "category": "Armors",
+        "grade": "일반",
+        "name": "녹슨 사슬 갑옷",
+        "defense": {
+            "min_def": 20,
+            "max_def": 30
+        },
+        "display_option": "HP +40이속 -2% (무거움)",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 40.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "나무 껍질 갑옷": {
+        "id": "arm_158",
+        "category": "Armors",
+        "grade": "일반",
+        "name": "나무 껍질 갑옷",
+        "defense": {
+            "min_def": 16,
+            "max_def": 24
+        },
+        "display_option": "HP +25화염 저항 -10% (취약)",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 25.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "화염_RESIST",
+                "value": -10.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "란쌍 보병의 판금갑": {
+        "id": "arm_159",
+        "category": "Armors",
+        "grade": "고급",
+        "name": "란쌍 보병의 판금갑",
+        "defense": {
+            "min_def": 45,
+            "max_def": 60
+        },
+        "display_option": "HP +100물리 피해 감소 +3%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 100.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "PHYS_DMG_REDUCTION",
+                "value": 3.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "왕실 무희의 비단옷": {
+        "id": "arm_160",
+        "category": "Armors",
+        "grade": "고급",
+        "name": "왕실 무희의 비단옷",
+        "defense": {
+            "min_def": 30,
+            "max_def": 45
+        },
+        "display_option": "MP +80마법 피해 감소 +5%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MP",
+                "value": 80.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MAG_DMG_REDUCTION",
+                "value": 5.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "코끼리 조련사의 갑옷": {
+        "id": "arm_161",
+        "category": "Armors",
+        "grade": "고급",
+        "name": "코끼리 조련사의 갑옷",
+        "defense": {
+            "min_def": 50,
+            "max_def": 70
+        },
+        "display_option": "HP +150넉백 저항 +20%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 150.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "넉백_RESIST",
+                "value": 20.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "사원 수호자의 예복": {
+        "id": "arm_162",
+        "category": "Armors",
+        "grade": "고급",
+        "name": "사원 수호자의 예복",
+        "defense": {
+            "min_def": 40,
+            "max_def": 55
+        },
+        "display_option": "MP +50 / HP +50모든 저항 +5%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 50.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MP",
+                "value": 50.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ALL_RESIST",
+                "value": 5.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "암살자의 그림자 슈트": {
+        "id": "arm_163",
+        "category": "Armors",
+        "grade": "고급",
+        "name": "암살자의 그림자 슈트",
+        "defense": {
+            "min_def": 35,
+            "max_def": 50
+        },
+        "display_option": "회피 +5%적 인식 범위 감소 -10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "EVASION",
+                "value": 5.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "도금된 비늘 갑옷": {
+        "id": "arm_164",
+        "category": "Armors",
+        "grade": "고급",
+        "name": "도금된 비늘 갑옷",
+        "defense": {
+            "min_def": 55,
+            "max_def": 75
+        },
+        "display_option": "HP +120골드 획득량 +10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 120.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "호랑이 가죽 망토": {
+        "id": "arm_165",
+        "category": "Armors",
+        "grade": "고급",
+        "name": "호랑이 가죽 망토",
+        "defense": {
+            "min_def": 38,
+            "max_def": 52
+        },
+        "display_option": "공격력 +10공포 저항 +30%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ATTACK",
+                "value": 10.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "공포_RESIST",
+                "value": 30.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "가시 덩굴 갑옷": {
+        "id": "arm_166",
+        "category": "Armors",
+        "grade": "고급",
+        "name": "가시 덩굴 갑옷",
+        "defense": {
+            "min_def": 42,
+            "max_def": 58
+        },
+        "display_option": "HP +80피격 시 반사 데미지 10",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 80.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "나가(Naga)의 비늘 갑주": {
+        "id": "arm_167",
+        "category": "Armors",
+        "grade": "희귀",
+        "name": "나가(Naga)의 비늘 갑주",
+        "defense": {
+            "min_def": 110,
+            "max_def": 140
+        },
+        "display_option": "HP +250피격 시 공격자 중독 (100%)",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 250.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "에메랄드 판금 갑옷": {
+        "id": "arm_168",
+        "category": "Armors",
+        "grade": "희귀",
+        "name": "에메랄드 판금 갑옷",
+        "defense": {
+            "min_def": 130,
+            "max_def": 170
+        },
+        "display_option": "HP +400체력 재생 +10/sec",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 400.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "불타는 고행자의 로브": {
+        "id": "arm_169",
+        "category": "Armors",
+        "grade": "희귀",
+        "name": "불타는 고행자의 로브",
+        "defense": {
+            "min_def": 80,
+            "max_def": 110
+        },
+        "display_option": "MP +300화염 저항 +100% (면역)",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MP",
+                "value": 300.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "화염_RESIST",
+                "value": 100.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "거미 여왕의 실크": {
+        "id": "arm_170",
+        "category": "Armors",
+        "grade": "희귀",
+        "name": "거미 여왕의 실크",
+        "defense": {
+            "min_def": 90,
+            "max_def": 120
+        },
+        "display_option": "MP +200적중 시 10% 확률로 적 둔화",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MP",
+                "value": 200.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "바람의 깃털 갑옷": {
+        "id": "arm_171",
+        "category": "Armors",
+        "grade": "희귀",
+        "name": "바람의 깃털 갑옷",
+        "defense": {
+            "min_def": 100,
+            "max_def": 130
+        },
+        "display_option": "회피 +10%이동 속도 +10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "EVASION",
+                "value": 10.0,
+                "unit": "PERCENT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MOVE_SPEED",
+                "value": 10.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "강철 거인의 흉갑": {
+        "id": "arm_172",
+        "category": "Armors",
+        "grade": "희귀",
+        "name": "강철 거인의 흉갑",
+        "defense": {
+            "min_def": 150,
+            "max_def": 200
+        },
+        "display_option": "HP +600피격 시 5% 확률로 무적(1초)",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 600.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "피 묻은 광전사 갑옷": {
+        "id": "arm_173",
+        "category": "Armors",
+        "grade": "희귀",
+        "name": "피 묻은 광전사 갑옷",
+        "defense": {
+            "min_def": 120,
+            "max_def": 160
+        },
+        "display_option": "HP +300체력 1% 감소당 공격력 0.5% 증가",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 300.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ATTACK",
+                "value": 0.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "유령의 수의": {
+        "id": "arm_174",
+        "category": "Armors",
+        "grade": "희귀",
+        "name": "유령의 수의",
+        "defense": {
+            "min_def": 70,
+            "max_def": 100
+        },
+        "display_option": "물리 회피 +20%물리 방어력은 낮지만 회피 극대화",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "EVASION",
+                "value": 20.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "아수라의 화신": {
+        "id": "arm_175",
+        "category": "Armors",
+        "grade": "전설",
+        "name": "아수라의 화신",
+        "defense": {
+            "min_def": 350,
+            "max_def": 500
+        },
+        "display_option": "HP +1500(고유) 받는 피해 30% 감소 (항시)",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "HP +1500(고유) 받는 피해 30% 감소 (항시)"
+            }
+        ]
+    },
+    "천상의 만다라 로브": {
+        "id": "arm_176",
+        "category": "Armors",
+        "grade": "전설",
+        "name": "천상의 만다라 로브",
+        "defense": {
+            "min_def": 250,
+            "max_def": 350
+        },
+        "display_option": "MP +1000(고유) 스킬 쿨타임 20% 감소",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "MP +1000(고유) 스킬 쿨타임 20% 감소"
+            }
+        ]
+    },
+    "가루다의 날개 갑주": {
+        "id": "arm_177",
+        "category": "Armors",
+        "grade": "전설",
+        "name": "가루다의 날개 갑주",
+        "defense": {
+            "min_def": 300,
+            "max_def": 400
+        },
+        "display_option": "회피 +25%(고유) 대쉬 횟수 +1회 증가",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "회피 +25%(고유) 대쉬 횟수 +1회 증가"
+            }
+        ]
+    },
+    "용왕의 산호 갑옷": {
+        "id": "arm_178",
+        "category": "Armors",
+        "grade": "전설",
+        "name": "용왕의 산호 갑옷",
+        "defense": {
+            "min_def": 400,
+            "max_def": 550
+        },
+        "display_option": "HP +2000(고유) 피격 시 물의 파동(광역 넉백) 발동",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "HP +2000(고유) 피격 시 물의 파동(광역 넉백) 발동"
+            }
+        ]
+    },
+    "공허의 껍질": {
+        "id": "arm_179",
+        "category": "Armors",
+        "grade": "신화",
+        "name": "공허의 껍질",
+        "defense": {
+            "min_def": 800,
+            "max_def": 1000
+        },
+        "display_option": "HP +3000(고유) 모든 투사체 회피율 50%",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "HP +3000(고유) 모든 투사체 회피율 50%"
+            }
+        ]
+    },
+    "깨달음의 금빛 피부": {
+        "id": "arm_180",
+        "category": "Armors",
+        "grade": "신화",
+        "name": "깨달음의 금빛 피부",
+        "defense": {
+            "min_def": 1200,
+            "max_def": 1500
+        },
+        "display_option": "모든 스탯 +100(고유) 상태이상 완전 면역 (Super Armor)",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "모든 스탯 +100(고유) 상태이상 완전 면역 (Super Armor)"
+            }
+        ]
+    },
+    "농부의 삿갓": {
+        "id": "arm_181",
+        "category": "Helmets",
+        "grade": "일반",
+        "name": "농부의 삿갓",
+        "defense": {
+            "min_def": 4,
+            "max_def": 8
+        },
+        "display_option": "없음",
+        "effects": []
+    },
+    "수행자의 두건": {
+        "id": "arm_182",
+        "category": "Helmets",
+        "grade": "일반",
+        "name": "수행자의 두건",
+        "defense": {
+            "min_def": 3,
+            "max_def": 6
+        },
+        "display_option": "MP +10",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MP",
+                "value": 10.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "병사의 가죽 투구": {
+        "id": "arm_183",
+        "category": "Helmets",
+        "grade": "일반",
+        "name": "병사의 가죽 투구",
+        "defense": {
+            "min_def": 6,
+            "max_def": 10
+        },
+        "display_option": "HP +10",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 10.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "대나무 헬멧": {
+        "id": "arm_184",
+        "category": "Helmets",
+        "grade": "일반",
+        "name": "대나무 헬멧",
+        "defense": {
+            "min_def": 5,
+            "max_def": 9
+        },
+        "display_option": "없음",
+        "effects": []
+    },
+    "무명천 머리띠": {
+        "id": "arm_185",
+        "category": "Helmets",
+        "grade": "일반",
+        "name": "무명천 머리띠",
+        "defense": {
+            "min_def": 2,
+            "max_def": 4
+        },
+        "display_option": "MP 재생 +1",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "MP 재생 +1"
+            }
+        ]
+    },
+    "녹슨 철 투구": {
+        "id": "arm_186",
+        "category": "Helmets",
+        "grade": "일반",
+        "name": "녹슨 철 투구",
+        "defense": {
+            "min_def": 8,
+            "max_def": 12
+        },
+        "display_option": "HP +20",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 20.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "사냥꾼의 복면": {
+        "id": "arm_187",
+        "category": "Helmets",
+        "grade": "일반",
+        "name": "사냥꾼의 복면",
+        "defense": {
+            "min_def": 4,
+            "max_def": 8
+        },
+        "display_option": "명중률 +2%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "명중률 +2%"
+            }
+        ]
+    },
+    "광부의 안전모": {
+        "id": "arm_188",
+        "category": "Helmets",
+        "grade": "일반",
+        "name": "광부의 안전모",
+        "defense": {
+            "min_def": 10,
+            "max_def": 15
+        },
+        "display_option": "낙하 피해 감소 +50%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "낙하 피해 감소 +50%"
+            }
+        ]
+    },
+    "란쌍 장교의 투구": {
+        "id": "arm_189",
+        "category": "Helmets",
+        "grade": "고급",
+        "name": "란쌍 장교의 투구",
+        "defense": {
+            "min_def": 25,
+            "max_def": 35
+        },
+        "display_option": "HP +50지휘력(소환수 공) +5%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 50.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "코끼리 상아 투구": {
+        "id": "arm_190",
+        "category": "Helmets",
+        "grade": "고급",
+        "name": "코끼리 상아 투구",
+        "defense": {
+            "min_def": 30,
+            "max_def": 40
+        },
+        "display_option": "HP +80돌진 데미지 +10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 80.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "호랑이 머리 두건": {
+        "id": "arm_191",
+        "category": "Helmets",
+        "grade": "고급",
+        "name": "호랑이 머리 두건",
+        "defense": {
+            "min_def": 20,
+            "max_def": 30
+        },
+        "display_option": "공격력 +15공포 유발 확률 +2%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ATTACK",
+                "value": 15.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "의식용 가면": {
+        "id": "arm_192",
+        "category": "Helmets",
+        "grade": "고급",
+        "name": "의식용 가면",
+        "defense": {
+            "min_def": 15,
+            "max_def": 25
+        },
+        "display_option": "MP +60마법 저항 +10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MP",
+                "value": 60.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "마법_RESIST",
+                "value": 10.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "암살자의 복면": {
+        "id": "arm_193",
+        "category": "Helmets",
+        "grade": "고급",
+        "name": "암살자의 복면",
+        "defense": {
+            "min_def": 18,
+            "max_def": 28
+        },
+        "display_option": "치명타 +3%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "CRIT_CHANCE",
+                "value": 3.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "사원 수호자의 투구": {
+        "id": "arm_194",
+        "category": "Helmets",
+        "grade": "고급",
+        "name": "사원 수호자의 투구",
+        "defense": {
+            "min_def": 35,
+            "max_def": 45
+        },
+        "display_option": "HP +100방어력 +5%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 100.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "처형인의 두건": {
+        "id": "arm_195",
+        "category": "Helmets",
+        "grade": "고급",
+        "name": "처형인의 두건",
+        "defense": {
+            "min_def": 10,
+            "max_def": 20
+        },
+        "display_option": "처형 확률 +1%공포 저항 +20%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "공포_RESIST",
+                "value": 20.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "가시관": {
+        "id": "arm_196",
+        "category": "Helmets",
+        "grade": "고급",
+        "name": "가시관",
+        "defense": {
+            "min_def": 15,
+            "max_def": 25
+        },
+        "display_option": "반사 +5%(패널티) HP 서서히 감소",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "반사 +5%(패널티) HP 서서히 감소"
+            }
+        ]
+    },
+    "나가(Naga)의 후드": {
+        "id": "arm_197",
+        "category": "Helmets",
+        "grade": "희귀",
+        "name": "나가(Naga)의 후드",
+        "defense": {
+            "min_def": 50,
+            "max_def": 70
+        },
+        "display_option": "독 저항 +50%독 스킬 레벨 +1",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "독_RESIST",
+                "value": 50.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "해골 투구": {
+        "id": "arm_198",
+        "category": "Helmets",
+        "grade": "희귀",
+        "name": "해골 투구",
+        "defense": {
+            "min_def": 60,
+            "max_def": 80
+        },
+        "display_option": "지능 +20언데드 지배 확률 +5%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "INT",
+                "value": 20.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "비취 왕관": {
+        "id": "arm_199",
+        "category": "Helmets",
+        "grade": "희귀",
+        "name": "비취 왕관",
+        "defense": {
+            "min_def": 40,
+            "max_def": 60
+        },
+        "display_option": "MP +200마법 치명타 확률 +10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MP",
+                "value": 200.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "타오르는 머리띠": {
+        "id": "arm_200",
+        "category": "Helmets",
+        "grade": "희귀",
+        "name": "타오르는 머리띠",
+        "defense": {
+            "min_def": 30,
+            "max_def": 50
+        },
+        "display_option": "힘 +20주변 적에게 화염 데미지 (오라)",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "STR",
+                "value": 20.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "야차의 가면": {
+        "id": "arm_201",
+        "category": "Helmets",
+        "grade": "희귀",
+        "name": "야차의 가면",
+        "defense": {
+            "min_def": 70,
+            "max_def": 90
+        },
+        "display_option": "HP +300공격 시 5% 확률로 공포 시전",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 300.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "유령의 베일": {
+        "id": "arm_202",
+        "category": "Helmets",
+        "grade": "희귀",
+        "name": "유령의 베일",
+        "defense": {
+            "min_def": 20,
+            "max_def": 40
+        },
+        "display_option": "마법 회피 +20%물리 방어력 0",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "EVASION",
+                "value": 20.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "제 ": {
+        "id": "arm_203",
+        "category": "Helmets",
+        "grade": "희귀",
+        "name": "제 ",
+        "defense": {
+            "min_def": 3,
+            "max_def": 3
+        },
+        "display_option": "의 눈35 ~ 55명중률 +100%은신한 적 감지",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "의 눈35 ~ 55명중률 +100%은신한 적 감지"
+            }
+        ]
+    },
+    "아수라의 투귀": {
+        "id": "arm_204",
+        "category": "Helmets",
+        "grade": "전설",
+        "name": "아수라의 투귀",
+        "defense": {
+            "min_def": 150,
+            "max_def": 200
+        },
+        "display_option": "공격력 +100(고유) 치명타 피격 면역",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "공격력 +100(고유) 치명타 피격 면역"
+            }
+        ]
+    },
+    "깨달음의 후광": {
+        "id": "arm_205",
+        "category": "Helmets",
+        "grade": "전설",
+        "name": "깨달음의 후광",
+        "defense": {
+            "min_def": 100,
+            "max_def": 150
+        },
+        "display_option": "지능 +100(고유) 파티원 전체 모든 스탯 +10%",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "지능 +100(고유) 파티원 전체 모든 스탯 +10%"
+            }
+        ]
+    },
+    "공허의 시선": {
+        "id": "arm_206",
+        "category": "Helmets",
+        "grade": "전설",
+        "name": "공허의 시선",
+        "defense": {
+            "min_def": 180,
+            "max_def": 250
+        },
+        "display_option": "MP +800(고유) 적의 마법 방어력을 0으로 간주 (10% 확률)",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "MP +800(고유) 적의 마법 방어력을 0으로 간주 (10% 확률)"
+            }
+        ]
+    },
+    "가루다의 부리": {
+        "id": "arm_207",
+        "category": "Helmets",
+        "grade": "전설",
+        "name": "가루다의 부리",
+        "defense": {
+            "min_def": 160,
+            "max_def": 220
+        },
+        "display_option": "민첩 +80(고유) 번개 속성 피해 흡수 후 체력 회복",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "민첩 +80(고유) 번개 속성 피해 흡수 후 체력 회복"
+            }
+        ]
+    },
+    "용왕의 뿔": {
+        "id": "arm_208",
+        "category": "Helmets",
+        "grade": "신화",
+        "name": "용왕의 뿔",
+        "defense": {
+            "min_def": 400,
+            "max_def": 600
+        },
+        "display_option": "HP +2000(고유) 스킬 사용 시 용의 숨결 발사",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "HP +2000(고유) 스킬 사용 시 용의 숨결 발사"
+            }
+        ]
+    },
+    "천상의 만다라": {
+        "id": "arm_209",
+        "category": "Helmets",
+        "grade": "신화",
+        "name": "천상의 만다라",
+        "defense": {
+            "min_def": 300,
+            "max_def": 500
+        },
+        "display_option": "MP 무한(5초)(고유) 쿨타임 60초마다 5초간 마나 소모 없음",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "MP 무한(5초)(고유) 쿨타임 60초마다 5초간 마나 소모 없음"
+            }
+        ]
+    },
+    "피의 왕관": {
+        "id": "arm_210",
+        "category": "Helmets",
+        "grade": "신화",
+        "name": "피의 왕관",
+        "defense": {
+            "min_def": 500,
+            "max_def": 700
+        },
+        "display_option": "생명력 흡수 +20%(고유) 과다 치유된 체력을 보호막으로 전환",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "생명력 흡수 +20%(고유) 과다 치유된 체력을 보호막으로 전환"
+            }
+        ]
+    },
+    "무에타이 붕대": {
+        "id": "arm_211",
+        "category": "Gloves",
+        "grade": "일반",
+        "name": "무에타이 붕대",
+        "defense": {
+            "min_def": 2,
+            "max_def": 4
+        },
+        "display_option": "공속 +2%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ATTACK_SPEED",
+                "value": 2.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "가죽 작업 장갑": {
+        "id": "arm_212",
+        "category": "Gloves",
+        "grade": "일반",
+        "name": "가죽 작업 장갑",
+        "defense": {
+            "min_def": 3,
+            "max_def": 5
+        },
+        "display_option": "없음",
+        "effects": []
+    },
+    "사냥꾼의 손목 보호대": {
+        "id": "arm_213",
+        "category": "Gloves",
+        "grade": "일반",
+        "name": "사냥꾼의 손목 보호대",
+        "defense": {
+            "min_def": 4,
+            "max_def": 7
+        },
+        "display_option": "명중 +2%활 공격력 +2",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ATTACK",
+                "value": 2.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "어부의 그물 장갑": {
+        "id": "arm_214",
+        "category": "Gloves",
+        "grade": "일반",
+        "name": "어부의 그물 장갑",
+        "defense": {
+            "min_def": 2,
+            "max_def": 4
+        },
+        "display_option": "수속성 저항 +2%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "수속성_RESIST",
+                "value": 2.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "녹슨 사슬 장갑": {
+        "id": "arm_215",
+        "category": "Gloves",
+        "grade": "일반",
+        "name": "녹슨 사슬 장갑",
+        "defense": {
+            "min_def": 6,
+            "max_def": 9
+        },
+        "display_option": "공속 -2%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ATTACK_SPEED",
+                "value": 2.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "나무 껍질 건틀릿": {
+        "id": "arm_216",
+        "category": "Gloves",
+        "grade": "일반",
+        "name": "나무 껍질 건틀릿",
+        "defense": {
+            "min_def": 5,
+            "max_def": 8
+        },
+        "display_option": "없음",
+        "effects": []
+    },
+    "광부의 장갑": {
+        "id": "arm_217",
+        "category": "Gloves",
+        "grade": "일반",
+        "name": "광부의 장갑",
+        "defense": {
+            "min_def": 4,
+            "max_def": 6
+        },
+        "display_option": "채광 속도 +10%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "채광 속도 +10%"
+            }
+        ]
+    },
+    "의식용 팔찌": {
+        "id": "arm_218",
+        "category": "Gloves",
+        "grade": "일반",
+        "name": "의식용 팔찌",
+        "defense": {
+            "min_def": 2,
+            "max_def": 4
+        },
+        "display_option": "마법공격 +2",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "마법공격 +2"
+            }
+        ]
+    },
+    "강철 판금 건틀릿": {
+        "id": "arm_219",
+        "category": "Gloves",
+        "grade": "고급",
+        "name": "강철 판금 건틀릿",
+        "defense": {
+            "min_def": 15,
+            "max_def": 25
+        },
+        "display_option": "방패 방어 확률 +5%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "방패 방어 확률 +5%"
+            }
+        ]
+    },
+    "암살자의 독 장갑": {
+        "id": "arm_220",
+        "category": "Gloves",
+        "grade": "고급",
+        "name": "암살자의 독 장갑",
+        "defense": {
+            "min_def": 8,
+            "max_def": 15
+        },
+        "display_option": "치명타 +3%독 공격력 +10",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ATTACK",
+                "value": 10.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "CRIT_CHANCE",
+                "value": 3.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "왕실 호위대 장갑": {
+        "id": "arm_221",
+        "category": "Gloves",
+        "grade": "고급",
+        "name": "왕실 호위대 장갑",
+        "defense": {
+            "min_def": 12,
+            "max_def": 20
+        },
+        "display_option": "명중 +5%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "명중 +5%"
+            }
+        ]
+    },
+    "가시 건틀릿": {
+        "id": "arm_222",
+        "category": "Gloves",
+        "grade": "고급",
+        "name": "가시 건틀릿",
+        "defense": {
+            "min_def": 10,
+            "max_def": 18
+        },
+        "display_option": "반사뎀 +15맨손 공격력 +20",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ATTACK",
+                "value": 20.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "비단 의식 장갑": {
+        "id": "arm_223",
+        "category": "Gloves",
+        "grade": "고급",
+        "name": "비단 의식 장갑",
+        "defense": {
+            "min_def": 5,
+            "max_def": 10
+        },
+        "display_option": "시전속도 +5%MP +50",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MP",
+                "value": 50.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "조련사의 채찍 장갑": {
+        "id": "arm_224",
+        "category": "Gloves",
+        "grade": "고급",
+        "name": "조련사의 채찍 장갑",
+        "defense": {
+            "min_def": 8,
+            "max_def": 14
+        },
+        "display_option": "사거리 +5%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "사거리 +5%"
+            }
+        ]
+    },
+    "도둑의 검은 장갑": {
+        "id": "arm_225",
+        "category": "Gloves",
+        "grade": "고급",
+        "name": "도둑의 검은 장갑",
+        "defense": {
+            "min_def": 7,
+            "max_def": 12
+        },
+        "display_option": "훔치기 +5%골드 획득 +5%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "훔치기 +5%골드 획득 +5%"
+            }
+        ]
+    },
+    "용병의 무쇠 팔목": {
+        "id": "arm_226",
+        "category": "Gloves",
+        "grade": "고급",
+        "name": "용병의 무쇠 팔목",
+        "defense": {
+            "min_def": 14,
+            "max_def": 22
+        },
+        "display_option": "힘 +5",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "STR",
+                "value": 5.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "나가 비늘 장갑": {
+        "id": "arm_227",
+        "category": "Gloves",
+        "grade": "희귀",
+        "name": "나가 비늘 장갑",
+        "defense": {
+            "min_def": 30,
+            "max_def": 50
+        },
+        "display_option": "공속 +10%공격 시 맹독 부여",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ATTACK_SPEED",
+                "value": 10.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "불타는 주먹": {
+        "id": "arm_228",
+        "category": "Gloves",
+        "grade": "희귀",
+        "name": "불타는 주먹",
+        "defense": {
+            "min_def": 25,
+            "max_def": 40
+        },
+        "display_option": "화염뎀 +30공격 시 화상 부여",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "화염뎀 +30공격 시 화상 부여"
+            }
+        ]
+    },
+    "얼음 조각 장갑": {
+        "id": "arm_229",
+        "category": "Gloves",
+        "grade": "희귀",
+        "name": "얼음 조각 장갑",
+        "defense": {
+            "min_def": 20,
+            "max_def": 35
+        },
+        "display_option": "빙결확률 +5%공격 시 이속 감소 부여",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "빙결확률 +5%공격 시 이속 감소 부여"
+            }
+        ]
+    },
+    "유령의 손길": {
+        "id": "arm_230",
+        "category": "Gloves",
+        "grade": "희귀",
+        "name": "유령의 손길",
+        "defense": {
+            "min_def": 15,
+            "max_def": 30
+        },
+        "display_option": "방어관통 +10%물리 공격 무시 (회피) +5%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "방어관통 +10%물리 공격 무시 (회피) +5%"
+            }
+        ]
+    },
+    "비취 팔찌": {
+        "id": "arm_231",
+        "category": "Gloves",
+        "grade": "희귀",
+        "name": "비취 팔찌",
+        "defense": {
+            "min_def": 20,
+            "max_def": 35
+        },
+        "display_option": "HP +200치유 효과 +20%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 200.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "번개술사의 장갑": {
+        "id": "arm_232",
+        "category": "Gloves",
+        "grade": "희귀",
+        "name": "번개술사의 장갑",
+        "defense": {
+            "min_def": 18,
+            "max_def": 32
+        },
+        "display_option": "마법치명 +15%번개 스킬 데미지 +20%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "마법치명 +15%번개 스킬 데미지 +20%"
+            }
+        ]
+    },
+    "피 묻은 붕대": {
+        "id": "arm_233",
+        "category": "Gloves",
+        "grade": "희귀",
+        "name": "피 묻은 붕대",
+        "defense": {
+            "min_def": 10,
+            "max_def": 20
+        },
+        "display_option": "흡혈 +3%체력 재생 +5",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "흡혈 +3%체력 재생 +5"
+            }
+        ]
+    },
+    "아수라의 ": {
+        "id": "arm_234",
+        "category": "Gloves",
+        "grade": "전설",
+        "name": "아수라의 ",
+        "defense": {
+            "min_def": 4,
+            "max_def": 4
+        },
+        "display_option": "용수80 ~ 120추가 타격 +1(고유) 기본 공격 시 30% 데미지로 1타 추가",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "용수80 ~ 120추가 타격 +1(고유) 기본 공격 시 30% 데미지로 1타 추가"
+            }
+        ]
+    },
+    "신의 손 (God Hand)": {
+        "id": "arm_235",
+        "category": "Gloves",
+        "grade": "전설",
+        "name": "신의 손 (God Hand)",
+        "defense": {
+            "min_def": 100,
+            "max_def": 150
+        },
+        "display_option": "명중 100%(고유) 공격이 절대 빗나가지 않음",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "명중 100%(고유) 공격이 절대 빗나가지 않음"
+            }
+        ]
+    },
+    "공허의 손아귀": {
+        "id": "arm_236",
+        "category": "Gloves",
+        "grade": "전설",
+        "name": "공허의 손아귀",
+        "defense": {
+            "min_def": 70,
+            "max_def": 100
+        },
+        "display_option": "마법공격 +20%(고유) 스킬 사용 시 주변 적 끌어당김",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "마법공격 +20%(고유) 스킬 사용 시 주변 적 끌어당김"
+            }
+        ]
+    },
+    "가루다의 발톱 장갑": {
+        "id": "arm_237",
+        "category": "Gloves",
+        "grade": "전설",
+        "name": "가루다의 발톱 장갑",
+        "defense": {
+            "min_def": 90,
+            "max_def": 130
+        },
+        "display_option": "공속 +30%(고유) 치명타 터지면 공속 10% 추가 상승 (중첩)",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "공속 +30%(고유) 치명타 터지면 공속 10% 추가 상승 (중첩)"
+            }
+        ]
+    },
+    "용왕의 역린 장갑": {
+        "id": "arm_238",
+        "category": "Gloves",
+        "grade": "신화",
+        "name": "용왕의 역린 장갑",
+        "defense": {
+            "min_def": 200,
+            "max_def": 300
+        },
+        "display_option": "모든스탯 +50(고유) 공격 시 5% 확률로 수룡(Water Dragon) 소환",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "모든스탯 +50(고유) 공격 시 5% 확률로 수룡(Water Dragon) 소환"
+            }
+        ]
+    },
+    "천상의 연꽃 손": {
+        "id": "arm_239",
+        "category": "Gloves",
+        "grade": "신화",
+        "name": "천상의 연꽃 손",
+        "defense": {
+            "min_def": 150,
+            "max_def": 250
+        },
+        "display_option": "시전속도 +50%(고유) 힐 스킬 사용 시 데미지도 같이 줌",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "시전속도 +50%(고유) 힐 스킬 사용 시 데미지도 같이 줌"
+            }
+        ]
+    },
+    "시간의 모래 장갑": {
+        "id": "arm_240",
+        "category": "Gloves",
+        "grade": "신화",
+        "name": "시간의 모래 장갑",
+        "defense": {
+            "min_def": 180,
+            "max_def": 280
+        },
+        "display_option": "쿨감 +20%(고유) 타격 시 적의 동작을 1초간 멈춤 (내부쿨 10초)",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "쿨감 +20%(고유) 타격 시 적의 동작을 1초간 멈춤 (내부쿨 10초)"
+            }
+        ]
+    },
+    "짚신": {
+        "id": "arm_241",
+        "category": "Boots",
+        "grade": "일반",
+        "name": "짚신",
+        "defense": {
+            "min_def": 2,
+            "max_def": 40
+        },
+        "display_option": ".02",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": ".02"
+            }
+        ]
+    },
+    "가죽 샌들": {
+        "id": "arm_242",
+        "category": "Boots",
+        "grade": "일반",
+        "name": "가죽 샌들",
+        "defense": {
+            "min_def": 3,
+            "max_def": 60
+        },
+        "display_option": ".03",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": ".03"
+            }
+        ]
+    },
+    "여행자의 부츠": {
+        "id": "arm_243",
+        "category": "Boots",
+        "grade": "일반",
+        "name": "여행자의 부츠",
+        "defense": {
+            "min_def": 5,
+            "max_def": 90
+        },
+        "display_option": ".04스테미나 회복 +5%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": ".04스테미나 회복 +5%"
+            }
+        ]
+    },
+    "병사의 정강이받이": {
+        "id": "arm_244",
+        "category": "Boots",
+        "grade": "일반",
+        "name": "병사의 정강이받이",
+        "defense": {
+            "min_def": 8,
+            "max_def": 120
+        },
+        "display_option": ".02",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": ".02"
+            }
+        ]
+    },
+    "나무 나막신": {
+        "id": "arm_245",
+        "category": "Boots",
+        "grade": "일반",
+        "name": "나무 나막신",
+        "defense": {
+            "min_def": 4,
+            "max_def": 70
+        },
+        "display_option": "%독 웅덩이 피해 감소 +10%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "%독 웅덩이 피해 감소 +10%"
+            }
+        ]
+    },
+    "승려의 버선": {
+        "id": "arm_246",
+        "category": "Boots",
+        "grade": "일반",
+        "name": "승려의 버선",
+        "defense": {
+            "min_def": 2,
+            "max_def": 40
+        },
+        "display_option": ".05",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": ".05"
+            }
+        ]
+    },
+    "광부의 작업화": {
+        "id": "arm_247",
+        "category": "Boots",
+        "grade": "일반",
+        "name": "광부의 작업화",
+        "defense": {
+            "min_def": 10,
+            "max_def": 15
+        },
+        "display_option": "2%넉백 저항 +10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "넉백_RESIST",
+                "value": 10.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "맨발의 붕대": {
+        "id": "arm_248",
+        "category": "Boots",
+        "grade": "일반",
+        "name": "맨발의 붕대",
+        "defense": {
+            "min_def": 1,
+            "max_def": 20
+        },
+        "display_option": ".06회피 +1%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "EVASION",
+                "value": 1.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "강철 판금 부츠": {
+        "id": "arm_249",
+        "category": "Boots",
+        "grade": "고급",
+        "name": "강철 판금 부츠",
+        "defense": {
+            "min_def": 25,
+            "max_def": 35
+        },
+        "display_option": "5%물리 피해 감소 +5%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "PHYS_DMG_REDUCTION",
+                "value": 5.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "암살자의 족비 (Tabi)": {
+        "id": "arm_250",
+        "category": "Boots",
+        "grade": "고급",
+        "name": "암살자의 족비 (Tabi)",
+        "defense": {
+            "min_def": 10,
+            "max_def": 180
+        },
+        "display_option": ".08발소리 제거 (어그로 감소)",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": ".08발소리 제거 (어그로 감소)"
+            }
+        ]
+    },
+    "왕실 의장대 부츠": {
+        "id": "arm_251",
+        "category": "Boots",
+        "grade": "고급",
+        "name": "왕실 의장대 부츠",
+        "defense": {
+            "min_def": 15,
+            "max_def": 250
+        },
+        "display_option": ".05",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": ".05"
+            }
+        ]
+    },
+    "스파이크 부츠": {
+        "id": "arm_252",
+        "category": "Boots",
+        "grade": "고급",
+        "name": "스파이크 부츠",
+        "defense": {
+            "min_def": 18,
+            "max_def": 280
+        },
+        "display_option": ".03밟기/발차기 데미지 +50%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": ".03밟기/발차기 데미지 +50%"
+            }
+        ]
+    },
+    "정글 탐험가 부츠": {
+        "id": "arm_253",
+        "category": "Boots",
+        "grade": "고급",
+        "name": "정글 탐험가 부츠",
+        "defense": {
+            "min_def": 12,
+            "max_def": 200
+        },
+        "display_option": ".06둔화(Slow) 저항 +20%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": ".06둔화(Slow) 저항 +20%"
+            }
+        ]
+    },
+    "무희의 발찌": {
+        "id": "arm_254",
+        "category": "Boots",
+        "grade": "고급",
+        "name": "무희의 발찌",
+        "defense": {
+            "min_def": 5,
+            "max_def": 100
+        },
+        "display_option": ".1회피 +5%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "EVASION",
+                "value": 5.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "사슬 경갑": {
+        "id": "arm_255",
+        "category": "Boots",
+        "grade": "고급",
+        "name": "사슬 경갑",
+        "defense": {
+            "min_def": 20,
+            "max_def": 300
+        },
+        "display_option": ".02",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": ".02"
+            }
+        ]
+    },
+    "코끼리 가죽 장화": {
+        "id": "arm_256",
+        "category": "Boots",
+        "grade": "고급",
+        "name": "코끼리 가죽 장화",
+        "defense": {
+            "min_def": 22,
+            "max_def": 320
+        },
+        "display_option": ".03함정 피해 감소 +30%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": ".03함정 피해 감소 +30%"
+            }
+        ]
+    },
+    "바람의 걸음": {
+        "id": "arm_257",
+        "category": "Boots",
+        "grade": "희귀",
+        "name": "바람의 걸음",
+        "defense": {
+            "min_def": 40,
+            "max_def": 600
+        },
+        "display_option": ".2대쉬 거리 +20%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": ".2대쉬 거리 +20%"
+            }
+        ]
+    },
+    "나가 비늘 부츠": {
+        "id": "arm_258",
+        "category": "Boots",
+        "grade": "희귀",
+        "name": "나가 비늘 부츠",
+        "defense": {
+            "min_def": 50,
+            "max_def": 700
+        },
+        "display_option": ".1독 장판 위에서 이속 증가",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": ".1독 장판 위에서 이속 증가"
+            }
+        ]
+    },
+    "용암 딛는 자": {
+        "id": "arm_259",
+        "category": "Boots",
+        "grade": "희귀",
+        "name": "용암 딛는 자",
+        "defense": {
+            "min_def": 60,
+            "max_def": 800
+        },
+        "display_option": ".08용암 장판 데미지 무효",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": ".08용암 장판 데미지 무효"
+            }
+        ]
+    },
+    "서리발": {
+        "id": "arm_260",
+        "category": "Boots",
+        "grade": "희귀",
+        "name": "서리발",
+        "defense": {
+            "min_def": 45,
+            "max_def": 650
+        },
+        "display_option": ".1얼음 위에서 미끄러지지 않음",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": ".1얼음 위에서 미끄러지지 않음"
+            }
+        ]
+    },
+    "유령의 발": {
+        "id": "arm_261",
+        "category": "Boots",
+        "grade": "희귀",
+        "name": "유령의 발",
+        "defense": {
+            "min_def": 20,
+            "max_def": 400
+        },
+        "display_option": ".15함정 무시 (부유)",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": ".15함정 무시 (부유)"
+            }
+        ]
+    },
+    "비취 경갑": {
+        "id": "arm_262",
+        "category": "Boots",
+        "grade": "희귀",
+        "name": "비취 경갑",
+        "defense": {
+            "min_def": 55,
+            "max_def": 750
+        },
+        "display_option": ".12속박 저항 +50%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "속박_RESIST",
+                "value": 50.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "그림자 추적자": {
+        "id": "arm_263",
+        "category": "Boots",
+        "grade": "희귀",
+        "name": "그림자 추적자",
+        "defense": {
+            "min_def": 30,
+            "max_def": 500
+        },
+        "display_option": ".15적 처치 시 3초간 이속 +30%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": ".15적 처치 시 3초간 이속 +30%"
+            }
+        ]
+    },
+    "헤르메스의 날개신": {
+        "id": "arm_264",
+        "category": "Boots",
+        "grade": "전설",
+        "name": "헤르메스의 날개신",
+        "defense": {
+            "min_def": 100,
+            "max_def": 1500
+        },
+        "display_option": ".3(고유) 대쉬 쿨타임 50% 감소",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": ".3(고유) 대쉬 쿨타임 50% 감소"
+            }
+        ]
+    },
+    "아수라의 짓밟기": {
+        "id": "arm_265",
+        "category": "Boots",
+        "grade": "전설",
+        "name": "아수라의 짓밟기",
+        "defense": {
+            "min_def": 180,
+            "max_def": 2500
+        },
+        "display_option": ".1(고유) 착지/점프 시 주변 지진 발생",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": ".1(고유) 착지/점프 시 주변 지진 발생"
+            }
+        ]
+    },
+    "공허의 발자국": {
+        "id": "arm_266",
+        "category": "Boots",
+        "grade": "전설",
+        "name": "공허의 발자국",
+        "defense": {
+            "min_def": 120,
+            "max_def": 1800
+        },
+        "display_option": ".2(고유) 텔레포트 스킬 거리 2배 증가",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": ".2(고유) 텔레포트 스킬 거리 2배 증가"
+            }
+        ]
+    },
+    "천상의 연꽃 걸음": {
+        "id": "arm_267",
+        "category": "Boots",
+        "grade": "전설",
+        "name": "천상의 연꽃 걸음",
+        "defense": {
+            "min_def": 140,
+            "max_def": 2000
+        },
+        "display_option": ".15(고유) 이동 경로에 힐링 장판 생성",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": ".15(고유) 이동 경로에 힐링 장판 생성"
+            }
+        ]
+    },
+    "번개 질주": {
+        "id": "arm_268",
+        "category": "Boots",
+        "grade": "신화",
+        "name": "번개 질주",
+        "defense": {
+            "min_def": 250,
+            "max_def": 3500
+        },
+        "display_option": ".5(고유) 이동만 해도 주변 적에게 전기 데미지",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": ".5(고유) 이동만 해도 주변 적에게 전기 데미지"
+            }
+        ]
+    },
+    "용왕의 파도": {
+        "id": "arm_269",
+        "category": "Boots",
+        "grade": "신화",
+        "name": "용왕의 파도",
+        "defense": {
+            "min_def": 300,
+            "max_def": 4500
+        },
+        "display_option": ".25(고유) 물 위를 걸을 수 있음",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": ".25(고유) 물 위를 걸을 수 있음"
+            }
+        ]
+    },
+    "순간이동의 신발": {
+        "id": "arm_270",
+        "category": "Boots",
+        "grade": "신화",
+        "name": "순간이동의 신발",
+        "defense": {
+            "min_def": 200,
+            "max_def": 3001
+        },
+        "display_option": "(고유) 걷기 모션이 점멸(Blink)로 변경",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "(고유) 걷기 모션이 점멸(Blink)로 변경"
+            }
+        ]
+    }
+}

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UI;
 using UnityEngine;
 
 namespace World
@@ -10,21 +11,27 @@ namespace World
     }
 
     [DisallowMultipleComponent]
-    public class StageItemChest : MonoBehaviour
+    public class StageItemChest : MonoBehaviour, IStageInteractable
     {
         [SerializeField] private string chestId = "common_chest";
         [SerializeField] private StageChestLootCatalog lootCatalog;
         [SerializeField] private bool requireInteraction = true;
-        [SerializeField] private KeyCode interactKey = KeyCode.E;
+        [SerializeField] private KeyCode interactKey = KeyCode.N;
         [SerializeField] private bool autoOpenOnEnter;
         [SerializeField] private bool openOnlyOnce = true;
         [SerializeField] private bool persistOpenState = true;
+        [Header("Prompt")]
+        [SerializeField] private bool showInteractionPrompt = true;
+        [SerializeField] private string interactionPrompt = "N / 터치 - 상자 열기";
+        [SerializeField, Min(80f)] private float promptWidth = 260f;
+        [SerializeField, Min(28f)] private float promptHeight = 46f;
 
         private string _stageId = string.Empty;
         private Vector2Int _stageCell;
         private bool _playerInside;
         private GameObject _playerObject;
         private bool _isOpened;
+        private GUIStyle _promptStyle;
 
         public void Configure(string stageId, Vector2Int stageCell, string configuredChestId, StageChestLootCatalog configuredCatalog)
         {
@@ -44,10 +51,29 @@ namespace World
 
         private void Update()
         {
-            if (!requireInteraction || !_playerInside)
+            if (!requireInteraction || !_playerInside || StorageUI.IsOpen)
                 return;
 
-            if (Input.GetKeyDown(interactKey))
+            if (Input.GetKeyDown(interactKey) && CanInteract(_playerObject))
+                TryOpenChest();
+        }
+
+        private void OnGUI()
+        {
+            if (!ShouldShowPrompt())
+                return;
+
+            GUIStyle style = GetPromptStyle();
+            float scale = Mathf.Clamp(Screen.height / 720f, 0.8f, 1.2f);
+            float width = promptWidth * scale;
+            float height = promptHeight * scale;
+            Rect rect = new Rect(
+                (Screen.width - width) * 0.5f,
+                Screen.height * 0.72f,
+                width,
+                height);
+
+            if (GUI.Button(rect, interactionPrompt, style))
                 TryOpenChest();
         }
 
@@ -72,10 +98,28 @@ namespace World
                 _playerObject = null;
         }
 
-        private void TryOpenChest()
+        public bool CanInteract(GameObject player)
+        {
+            return _playerInside &&
+                   !StorySceneManager.IsOverlayActive &&
+                   !StorageUI.IsOpen &&
+                   (!openOnlyOnce || !_isOpened);
+        }
+
+        public bool TryInteract(GameObject player)
+        {
+            if (player != null)
+                _playerObject = player;
+            if (!CanInteract(player))
+                return false;
+
+            return TryOpenChest();
+        }
+
+        private bool TryOpenChest()
         {
             if (_isOpened && openOnlyOnce)
-                return;
+                return false;
 
             int seed = BuildSeed();
             List<StageGrantedItem> grantedItems;
@@ -93,6 +137,7 @@ namespace World
 
             DeliverItems(grantedItems);
             SetOpenedState(true);
+            return true;
         }
 
         private void DeliverItems(List<StageGrantedItem> grantedItems)
@@ -190,6 +235,31 @@ namespace World
                 return string.Empty;
 
             return $"SAMSARA.ItemChest.Opened.{_stageId}.{_stageCell.x}.{_stageCell.y}.{chestId}";
+        }
+
+        private bool ShouldShowPrompt()
+        {
+            return showInteractionPrompt &&
+                   requireInteraction &&
+                   _playerInside &&
+                   _playerObject != null &&
+                   CanInteract(_playerObject);
+        }
+
+        private GUIStyle GetPromptStyle()
+        {
+            if (_promptStyle == null)
+            {
+                _promptStyle = new GUIStyle(GUI.skin.button)
+                {
+                    alignment = TextAnchor.MiddleCenter,
+                    fontStyle = FontStyle.Bold,
+                    wordWrap = true
+                };
+            }
+
+            _promptStyle.fontSize = Mathf.RoundToInt(Mathf.Clamp(Screen.height / 720f, 0.8f, 1.2f) * 18f);
+            return _promptStyle;
         }
     }
 }

@@ -1,5 +1,6 @@
 using UnityEngine;
 using Combat;
+using World;
 
 namespace Player
 {
@@ -13,6 +14,7 @@ namespace Player
 
         [Header("References")]
         [SerializeField] private Transform attackPoint; // Offset for attack center
+        private StageManager _stageManager;
 
         private void Update()
         {
@@ -21,6 +23,9 @@ namespace Player
                 // Spacebar or Left Click
                 if (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0))
                 {
+                    if (IsCombatSuppressedByStage())
+                        return;
+
                     Attack();
                     // Visual Flash
                     var sr = GetComponent<SpriteRenderer>();
@@ -60,7 +65,19 @@ namespace Player
 
                 if (enemy.TryGetComponent<IDamageable>(out var damageable))
                 {
-                    damageable.TakeDamage(damage, DamagePopupStyle.PlayerToEnemy);
+                    DamageLogContext damageContext = null;
+                    PlayerMovement playerMovement = GetComponent<PlayerMovement>();
+                    if (playerMovement != null)
+                        damageContext = playerMovement.BuildOutgoingDamageLogContext(damage);
+                    damageContext ??= new DamageLogContext
+                    {
+                        attackerName = string.IsNullOrWhiteSpace(gameObject.name) ? "Player" : gameObject.name.Trim(),
+                        attackLabel = "기본 공격",
+                        weaponName = string.IsNullOrWhiteSpace(gameObject.name) ? string.Empty : gameObject.name.Trim(),
+                        rawDamage = damage
+                    };
+
+                    damageable.TakeDamage(damage, DamagePopupStyle.PlayerToEnemy, damageContext);
                     Debug.Log($"[PlayerWeapon] Hit {enemy.name}!");
                 }
             }
@@ -71,6 +88,15 @@ namespace Player
             if (attackPoint == null)
                 return;
             Gizmos.DrawWireSphere(attackPoint.position, attackRange);
+        }
+
+        private bool IsCombatSuppressedByStage()
+        {
+            if (_stageManager == null)
+                _stageManager = FindFirstObjectByType<StageManager>();
+
+            StageDefinition stage = _stageManager != null ? _stageManager.CurrentStage : null;
+            return stage != null && stage.MapArchetype == StageMapArchetype.Village;
         }
     }
 }

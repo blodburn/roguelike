@@ -20,6 +20,8 @@ namespace World
         [SerializeField] private List<StageNamedPrefabEntry> enemyPrefabs = new List<StageNamedPrefabEntry>();
         [SerializeField] private List<StageNamedPrefabEntry> npcPrefabs = new List<StageNamedPrefabEntry>();
         [SerializeField] private List<StageNamedPrefabEntry> bossPrefabs = new List<StageNamedPrefabEntry>();
+        [SerializeField] private List<StageNamedPrefabEntry> chestPrefabs = new List<StageNamedPrefabEntry>();
+        [SerializeField] private List<StageNamedPrefabEntry> storagePrefabs = new List<StageNamedPrefabEntry>();
 
         public bool TryGetByType(StageObjectPointType type, string id, out StageNamedPrefabEntry entry)
         {
@@ -64,6 +66,10 @@ namespace World
                     return npcPrefabs;
                 case StageObjectPointType.BossPoint:
                     return bossPrefabs;
+                case StageObjectPointType.GoldBox:
+                    return chestPrefabs;
+                case StageObjectPointType.Storage:
+                    return storagePrefabs;
                 case StageObjectPointType.Enemy:
                 case StageObjectPointType.RespawnPoint:
                 default:
@@ -109,6 +115,8 @@ namespace World
             ValidateList(enemyPrefabs, "enemy");
             ValidateList(npcPrefabs, "npc");
             ValidateList(bossPrefabs, "boss");
+            ValidateList(chestPrefabs, "chest");
+            ValidateList(storagePrefabs, "storage");
         }
 
         private static void ValidateList(List<StageNamedPrefabEntry> list, string prefix)

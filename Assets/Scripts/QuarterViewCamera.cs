@@ -13,8 +13,8 @@ public class QuarterViewCamera : MonoBehaviour
     public Renderer targetRenderer;
 
     [Header("Quarter view")]
-    public float distance = 22f;
-    public Vector3 viewAngle = new Vector3(40f, 45f, 0f);
+    public float distance = 11f;
+    public Vector3 viewAngle = new Vector3(50f, 45f, 0f);
 
     [Header("Target")]
     public Vector3 targetOffset = Vector3.zero;

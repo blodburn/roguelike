@@ -1,0 +1,863 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &3100663021089338209
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6874584590210671055, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7627136
+      objectReference: {fileID: 0}
+    - target: {fileID: -6874584590210671055, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.6444809
+      objectReference: {fileID: 0}
+    - target: {fileID: -6874584590210671055, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.053525165
+      objectReference: {fileID: 0}
+    - target: {fileID: -6874584590210671055, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.006886391
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      propertyPath: m_Name
+      value: Monster_Auto
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: d47085926416c408cbe7e5454a8b0db2, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      propertyPath: m_WarningMessage
+      value: "\nBinding warning: Some generic clip(s) animate transforms that are
+        already bound by a Humanoid avatar. These transforms can only be changed
+        by Humanoid clips.\n\tTransform 'mixamorig:Hips'\n\tTransform 'mixamorig:LeftFoot'\n\tTransform
+        'mixamorig:LeftHandIndex1'\n\tTransform 'mixamorig:Spine1'\n\tTransform 'mixamorig:LeftToeBase'\n\tTransform
+        'mixamorig:LeftHandThumb3'\n\tTransform 'mixamorig:RightArm'\n\tTransform
+        'mixamorig:LeftLeg'\n\tTransform 'mixamorig:LeftShoulder'\n\tTransform 'mixamorig:RightHandIndex3'\n\tand
+        more ...\n\tFrom animation clip 'Slingshot Monkey_Move_idle'"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4148787483803909251}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 197036325605720232}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2414904057774986533}
+  m_SourcePrefab: {fileID: 100100000, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+--- !u!1 &2866168733594095152 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+  m_PrefabInstance: {fileID: 3100663021089338209}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4148787483803909251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2866168733594095152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99a7e7efdd2454c75b85e6f8be44a573, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy.EnemyAnimationBridge
+  animator: {fileID: 8821796576381406960}
+  autoResolveAnimator: 1
+  preferDirectClipPlayback: 0
+  movingBoolParameter: IsMoving
+  runningBoolParameter: IsRunning
+  deadBoolParameter: IsDead
+  attackTriggerParameter: Attack
+  attackVariantIntParameter: AttackVariant
+  moveSpeedFloatParameter: MoveSpeed
+  attackVariantCount: 1
+  idleClip: {fileID: 7400000, guid: b1ec0de2ce0c24b7ba734aec9b41b16d, type: 2}
+  walkClip: {fileID: 7400000, guid: 3e87997771ba346a594ac65c6a6f63b0, type: 2}
+  runClip: {fileID: 7400000, guid: 390e5bffeab74416891999fcb21c51af, type: 2}
+  attackClips:
+  - {fileID: 7400000, guid: 60ec0ae9a8125446f8a90f9e9befc157, type: 2}
+  deathClip: {fileID: 7400000, guid: 34885aa4ad19b4842abb9ab793580aff, type: 2}
+--- !u!114 &197036325605720232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2866168733594095152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d906abdd5177d40d4b3d47e7ddf78fe5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy.EnemyController
+  target: {fileID: 0}
+  maxHealth: 95
+  maxStamina: 100
+  currentStaminaDebug: 0
+  staminaWalkCostPerSecond: 0.5
+  staminaRunCostPerSecond: 1
+  staminaAttackCost: 10
+  staminaMoveRegenMultiplier: 0.5
+  staminaRegenIntervalSeconds: 0.5
+  staminaFleeThresholdRatio: 0.2
+  staminaFleeRecoverRatio: 0.4
+  showHealthBar: 1
+  healthBarLocalOffset: {x: 0, y: 0, z: 0}
+  healthBarTopMargin: 0.22
+  healthBarWidth: 1.1
+  healthBarHeight: 0.055
+  healthBarMaxWidth: 1.9
+  healthBarFillColor: {r: 0.1, g: 0.95, b: 0.25, a: 1}
+  healthBarBackgroundColor: {r: 0.08, g: 0.08, b: 0.08, a: 0.85}
+  bodyHitPoint: {fileID: 0}
+  bodyHitRadius: 0.55
+  headHitPoint: {fileID: 0}
+  headHitRadius: 0.5
+  playerCenterYOffset: 0.9
+  moveSpeed: 2.7473683
+  chargeSpeed: 3.1594734
+  chargeStopDistance: 1.15
+  chargeStartDistance: 2.8
+  collideDistance: 1.52
+  collideKnockback: 0.9
+  collideCooldown: 0.7
+  preventOverlapWithOtherEnemies: 1
+  enemySeparationDistance: 1.05
+  enemySeparationWeight: 1.25
+  enemySeparationResolveSpeed: 5
+  enemyPersonalSpaceScale: 0.55
+  preventEnemyPassingPlayer: 1
+  playerBlockDistance: 1.05
+  playerBlockPadding: 0.08
+  respectStageWalkable: 1
+  preventPassingThroughGeometry: 1
+  geometryBlockMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  geometryProbeRadius: 0.28
+  geometryProbeHeightOffset: 0.8
+  headAttackRange: 1.9
+  headAttackDuration: 0.45
+  headAttackCooldown: 1.25
+  headSwingAngle: 22
+  headForwardPunch: 0.22
+  headAttackDamage: 2
+  useRandomAttackAnimationVariant: 1
+  attackAnimationVariantCountOverride: 0
+  attackArchetype: 2
+  sightRange: 20
+  useAttackAnimationTrigger: 1
+  enableIdlePatrolWhenUnaware: 1
+  idlePatrolRadius: 6
+  idlePatrolSpeedMultiplier: 0.55
+  idlePatrolPauseRange: {x: 0.45, y: 1.15}
+  idlePatrolReachDistance: 0.3
+  agileSprintSpeed: 3.901263
+  agileFleeHpRatio: 0.3
+  agileLeapMinDistance: 2.15
+  agileLeapRange: 5.3573685
+  agileLeapCooldown: 1.6
+  agileLeapDistance: 2.0605264
+  agileLeapDamageBonus: 1
+  agileLeapWindup: 0.12
+  agileLeapTravelDuration: 0.24
+  rangedAttackRange: 10
+  rangedAttackCooldown: 1.35
+  rangedAttackDamage: 2
+  rangedKeepDistance: 6
+  rangedRetreatDistance: 3
+  rangedSupportBackDistance: 2.2
+  rangedUseMeleeWhenClose: 1
+  rangedProjectilePrefab: {fileID: 0}
+  rangedProjectileSpeed: 12
+  rangedProjectileLifetime: 4
+  rangedProjectileHitRadius: 0.3
+  rangedProjectileSpawnHeight: 1.2
+  rangedProjectileDamageMultiplier: 1
+  rangedProjectileDamageBonus: 0
+  defensiveChargeDistance: 6.7310524
+  defensiveChargeSpeed: 4.258421
+  defensiveChargeCooldown: 1.95
+  defensiveChargeMinDistance: 2.5
+  defensiveChargeDashDistance: 2.4726315
+  defensiveChargeDamageBonus: 2
+  defensiveChargeWindup: 0.18
+  defensiveChargeTravelDuration: 0.3
+  damageFromPlayerSlash: 1
+  useBaseStatAttackDefense: 1
+  playerSlashHitDistance: 2.2
+  playerSlashRadius: 1
+  playerSlashForwardOffset: 1.2
+  playerSlashHeightOffset: 0.9
+  requireFacingForPlayerSlash: 0
+  playerSlashFacingDot: -0.25
+  playerSlashHitWindowSeconds: 0.85
+  requirePlayerAttackAnimationForSlash: 1
+  playerSlashActiveNormalizedStart: 0.35
+  playerSlashActiveNormalizedEnd: 0.82
+  currentHealthDebug: 0
+  hitPulseDuration: 0.18
+  hitPulseScale: 0.12
+  hitShakeAngle: 9
+  deathFallDuration: 0.55
+  deathTiltAngle: 85
+  visualRoot: {fileID: 0}
+  useBaseStatHp: 1
+  useBaseStatMoveSpeed: 1
+  useBaseStatEvasion: 1
+--- !u!114 &2414904057774986533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2866168733594095152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc3888d4d79fb44dc8e4539130b151dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Core.Stats.BaseStatComponent
+  runtimeStats:
+    keyId: r1v1_002
+    displayName: "\uB3CC\uD314\uB9E4 \uC6D0\uC22D\uC774"
+    description: "\uB3CC\uC744 \uB358\uC9D0."
+    health: 95
+    mana: 50
+    stamina: 100
+    moveSpeed: 8.5
+    attack: 23
+    defense: 7
+    strength: 0
+    vitality: 0
+    agility: 0
+    focus: 0
+    intelligence: 0
+    masteryPhysicalDestructionPercent: 0
+    masteryMagicDestructionPercent: 0
+    masteryAttackSpeedPercent: 0
+    masteryCriticalChancePercent: 0
+    masteryCriticalDamagePercent: 0
+    masteryArmorPenetrationPercent: 0
+    masteryAreaRangePercent: 0
+    masteryMaxLifePercent: 0
+    masteryDefenseFlat: 0
+    masteryEvasionPercent: 0
+    masteryToughnessPercent: 0
+    masteryCooldownReductionPercent: 0
+    masteryMoveSpeedPercent: 0
+    masteryLuck: 0
+    masteryVitalityRegenPerSecond: 0
+    element:
+      elementKey: None
+      value: 0
+--- !u!95 &8821796576381406960 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 1dd4f0fe7c5494f0ab903056a0f956a0, type: 3}
+  m_PrefabInstance: {fileID: 3100663021089338209}
+  m_PrefabAsset: {fileID: 0}
+--- !u!90 &1951749214754384915
+Avatar:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Monster_Auto_Avatar
+  m_AvatarSize: 5876
+  m_Avatar:
+    serializedVersion: 3
+    m_AvatarSkeleton:
+      data:
+        m_Node:
+        - m_ParentId: -1
+          m_AxesId: -1
+        - m_ParentId: 0
+          m_AxesId: -1
+        - m_ParentId: 0
+          m_AxesId: -1
+        - m_ParentId: 0
+          m_AxesId: -1
+        - m_ParentId: 3
+          m_AxesId: -1
+        - m_ParentId: 4
+          m_AxesId: -1
+        - m_ParentId: 5
+          m_AxesId: -1
+        - m_ParentId: 6
+          m_AxesId: -1
+        - m_ParentId: 7
+          m_AxesId: -1
+        - m_ParentId: 3
+          m_AxesId: -1
+        - m_ParentId: 9
+          m_AxesId: -1
+        - m_ParentId: 10
+          m_AxesId: -1
+        - m_ParentId: 11
+          m_AxesId: -1
+        - m_ParentId: 12
+          m_AxesId: -1
+        - m_ParentId: 3
+          m_AxesId: -1
+        - m_ParentId: 14
+          m_AxesId: -1
+        - m_ParentId: 15
+          m_AxesId: -1
+        - m_ParentId: 16
+          m_AxesId: -1
+        - m_ParentId: 17
+          m_AxesId: -1
+        - m_ParentId: 18
+          m_AxesId: -1
+        - m_ParentId: 19
+          m_AxesId: -1
+        - m_ParentId: 20
+          m_AxesId: -1
+        - m_ParentId: 21
+          m_AxesId: -1
+        - m_ParentId: 22
+          m_AxesId: -1
+        - m_ParentId: 23
+          m_AxesId: -1
+        - m_ParentId: 20
+          m_AxesId: -1
+        - m_ParentId: 25
+          m_AxesId: -1
+        - m_ParentId: 26
+          m_AxesId: -1
+        - m_ParentId: 27
+          m_AxesId: -1
+        - m_ParentId: 16
+          m_AxesId: -1
+        - m_ParentId: 29
+          m_AxesId: -1
+        - m_ParentId: 30
+          m_AxesId: -1
+        - m_ParentId: 16
+          m_AxesId: -1
+        - m_ParentId: 32
+          m_AxesId: -1
+        - m_ParentId: 33
+          m_AxesId: -1
+        - m_ParentId: 34
+          m_AxesId: -1
+        - m_ParentId: 35
+          m_AxesId: -1
+        - m_ParentId: 36
+          m_AxesId: -1
+        - m_ParentId: 37
+          m_AxesId: -1
+        - m_ParentId: 38
+          m_AxesId: -1
+        - m_ParentId: 35
+          m_AxesId: -1
+        - m_ParentId: 40
+          m_AxesId: -1
+        - m_ParentId: 41
+          m_AxesId: -1
+        - m_ParentId: 42
+          m_AxesId: -1
+        - m_ParentId: 0
+          m_AxesId: -1
+        - m_ParentId: 44
+          m_AxesId: -1
+        - m_ParentId: 45
+          m_AxesId: -1
+        - m_ParentId: 46
+          m_AxesId: -1
+        - m_ParentId: 47
+          m_AxesId: -1
+        m_ID: 0000000033ebb03cf373dbaa57f08b865954895b6797563ad71f9e023d0d75345751bbca0ae139da3db85397c076a7563d04f0ab15660529ae1febdf767dd62d00b76ea4e4715a4a4daf0563d087219ee04eecfcaf443a0bee4a87e37f79fccf5c8cf1c5d33ba96d3b08e109f11f64365d6450211750d1c0fc6004590aecc9654f560b896f68a039897f51bcd7afb66480962d98bcb63b63af6eeb4a9786b063fce9befeb1272eaa128cb2e6470585df8083706adcf489e06d9ff898521bc0586651a6f0
+        m_AxesArray: []
+    m_AvatarSkeletonPose:
+      data:
+        m_X:
+        - t: {x: 0, y: 0, z: 0}
+          q: {x: 0, y: 0, z: 0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -7.3588915, y: 4.958309, z: 6.925791}
+          q: {x: 0.21255732, y: 0.90479696, z: -0.08438931, w: -0.35922182}
+          s: {x: 100, y: 100.00001, z: 99.99999}
+        - t: {x: -4.0762453, y: 5.903862, z: -1.005454}
+          q: {x: 0.16907576, y: -0.75588036, z: 0.27217138, w: 0.57094747}
+          s: {x: 100.00001, y: 100, z: 100}
+        - t: {x: -0.0000037936422, y: 0.48602042, z: -0.007419428}
+          q: {x: 0.0000017693125, y: -0.00000015334977, z: 0.00005697966, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.068805486, y: -0.03480478, z: 0.007997761}
+          q: {x: -0.015051133, y: 0.1164594, z: 0.99177754, w: 0.050871864}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.0000000023515274, y: 0.21592826, z: -0.0000000019447428}
+          q: {x: -0.29307726, y: 0.16174966, z: 0.05105524, w: 0.94092304}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -1.9076725e-10, y: 0.19792177, z: 0.0000000011538024}
+          q: {x: 0.6444808, y: -0.05352516, z: 0.0068863905, w: 0.76271355}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -2.3844568e-10, y: 0.10958022, z: 0.0000000010062051}
+          q: {x: 0.23743962, y: -0.026310507, z: 0.0064336024, w: 0.97102463}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -2.0441362e-10, y: 0.045902085, z: -9.497256e-12}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 0.068805486, y: -0.03480478, z: 0.0037252998}
+          q: {x: 0.015992254, y: 0.12632844, z: 0.9905769, w: -0.05042596}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 0.0000000018280243, y: 0.21668802, z: -0.0000000019435804}
+          q: {x: -0.30199835, y: -0.15563047, z: -0.050440375, w: 0.9391656}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -3.2306397e-11, y: 0.1982301, z: -6.3461694e-11}
+          q: {x: 0.6468614, y: 0.051140256, z: -0.0040049586, w: 0.7608804}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 1.8683938e-10, y: 0.11080034, z: 4.8927284e-10}
+          q: {x: 0.23412295, y: 0.02086722, z: -0.0050263824, w: 0.97197}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -2.1977078e-11, y: 0.04564635, z: -8.632582e-11}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0.062718056, z: 0.0050099087}
+          q: {x: 0.039843082, y: -0.0000021171252, z: -0.00005694052, w: 0.99920595}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0.07340412, z: -4.4215565e-11}
+          q: {x: -8.075644e-27, y: 1.1817731e-14, z: 6.833498e-13, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0.08389047, z: 3.3574196e-10}
+          q: {x: 0, y: 0, z: 8.3619256e-29, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.049086984, y: 0.088295124, z: 0.0003506323}
+          q: {x: 0.49256232, y: -0.5077332, z: 0.49464405, w: 0.5048927}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -3.062638e-11, y: 0.09386381, z: -3.1320752e-10}
+          q: {x: 0.012814308, y: 0.04409982, z: -0.0019026301, w: 0.99894315}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -1.7453416e-12, y: 0.14725423, z: 5.6122007e-10}
+          q: {x: -0.00000009392208, y: 0.25318027, z: 0.00000020621572, w: 0.96741915}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.0000000024977744, y: 0.18578088, z: -9.9405996e-12}
+          q: {x: -0.019009724, y: -0.49208462, z: -0.010749123, w: 0.8702734}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.00000000258564, y: 0.08231754, z: 0.0035976316}
+          q: {x: 0.018842906, y: 0.020307621, z: -0.15878238, w: 0.9869249}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.015556379, y: 0.04697614, z: 6.2584643e-10}
+          q: {x: 0.00080280926, y: -0.017274681, z: 0.26989144, w: 0.9627355}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 0.00932319, y: 0.04038837, z: 2.8390174e-10}
+          q: {x: 0.0009885172, y: 0.004136978, z: 0.0076630414, w: 0.9999616}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 0.006233188, y: 0.02523145, z: -9.467102e-10}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 0.016291374, y: 0.04626966, z: -0.0000000064349184}
+          q: {x: 0.10368919, y: -0.016224869, z: -0.33894998, w: 0.9349322}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.0011031145, y: 0.039227657, z: -0.0000000017875191}
+          q: {x: 0.00059638964, y: 0.0071247946, z: 0.11134632, w: 0.99375594}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 0.0058363345, y: 0.029540211, z: 4.6576226e-10}
+          q: {x: 0.0000002069614, y: -0.0000022389365, z: -0.2144752, w: 0.97672945}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.004733222, y: 0.019573322, z: 0.0000000010607871}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0.094376735, z: 0.000000007978595}
+          q: {x: -0.03984473, y: 5.1658713e-14, z: 2.2549445e-13, w: 0.9992059}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0.029218273, z: 0.038981333}
+          q: {x: 0, y: 0, z: 1.1657064e-31, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0.09322956, z: 0.12438154}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 0.049086984, y: 0.08831658, z: 0.0006192659}
+          q: {x: 0.49401096, y: 0.5065624, z: -0.49295592, w: 0.5063025}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -9.674004e-12, y: 0.09386382, z: 2.309349e-11}
+          q: {x: 0.012920327, y: -0.039437015, z: -0.0008994591, w: 0.9991381}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -5.294254e-13, y: 0.14725389, z: -0.0000000014925154}
+          q: {x: 0.000000012431767, y: -0.25930452, z: -0.00000033069796, w: 0.96579564}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 4.3964543e-10, y: 0.1854796, z: -0.0000000010571848}
+          q: {x: -0.011285611, y: 0.47677913, z: 0.0061221123, w: 0.8789294}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.0000000012366062, y: 0.082654074, z: 0.002122538}
+          q: {x: 0.011540466, y: -0.00912412, z: 0.15820774, w: 0.9872963}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 0.01702576, y: 0.051729407, z: 0.0000000010336818}
+          q: {x: 0.00033355344, y: 0.011141142, z: -0.2840699, w: 0.9587388}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.008290395, y: 0.031397548, z: -1.3124378e-10}
+          q: {x: 0.0018283464, y: -0.00652285, z: -0.015117526, w: 0.9998628}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.008735365, y: 0.029446172, z: -2.4118804e-11}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.020342559, y: 0.044504784, z: 0.000000009386573}
+          q: {x: 0.10580357, y: 0.02580224, z: 0.29905662, w: 0.94800055}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.0019443604, y: 0.03909855, z: -9.1433505e-10}
+          q: {x: 0.000713918, y: -0.008732298, z: -0.03190177, w: 0.99945265}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.0034719186, y: 0.030459728, z: 0.0000000015251589}
+          q: {x: 0.00024373358, y: 0.003062961, z: 0.19179994, w: 0.9814293}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 0.0054162787, y: 0.019380629, z: -6.230067e-11}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0, z: 0}
+          q: {x: -0.00000003774895, y: 0, z: -0, w: 1}
+          s: {x: 100, y: 100, z: 100}
+        - t: {x: -0, y: 0, z: 0}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0, z: 0}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0, z: 0}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0, z: 0}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+    m_DefaultPose:
+      data:
+        m_X:
+        - t: {x: 0, y: 0, z: 0}
+          q: {x: 0, y: 0, z: 0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -7.3588915, y: 4.958309, z: 6.925791}
+          q: {x: 0.21255732, y: 0.90479696, z: -0.08438931, w: -0.35922182}
+          s: {x: 100, y: 100.00001, z: 99.99999}
+        - t: {x: -4.0762453, y: 5.903862, z: -1.005454}
+          q: {x: 0.16907576, y: -0.75588036, z: 0.27217138, w: 0.57094747}
+          s: {x: 100.00001, y: 100, z: 100}
+        - t: {x: -0.0000037936422, y: 0.48602042, z: -0.007419428}
+          q: {x: 0.0000017693125, y: -0.00000015334977, z: 0.00005697966, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.068805486, y: -0.03480478, z: 0.007997761}
+          q: {x: -0.015051133, y: 0.1164594, z: 0.99177754, w: 0.050871864}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.0000000023515274, y: 0.21592826, z: -0.0000000019447428}
+          q: {x: -0.29307726, y: 0.16174966, z: 0.05105524, w: 0.94092304}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -1.9076725e-10, y: 0.19792177, z: 0.0000000011538024}
+          q: {x: 0.6444808, y: -0.05352516, z: 0.0068863905, w: 0.76271355}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -2.3844568e-10, y: 0.10958022, z: 0.0000000010062051}
+          q: {x: 0.23743962, y: -0.026310507, z: 0.0064336024, w: 0.97102463}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -2.0441362e-10, y: 0.045902085, z: -9.497256e-12}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 0.068805486, y: -0.03480478, z: 0.0037252998}
+          q: {x: 0.015992254, y: 0.12632844, z: 0.9905769, w: -0.05042596}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 0.0000000018280243, y: 0.21668802, z: -0.0000000019435804}
+          q: {x: -0.30199835, y: -0.15563047, z: -0.050440375, w: 0.9391656}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -3.2306397e-11, y: 0.1982301, z: -6.3461694e-11}
+          q: {x: 0.6468614, y: 0.051140256, z: -0.0040049586, w: 0.7608804}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 1.8683938e-10, y: 0.11080034, z: 4.8927284e-10}
+          q: {x: 0.23412295, y: 0.02086722, z: -0.0050263824, w: 0.97197}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -2.1977078e-11, y: 0.04564635, z: -8.632582e-11}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0.062718056, z: 0.0050099087}
+          q: {x: 0.039843082, y: -0.0000021171252, z: -0.00005694052, w: 0.99920595}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0.07340412, z: -4.4215565e-11}
+          q: {x: -8.075644e-27, y: 1.1817731e-14, z: 6.833498e-13, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0.08389047, z: 3.3574196e-10}
+          q: {x: 0, y: 0, z: 8.3619256e-29, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.049086984, y: 0.088295124, z: 0.0003506323}
+          q: {x: 0.49256232, y: -0.5077332, z: 0.49464405, w: 0.5048927}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -3.062638e-11, y: 0.09386381, z: -3.1320752e-10}
+          q: {x: 0.012814308, y: 0.04409982, z: -0.0019026301, w: 0.99894315}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -1.7453416e-12, y: 0.14725423, z: 5.6122007e-10}
+          q: {x: -0.00000009392208, y: 0.25318027, z: 0.00000020621572, w: 0.96741915}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.0000000024977744, y: 0.18578088, z: -9.9405996e-12}
+          q: {x: -0.019009724, y: -0.49208462, z: -0.010749123, w: 0.8702734}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.00000000258564, y: 0.08231754, z: 0.0035976316}
+          q: {x: 0.018842906, y: 0.020307621, z: -0.15878238, w: 0.9869249}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.015556379, y: 0.04697614, z: 6.2584643e-10}
+          q: {x: 0.00080280926, y: -0.017274681, z: 0.26989144, w: 0.9627355}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 0.00932319, y: 0.04038837, z: 2.8390174e-10}
+          q: {x: 0.0009885172, y: 0.004136978, z: 0.0076630414, w: 0.9999616}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 0.006233188, y: 0.02523145, z: -9.467102e-10}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 0.016291374, y: 0.04626966, z: -0.0000000064349184}
+          q: {x: 0.10368919, y: -0.016224869, z: -0.33894998, w: 0.9349322}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.0011031145, y: 0.039227657, z: -0.0000000017875191}
+          q: {x: 0.00059638964, y: 0.0071247946, z: 0.11134632, w: 0.99375594}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 0.0058363345, y: 0.029540211, z: 4.6576226e-10}
+          q: {x: 0.0000002069614, y: -0.0000022389365, z: -0.2144752, w: 0.97672945}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.004733222, y: 0.019573322, z: 0.0000000010607871}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0.094376735, z: 0.000000007978595}
+          q: {x: -0.03984473, y: 5.1658713e-14, z: 2.2549445e-13, w: 0.9992059}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0.029218273, z: 0.038981333}
+          q: {x: 0, y: 0, z: 1.1657064e-31, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0.09322956, z: 0.12438154}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 0.049086984, y: 0.08831658, z: 0.0006192659}
+          q: {x: 0.49401096, y: 0.5065624, z: -0.49295592, w: 0.5063025}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -9.674004e-12, y: 0.09386382, z: 2.309349e-11}
+          q: {x: 0.012920327, y: -0.039437015, z: -0.0008994591, w: 0.9991381}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -5.294254e-13, y: 0.14725389, z: -0.0000000014925154}
+          q: {x: 0.000000012431767, y: -0.25930452, z: -0.00000033069796, w: 0.96579564}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 4.3964543e-10, y: 0.1854796, z: -0.0000000010571848}
+          q: {x: -0.011285611, y: 0.47677913, z: 0.0061221123, w: 0.8789294}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.0000000012366062, y: 0.082654074, z: 0.002122538}
+          q: {x: 0.011540466, y: -0.00912412, z: 0.15820774, w: 0.9872963}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 0.01702576, y: 0.051729407, z: 0.0000000010336818}
+          q: {x: 0.00033355344, y: 0.011141142, z: -0.2840699, w: 0.9587388}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.008290395, y: 0.031397548, z: -1.3124378e-10}
+          q: {x: 0.0018283464, y: -0.00652285, z: -0.015117526, w: 0.9998628}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.008735365, y: 0.029446172, z: -2.4118804e-11}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.020342559, y: 0.044504784, z: 0.000000009386573}
+          q: {x: 0.10580357, y: 0.02580224, z: 0.29905662, w: 0.94800055}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.0019443604, y: 0.03909855, z: -9.1433505e-10}
+          q: {x: 0.000713918, y: -0.008732298, z: -0.03190177, w: 0.99945265}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0.0034719186, y: 0.030459728, z: 0.0000000015251589}
+          q: {x: 0.00024373358, y: 0.003062961, z: 0.19179994, w: 0.9814293}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: 0.0054162787, y: 0.019380629, z: -6.230067e-11}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0, z: 0}
+          q: {x: -0.00000003774895, y: 0, z: -0, w: 1}
+          s: {x: 100, y: 100, z: 100}
+        - t: {x: -0, y: 0, z: 0}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0, z: 0}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0, z: 0}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        - t: {x: -0, y: 0, z: 0}
+          q: {x: 0, y: -0, z: -0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+    m_SkeletonNameIDArray: 0000000033ebb03cf373dbaa57f08b86581b9670fafb42bbebec4a7281de5a2175e30634d3ce15ad676defac84aee3fcd964940f2d59c81a987fe9ccbe1dc47d044ccde4ba0b6c602105cc56e070b311f797a79cf91bf3bc434afa25d57afd5276ef99cc856460da3f356943a9056e340a900aaa2b8f79d8e4af9b5fe7d40534c61cf205bc936141b8ca7d3f98d50e125acdaabce09ca32576aca452d539c0cc26b239da9ce330430ad33734a94653aa8083706aabbd6adaf04aa9c9cb8e9f40f0344a1c
+    m_Human:
+      data:
+        serializedVersion: 2
+        m_RootX:
+          t: {x: 0, y: 0, z: 0}
+          q: {x: 0, y: 0, z: 0, w: 1}
+          s: {x: 1, y: 1, z: 1}
+        m_Skeleton:
+          data:
+            m_Node: []
+            m_ID: 
+            m_AxesArray: []
+        m_SkeletonPose:
+          data:
+            m_X: []
+        m_LeftHand:
+          data:
+            m_HandBoneIndex: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+        m_RightHand:
+          data:
+            m_HandBoneIndex: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+        m_HumanBoneIndex: ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+        m_HumanBoneMass:
+        - 0.14545456
+        - 0.12121213
+        - 0.12121213
+        - 0.048484854
+        - 0.048484854
+        - 0.009696971
+        - 0.009696971
+        - 0.030303033
+        - 0.14545456
+        - 0.14545456
+        - 0.012121214
+        - 0.048484854
+        - 0.006060607
+        - 0.006060607
+        - 0.024242427
+        - 0.024242427
+        - 0.01818182
+        - 0.01818182
+        - 0.006060607
+        - 0.006060607
+        - 0.0024242427
+        - 0.0024242427
+        - 0
+        - 0
+        - 0
+        m_Scale: 1
+        m_ArmTwist: 0.5
+        m_ForeArmTwist: 0.5
+        m_UpperLegTwist: 0.5
+        m_LegTwist: 0.5
+        m_ArmStretch: 0.05
+        m_LegStretch: 0.05
+        m_FeetSpacing: 0
+        m_HasLeftHand: 0
+        m_HasRightHand: 0
+        m_HasTDoF: 0
+    m_HumanSkeletonIndexArray: 
+    m_HumanSkeletonReverseIndexArray: 
+    m_RootMotionBoneIndex: -1
+    m_RootMotionBoneX:
+      t: {x: 0, y: 0, z: 0}
+      q: {x: 0, y: 0, z: 0, w: 1}
+      s: {x: 1, y: 1, z: 1}
+    m_RootMotionSkeleton:
+      data:
+        m_Node: []
+        m_ID: 
+        m_AxesArray: []
+    m_RootMotionSkeletonPose:
+      data:
+        m_X: []
+    m_RootMotionSkeletonIndexArray: 
+  m_TOS:
+    2758719232: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2
+    1785758592: node_8173a486_fd3d_49a2_b005_8cecdb17f8d4
+    2884633661: mixamorig:Hips/mixamorig:RightUpLeg/mixamorig:RightLeg/mixamorig:RightFoot/mixamorig:RightToeBase
+    1493459196: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head
+    688219669: mixamorig:Hips/mixamorig:RightUpLeg/mixamorig:RightLeg/mixamorig:RightFoot/mixamorig:RightToeBase/mixamorig:RightToe_End
+    3320941660: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandIndex1/mixamorig:LeftHandIndex2/mixamorig:LeftHandIndex3/mixamorig:LeftHandIndex4
+    3661226250: mixamorig:Hips/mixamorig:RightUpLeg
+    2652997584: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm
+    2855151537: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandThumb1/mixamorig:RightHandThumb2
+    43917271: mixamorig:Hips/mixamorig:LeftUpLeg/mixamorig:LeftLeg/mixamorig:LeftFoot
+    558916701: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandThumb1/mixamorig:LeftHandThumb2/mixamorig:LeftHandThumb3/mixamorig:LeftHandThumb4
+    2566430573: node_8173a486_fd3d_49a2_b005_8cecdb17f8d4/node_6d10c2bb_68da_4e1a_afd9_091d77ab35d1/node_3d444b58_0a6e_4401_96c2_46054012b39a
+    1535726681: mixamorig:Hips/mixamorig:LeftUpLeg
+    1661316941: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm
+    3159457673: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm
+    0: 
+    3234942999: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck
+    3401273687: mixamorig:Hips/mixamorig:LeftUpLeg/mixamorig:LeftLeg/mixamorig:LeftFoot/mixamorig:LeftToeBase/mixamorig:LeftToe_End
+    2538846269: mixamorig:Hips/mixamorig:RightUpLeg/mixamorig:RightLeg
+    2299221583: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder
+    2866508787: Light
+    912531441: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandThumb1/mixamorig:LeftHandThumb2/mixamorig:LeftHandThumb3
+    880086333: mixamorig:Hips/mixamorig:LeftUpLeg/mixamorig:LeftLeg/mixamorig:LeftFoot/mixamorig:LeftToeBase
+    1707731978: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/mixamorig:HeadTop_End
+    1453815488: mixamorig:Hips/mixamorig:RightUpLeg/mixamorig:RightLeg/mixamorig:RightFoot
+    2257317975: mixamorig:Hips
+    2553124480: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandIndex1
+    165742651: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandThumb1/mixamorig:LeftHandThumb2
+    4037431654: node_8173a486_fd3d_49a2_b005_8cecdb17f8d4/node_6d10c2bb_68da_4e1a_afd9_091d77ab35d1/node_3d444b58_0a6e_4401_96c2_46054012b39a/node_524a36fa_4266_45c1_a09f_71d4f4c6a3b9/node_524a36fa_4266_45c1_a09f_71d4f4c6a3b9_mesh0
+    1247441380: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder
+    3750036807: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandThumb1/mixamorig:RightHandThumb2/mixamorig:RightHandThumb3/mixamorig:RightHandThumb4
+    978753383: mixamorig:Hips/mixamorig:LeftUpLeg/mixamorig:LeftLeg
+    1839807443: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandThumb1
+    966813807: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm
+    1672513175: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandIndex1/mixamorig:RightHandIndex2/mixamorig:RightHandIndex3/mixamorig:RightHandIndex4
+    1664857788: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandIndex1/mixamorig:RightHandIndex2
+    3756728238: mixamorig:Hips/mixamorig:Spine
+    3767137500: node_8173a486_fd3d_49a2_b005_8cecdb17f8d4/node_6d10c2bb_68da_4e1a_afd9_091d77ab35d1
+    3817294574: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandIndex1/mixamorig:LeftHandIndex2
+    3489429887: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandIndex1/mixamorig:LeftHandIndex2/mixamorig:LeftHandIndex3
+    4243345120: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand
+    1689694167: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand
+    1256943279: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandIndex1/mixamorig:RightHandIndex2/mixamorig:RightHandIndex3
+    3870460946: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandThumb1/mixamorig:RightHandThumb2/mixamorig:RightHandThumb3
+    188368047: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandIndex1
+    769031542: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1
+    1488984914: node_8173a486_fd3d_49a2_b005_8cecdb17f8d4/node_6d10c2bb_68da_4e1a_afd9_091d77ab35d1/node_3d444b58_0a6e_4401_96c2_46054012b39a/node_524a36fa_4266_45c1_a09f_71d4f4c6a3b9
+    4273924604: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandThumb1
+    1018227507: Camera
+  m_HumanDescription:
+    serializedVersion: 3
+    m_Human: []
+    m_Skeleton: []
+    m_ArmTwist: 0.5
+    m_ForeArmTwist: 0.5
+    m_UpperLegTwist: 0.5
+    m_LegTwist: 0.5
+    m_ArmStretch: 0.05
+    m_LegStretch: 0.05
+    m_FeetSpacing: 0
+    m_GlobalScale: 1
+    m_RootMotionBoneName: 
+    m_HasTranslationDoF: 0
+    m_HasExtraRoot: 0
+    m_SkeletonHasParents: 1

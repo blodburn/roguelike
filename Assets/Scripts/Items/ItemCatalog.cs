@@ -161,7 +161,7 @@ namespace Items
         public string displayName = "Item";
         [TextArea] public string description = string.Empty;
         public ItemCategory category = ItemCategory.Equipment;
-        public EquipmentSlot equipmentSlot = EquipmentSlot.Weapon;
+        public EquipmentSlot equipmentSlot = EquipmentSlot.RightArm;
         public string linkedWeaponId = string.Empty;
         public Sprite icon;
         public bool stackable = false;
@@ -170,12 +170,31 @@ namespace Items
         public int sellPrice = 0;
         public ItemRequirementData requirements = new ItemRequirementData();
         public ItemStatModifierData bonuses = new ItemStatModifierData();
+        [TextArea] public string displayOption = string.Empty;
+        [TextArea] public string effectsJson = "[]";
         public int restoreHealth = 0;
         public int restoreMana = 0;
         public string enhancementTargetId = string.Empty;
         public int enhancementPower = 0;
         public string currencyId = "gold";
         public int currencyAmount = 0;
+
+        // Model
+        public GameObject equipmentModelPrefab;
+        // Sounds
+        public AudioClip swingSound;
+        public AudioClip hitSound;
+        // Attach transform (relative to weapon attach bone)
+        public Vector3 attachLocalPosition = Vector3.zero;
+        public Vector3 attachLocalEuler = Vector3.zero;
+        public Vector3 attachLocalScale = Vector3.one;
+        public bool attachUsingGripMarker = true;
+        // Weight — higher value slows swing animation
+        public float weight = 1f;
+        // Durability
+        public int maxDurability = 100;
+        public int currentDurability = 100;
+        public bool IsUsable => currentDurability > 0;
 
         public void Normalize()
         {
@@ -193,10 +212,19 @@ namespace Items
             requirements.Normalize();
             if (bonuses == null)
                 bonuses = new ItemStatModifierData();
+            if (displayOption == null)
+                displayOption = string.Empty;
+            if (string.IsNullOrWhiteSpace(effectsJson))
+                effectsJson = "[]";
             if (category != ItemCategory.Equipment)
                 linkedWeaponId = string.Empty;
             if (category != ItemCategory.Currency && string.IsNullOrWhiteSpace(currencyId))
                 currencyId = "gold";
+            weight = Mathf.Max(0.1f, weight);
+            maxDurability = Mathf.Max(1, maxDurability);
+            currentDurability = Mathf.Clamp(currentDurability, 0, maxDurability);
+            if (attachLocalScale == Vector3.zero)
+                attachLocalScale = Vector3.one;
         }
     }
 

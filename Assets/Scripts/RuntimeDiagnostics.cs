@@ -7,6 +7,7 @@ public class RuntimeDiagnostics : MonoBehaviour
     private Transform player;
     private Camera cam;
     private Animator anim;
+    private QuarterViewCamera quarterViewCamera;
     private float lastLogTime;
 
     void Start()
@@ -15,6 +16,7 @@ public class RuntimeDiagnostics : MonoBehaviour
         player = GameObject.Find("Player")?.transform;
         cam = Camera.main;
         anim = player?.GetComponentInChildren<Animator>();
+        quarterViewCamera = cam != null ? cam.GetComponent<QuarterViewCamera>() : null;
         
         File.WriteAllText(logPath, $"--- Game Start: {System.DateTime.Now} ---\n");
         LogState("START");
@@ -65,6 +67,29 @@ public class RuntimeDiagnostics : MonoBehaviour
         else
         {
             sb.AppendLine("Animator: NULL");
+        }
+
+        if (quarterViewCamera != null)
+        {
+            sb.AppendLine($"QVC Target: {(quarterViewCamera.target != null ? quarterViewCamera.target.name : "NULL")}");
+            sb.AppendLine($"QVC UseRendererCenter: {quarterViewCamera.useRendererBoundsCenter}");
+            sb.AppendLine($"QVC TargetOffset: {quarterViewCamera.targetOffset}");
+
+            Transform qvcTarget = quarterViewCamera.target;
+            if (qvcTarget != null)
+            {
+                CharacterController cc = qvcTarget.GetComponent<CharacterController>();
+                if (cc != null)
+                    sb.AppendLine($"QVC Target CC Center: {cc.bounds.center}");
+
+                Renderer renderer = qvcTarget.GetComponentInChildren<Renderer>(true);
+                if (renderer != null)
+                    sb.AppendLine($"QVC Target Renderer Center: {renderer.bounds.center}");
+            }
+        }
+        else
+        {
+            sb.AppendLine("QuarterViewCamera: NULL");
         }
 
         try {

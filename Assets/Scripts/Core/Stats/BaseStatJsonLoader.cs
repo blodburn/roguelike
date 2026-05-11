@@ -187,18 +187,10 @@ namespace Core.Stats
 
         private void EnsureDefaultKeyId()
         {
-            if (!string.IsNullOrWhiteSpace(keyId))
+            if (string.IsNullOrWhiteSpace(keyId))
                 return;
 
-            if (CompareTag("Player"))
-            {
-                keyId = "player_yacha";
-                return;
-            }
-
-            string lower = name.ToLowerInvariant();
-            if (lower.Contains("boar"))
-                keyId = "enemy_boar";
+            keyId = keyId.Trim();
         }
     }
 

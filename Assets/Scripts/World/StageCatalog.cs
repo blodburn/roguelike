@@ -45,20 +45,21 @@ namespace World
     public class StageCatalog : ScriptableObject
     {
         [SerializeField] private List<StageDefinition> stages = new List<StageDefinition>();
+        [SerializeField, Min(1)] private int playableStageLimit = 10;
         [SerializeField] private List<StageCatalogPortalRoute> portalRoutes = new List<StageCatalogPortalRoute>();
         [SerializeField] private StageCatalogMarkerVisualSettings markerVisual = new StageCatalogMarkerVisualSettings();
 
         public IReadOnlyList<StageDefinition> Stages => stages;
         public IReadOnlyList<StageCatalogPortalRoute> PortalRoutes => portalRoutes;
         public StageCatalogMarkerVisualSettings MarkerVisual => markerVisual;
-        public int Count => stages.Count;
+        public int Count => Mathf.Min(stages.Count, Mathf.Max(1, playableStageLimit));
 
         public StageDefinition GetById(string stageId)
         {
             if (string.IsNullOrWhiteSpace(stageId))
                 return null;
 
-            for (int i = 0; i < stages.Count; i++)
+            for (int i = 0; i < Count; i++)
             {
                 StageDefinition stage = stages[i];
                 if (stage == null)
@@ -72,10 +73,40 @@ namespace World
 
         public StageDefinition GetAt(int index)
         {
-            if (index < 0 || index >= stages.Count)
+            if (index < 0 || index >= Count)
                 return null;
 
             return stages[index];
+        }
+
+        public string GetPreviousStageId(string fromStageId)
+        {
+            if (string.IsNullOrWhiteSpace(fromStageId))
+                return string.Empty;
+
+            string key = fromStageId.Trim();
+            for (int i = 0; i < Count; i++)
+            {
+                StageDefinition stage = stages[i];
+                if (stage == null || string.IsNullOrWhiteSpace(stage.StageId))
+                    continue;
+
+                if (!string.Equals(stage.StageId.Trim(), key, System.StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                for (int previousIndex = i - 1; previousIndex >= 0; previousIndex--)
+                {
+                    StageDefinition previousStage = stages[previousIndex];
+                    if (previousStage == null || string.IsNullOrWhiteSpace(previousStage.StageId))
+                        continue;
+
+                    return previousStage.StageId.Trim();
+                }
+
+                return string.Empty;
+            }
+
+            return string.Empty;
         }
 
         public bool TryGetPortalRoute(string fromStageId, out StageCatalogPortalRoute route)
@@ -107,6 +138,149 @@ namespace World
                 return string.Empty;
 
             return string.IsNullOrWhiteSpace(route.outTargetStageId) ? string.Empty : route.outTargetStageId.Trim();
+        }
+
+        public List<string> GetRegionIds()
+        {
+            List<string> regions = new List<string>();
+            for (int i = 0; i < Count; i++)
+            {
+                StageDefinition stage = GetAt(i);
+                string regionId = GetRegionId(stage);
+                if (string.IsNullOrWhiteSpace(regionId))
+                    continue;
+
+                bool exists = false;
+                for (int j = 0; j < regions.Count; j++)
+                {
+                    if (string.Equals(regions[j], regionId, System.StringComparison.OrdinalIgnoreCase))
+                    {
+                        exists = true;
+                        break;
+                    }
+                }
+
+                if (!exists)
+                    regions.Add(regionId);
+            }
+
+            return regions;
+        }
+
+        public List<StageDefinition> GetStagesInRegion(string regionId, bool includeVillage)
+        {
+            List<StageDefinition> result = new List<StageDefinition>();
+            if (string.IsNullOrWhiteSpace(regionId))
+                return result;
+
+            string key = regionId.Trim();
+            for (int i = 0; i < Count; i++)
+            {
+                StageDefinition stage = GetAt(i);
+                if (stage == null)
+                    continue;
+                if (!string.Equals(GetRegionId(stage), key, System.StringComparison.OrdinalIgnoreCase))
+                    continue;
+                if (!includeVillage && stage.MapArchetype == StageMapArchetype.Village)
+                    continue;
+
+                result.Add(stage);
+            }
+
+            return result;
+        }
+
+        public StageDefinition GetVillageStageForRegion(string regionId)
+        {
+            if (string.IsNullOrWhiteSpace(regionId))
+                return null;
+
+            string key = regionId.Trim();
+            for (int i = 0; i < Count; i++)
+            {
+                StageDefinition stage = GetAt(i);
+                if (stage == null || stage.MapArchetype != StageMapArchetype.Village)
+                    continue;
+                if (string.Equals(GetRegionId(stage), key, System.StringComparison.OrdinalIgnoreCase))
+                    return stage;
+            }
+
+            return null;
+        }
+
+        public string GetRegionStartStageId(string regionId)
+        {
+            StageDefinition villageStage = GetVillageStageForRegion(regionId);
+            if (villageStage != null)
+            {
+                string fromRoute = GetOutTargetStageId(villageStage.StageId);
+                if (!string.IsNullOrWhiteSpace(fromRoute))
+                    return fromRoute.Trim();
+            }
+
+            List<StageDefinition> stagesInRegion = GetStagesInRegion(regionId, false);
+            for (int i = 0; i < stagesInRegion.Count; i++)
+            {
+                StageDefinition stage = stagesInRegion[i];
+                if (stage != null && !string.IsNullOrWhiteSpace(stage.StageId))
+                    return stage.StageId.Trim();
+            }
+
+            return string.Empty;
+        }
+
+        public static string GetRegionId(StageDefinition stage)
+        {
+            return stage == null ? string.Empty : GetRegionId(stage.StageId);
+        }
+
+        public static string GetRegionId(string stageId)
+        {
+            if (string.IsNullOrWhiteSpace(stageId))
+                return string.Empty;
+
+            string trimmed = stageId.Trim();
+            int separator = trimmed.IndexOf('_');
+            if (separator > 0)
+                return trimmed.Substring(0, separator).ToUpperInvariant();
+
+            if (trimmed.Length >= 2 &&
+                (trimmed[0] == 'R' || trimmed[0] == 'r') &&
+                char.IsDigit(trimmed[1]))
+            {
+                int length = 2;
+                while (length < trimmed.Length && char.IsDigit(trimmed[length]))
+                    length++;
+                return trimmed.Substring(0, length).ToUpperInvariant();
+            }
+
+            return trimmed.ToUpperInvariant();
+        }
+
+        public static string GetRegionDisplayName(string regionId)
+        {
+            if (string.IsNullOrWhiteSpace(regionId))
+                return "Region";
+
+            string trimmed = regionId.Trim().ToUpperInvariant();
+            if (trimmed.Length >= 2 && trimmed[0] == 'R')
+            {
+                string number = trimmed.Substring(1);
+                bool digitsOnly = true;
+                for (int i = 0; i < number.Length; i++)
+                {
+                    if (!char.IsDigit(number[i]))
+                    {
+                        digitsOnly = false;
+                        break;
+                    }
+                }
+
+                if (digitsOnly)
+                    return $"Region {number}";
+            }
+
+            return trimmed;
         }
 
         public string GetSideTargetStageId(string fromStageId, int index)
@@ -162,6 +336,7 @@ namespace World
         {
             if (stages == null)
                 stages = new List<StageDefinition>();
+            playableStageLimit = Mathf.Max(1, playableStageLimit);
             if (portalRoutes == null)
                 portalRoutes = new List<StageCatalogPortalRoute>();
             if (markerVisual == null)

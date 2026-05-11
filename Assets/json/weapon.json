@@ -1,1343 +1,3752 @@
 {
-    "훈련용 목검": {
-        "id": "weap_001",
-        "category": "Swords",
-        "grade": "일반",
-        "name": "훈련용 목검",
-        "physical_attack": "5 ~ 8",
-        "magic_attack": "0",
-        "options": ""
-    },
-    "대나무 검": {
-        "id": "weap_002",
-        "category": "Swords",
-        "grade": "일반",
-        "name": "대나무 검",
-        "physical_attack": "7 ~ 10",
-        "magic_attack": "0",
-        "options": ""
-    },
-    "흑요석 파편검": {
-        "id": "weap_003",
-        "category": "Swords",
-        "grade": "일반",
-        "name": "흑요석 파편검",
-        "physical_attack": "12 ~ 15",
-        "magic_attack": "0",
-        "options": "출혈 확률 +1%"
-    },
-    "녹슨 답": {
-        "id": "weap_004",
-        "category": "Swords",
-        "grade": "일반",
-        "name": "녹슨 답",
-        "physical_attack": "15 ~ 20",
-        "magic_attack": "0",
-        "options": ""
-    },
-    "이 빠진 낫검": {
-        "id": "weap_005",
-        "category": "Swords",
-        "grade": "일반",
-        "name": "이 빠진 낫검",
-        "physical_attack": "18 ~ 22",
-        "magic_attack": "0",
-        "options": "치명타 +1%"
-    },
-    "정글 마체테": {
-        "id": "weap_006",
-        "category": "Swords",
-        "grade": "일반",
-        "name": "정글 마체테",
-        "physical_attack": "20 ~ 25",
-        "magic_attack": "0",
-        "options": ""
-    },
-    "어부의 생선칼": {
-        "id": "weap_007",
-        "category": "Swords",
-        "grade": "일반",
-        "name": "어부의 생선칼",
-        "physical_attack": "10 ~ 14",
-        "magic_attack": "0",
-        "options": "(동물형 적 추뎀 +5)"
-    },
-    "현무암 클리버": {
-        "id": "weap_008",
-        "category": "Swords",
-        "grade": "일반",
-        "name": "현무암 클리버",
-        "physical_attack": "22 ~ 30",
-        "magic_attack": "0",
-        "options": "공속 -5%"
-    },
-    "란쌍 보병검": {
-        "id": "weap_009",
-        "category": "Swords",
-        "grade": "고급",
-        "name": "란쌍 보병검",
-        "physical_attack": "45 ~ 55",
-        "magic_attack": "0",
-        "options": "힘 +5~8"
-    },
-    "코끼리 기병 대검": {
-        "id": "weap_010",
-        "category": "Swords",
-        "grade": "고급",
-        "name": "코끼리 기병 대검",
-        "physical_attack": "60 ~ 80",
-        "magic_attack": "0",
-        "options": "힘 +10, 공속 -10%"
-    },
-    "왕실 호위검": {
-        "id": "weap_011",
-        "category": "Swords",
-        "grade": "고급",
-        "name": "왕실 호위검",
-        "physical_attack": "50 ~ 65",
-        "magic_attack": "10 ~ 20",
-        "options": "모든 스탯 +3"
-    },
-    "강철 샴쉬르": {
-        "id": "weap_012",
-        "category": "Swords",
-        "grade": "고급",
-        "name": "강철 샴쉬르",
-        "physical_attack": "48 ~ 60",
-        "magic_attack": "0",
-        "options": "치명타 +5%"
-    },
-    "처형인의 참수도": {
-        "id": "weap_013",
-        "category": "Swords",
-        "grade": "고급",
-        "name": "처형인의 참수도",
-        "physical_attack": "70 ~ 90",
-        "magic_attack": "0",
-        "options": "처치 시 HP +5 회복"
-    },
-    "톱날 답": {
-        "id": "weap_014",
-        "category": "Swords",
-        "grade": "고급",
-        "name": "톱날 답",
-        "physical_attack": "55 ~ 70",
-        "magic_attack": "0",
-        "options": "출혈 확률 +10%"
-    },
-    "승려의 지팡이칼": {
-        "id": "weap_015",
-        "category": "Swords",
-        "grade": "고급",
-        "name": "승려의 지팡이칼",
-        "physical_attack": "40 ~ 50",
-        "magic_attack": "30 ~ 40",
-        "options": "지능 +5"
-    },
-    "용병의 양손검": {
-        "id": "weap_016",
-        "category": "Swords",
-        "grade": "고급",
-        "name": "용병의 양손검",
-        "physical_attack": "80 ~ 100",
-        "magic_attack": "0",
-        "options": "방어력 관통 +5%"
-    },
-    "청동 의식검": {
-        "id": "weap_017",
-        "category": "Swords",
-        "grade": "희귀",
-        "name": "청동 의식검",
-        "physical_attack": "150 ~ 180",
-        "magic_attack": "80 ~ 100",
-        "options": "언데드 추뎀 +30%"
-    },
-    "상아 단검": {
-        "id": "weap_018",
-        "category": "Swords",
-        "grade": "희귀",
-        "name": "상아 단검",
-        "physical_attack": "130 ~ 160",
-        "magic_attack": "20 ~ 40",
-        "options": "공속 +15%"
-    },
-    "나가 뼈검": {
-        "id": "weap_019",
-        "category": "Swords",
-        "grade": "희귀",
-        "name": "나가 뼈검",
-        "physical_attack": "160 ~ 200",
-        "magic_attack": "50 ~ 80",
-        "options": "독 공격력 +30"
-    },
-    "비취(옥) 검": {
-        "id": "weap_020",
-        "category": "Swords",
-        "grade": "희귀",
-        "name": "비취(옥) 검",
-        "physical_attack": "140 ~ 170",
-        "magic_attack": "100 ~ 120",
-        "options": "최대 MP +100"
-    },
-    "뱀 혓바닥 단검": {
-        "id": "weap_021",
-        "category": "Swords",
-        "grade": "희귀",
-        "name": "뱀 혓바닥 단검",
-        "physical_attack": "155 ~ 185",
-        "magic_attack": "60 ~ 90",
-        "options": "치명타 피해 +20%"
-    },
-    "운석철 검": {
-        "id": "weap_022",
-        "category": "Swords",
-        "grade": "희귀",
-        "name": "운석철 검",
-        "physical_attack": "200 ~ 250",
-        "magic_attack": "30 ~ 50",
-        "options": "기절 확률 +5%"
-    },
-    "부적 검": {
-        "id": "weap_023",
-        "category": "Swords",
-        "grade": "희귀",
-        "name": "부적 검",
-        "physical_attack": "170 ~ 210",
-        "magic_attack": "150 ~ 200",
-        "options": "마법 저항 +15%"
-    },
-    "크리스": {
-        "id": "weap_024",
-        "category": "Swords",
-        "grade": "전설",
-        "name": "크리스",
-        "physical_attack": "450 ~ 550",
-        "magic_attack": "200 ~ 300",
-        "options": "(고유) 방어력 무시 15%"
-    },
-    "아수라의 뿔검": {
-        "id": "weap_025",
-        "category": "Swords",
-        "grade": "전설",
-        "name": "아수라의 뿔검",
-        "physical_attack": "600 ~ 750",
-        "magic_attack": "100 ~ 150",
-        "options": "(고유) 피격 시 광폭화 (공격력 +20%)"
-    },
-    "연꽃잎 곡도": {
-        "id": "weap_026",
-        "category": "Swords",
-        "grade": "전설",
-        "name": "연꽃잎 곡도",
-        "physical_attack": "500 ~ 600",
-        "magic_attack": "300 ~ 400",
-        "options": "(고유) 스킬 사용 시 꽃잎 날리기 (광역)"
-    },
-    "뇌전의 금강저": {
-        "id": "weap_027",
-        "category": "Swords",
-        "grade": "전설",
-        "name": "뇌전의 금강저",
-        "physical_attack": "550 ~ 650",
-        "magic_attack": "500 ~ 700",
-        "options": "(고유) 번개 속성 부여, 감전"
-    },
-    "수정 파편검": {
-        "id": "weap_028",
-        "category": "Swords",
-        "grade": "전설",
-        "name": "수정 파편검",
-        "physical_attack": "700 ~ 800",
-        "magic_attack": "100",
-        "options": "(고유) 치명타 시 수정 폭발"
-    },
-    "탑 파괴자": {
-        "id": "weap_029",
-        "category": "Swords",
-        "grade": "신화",
-        "name": "탑 파괴자",
-        "physical_attack": "1200 ~ 1500",
-        "magic_attack": "0",
-        "options": "(고유) 건물형 적 즉사 확률 5%"
-    },
-    "공허의 형상": {
-        "id": "weap_030",
-        "category": "Swords",
-        "grade": "신화",
-        "name": "공허의 형상",
-        "physical_attack": "? (900~1800)",
-        "magic_attack": "? (900~1800)",
-        "options": "(고유) 물리/마법 중 낮은 수치를 높은 수치로 통합"
-    },
-    "대나무 숏보우": {
-        "id": "weap_031",
-        "category": "Bows",
-        "grade": "일반",
-        "name": "대나무 숏보우",
-        "physical_attack": "4 ~ 7",
-        "attack_speed": "1.4",
-        "options": ""
-    },
-    "사냥꾼의 목재 쇠뇌": {
-        "id": "weap_032",
-        "category": "Bows",
-        "grade": "일반",
-        "name": "사냥꾼의 목재 쇠뇌",
-        "physical_attack": "15 ~ 25",
-        "attack_speed": "0.8",
-        "options": ""
-    },
-    "등나무 활": {
-        "id": "weap_033",
-        "category": "Bows",
-        "grade": "일반",
-        "name": "등나무 활",
-        "physical_attack": "6 ~ 9",
-        "attack_speed": "1.5",
-        "options": "이속 +2%"
-    },
-    "진흙 탄궁": {
-        "id": "weap_034",
-        "category": "Bows",
-        "grade": "일반",
-        "name": "진흙 탄궁",
-        "physical_attack": "8 ~ 12",
-        "attack_speed": "1.2",
-        "options": "기절 +1%"
-    },
-    "낡은 병사의 활": {
-        "id": "weap_035",
-        "category": "Bows",
-        "grade": "일반",
-        "name": "낡은 병사의 활",
-        "physical_attack": "10 ~ 15",
-        "attack_speed": "1.3",
-        "options": ""
-    },
-    "강가마우지 활": {
-        "id": "weap_036",
-        "category": "Bows",
-        "grade": "일반",
-        "name": "강가마우지 활",
-        "physical_attack": "12 ~ 16",
-        "attack_speed": "1.3",
-        "options": "수속성 저항 +5"
-    },
-    "독개구리 쇠뇌": {
-        "id": "weap_037",
-        "category": "Bows",
-        "grade": "일반",
-        "name": "독개구리 쇠뇌",
-        "physical_attack": "18 ~ 28",
-        "attack_speed": "0.9",
-        "options": "독 데미지 +2"
-    },
-    "짐승 뼈 활": {
-        "id": "weap_038",
-        "category": "Bows",
-        "grade": "일반",
-        "name": "짐승 뼈 활",
-        "physical_attack": "14 ~ 18",
-        "attack_speed": "1.2",
-        "options": ""
-    },
-    "란쌍 장궁": {
-        "id": "weap_039",
-        "category": "Bows",
-        "grade": "고급",
-        "name": "란쌍 장궁",
-        "physical_attack": "40 ~ 60",
-        "attack_speed": "1.1",
-        "options": "사거리 +10%"
-    },
-    "물소뿔 각궁": {
-        "id": "weap_040",
-        "category": "Bows",
-        "grade": "고급",
-        "name": "물소뿔 각궁",
-        "physical_attack": "35 ~ 50",
-        "attack_speed": "1.4",
-        "options": "민첩 +5~8"
-    },
-    "왕실 저격 쇠뇌": {
-        "id": "weap_041",
-        "category": "Bows",
-        "grade": "고급",
-        "name": "왕실 저격 쇠뇌",
-        "physical_attack": "70 ~ 90",
-        "attack_speed": "0.8",
-        "options": "치명타 +8%"
-    },
-    "코끼리 상아 활": {
-        "id": "weap_042",
-        "category": "Bows",
-        "grade": "고급",
-        "name": "코끼리 상아 활",
-        "physical_attack": "45 ~ 60",
-        "attack_speed": "1.3",
-        "options": "마법 공격력 +20"
-    },
-    "강철 쇠뇌": {
-        "id": "weap_043",
-        "category": "Bows",
-        "grade": "고급",
-        "name": "강철 쇠뇌",
-        "physical_attack": "80 ~ 110",
-        "attack_speed": "0.7",
-        "options": "방어 관통 +10%"
-    },
-    "연발 쇠뇌": {
-        "id": "weap_044",
-        "category": "Bows",
-        "grade": "고급",
-        "name": "연발 쇠뇌",
-        "physical_attack": "30 ~ 40",
-        "attack_speed": "2.0 (High)",
-        "options": "(패널티) 명중률 -10%"
-    },
-    "가시나무 활": {
-        "id": "weap_045",
-        "category": "Bows",
-        "grade": "고급",
-        "name": "가시나무 활",
-        "physical_attack": "40 ~ 55",
-        "attack_speed": "1.3",
-        "options": "반사 데미지 +10"
-    },
-    "붉은 옻칠 활": {
-        "id": "weap_046",
-        "category": "Bows",
-        "grade": "고급",
-        "name": "붉은 옻칠 활",
-        "physical_attack": "50 ~ 70",
-        "attack_speed": "1.2",
-        "options": "화염 저항 +10%"
-    },
-    "나가 비늘 활": {
-        "id": "weap_047",
-        "category": "Bows",
-        "grade": "희귀",
-        "name": "나가 비늘 활",
-        "physical_attack": "120 ~ 160",
-        "attack_speed": "1.4",
-        "options": "독 속성 피해 +40"
-    },
-    "비취(옥) 쇠뇌": {
-        "id": "weap_048",
-        "category": "Bows",
-        "grade": "희귀",
-        "name": "비취(옥) 쇠뇌",
-        "physical_attack": "180 ~ 220",
-        "attack_speed": "0.9",
-        "options": "관통 확률 +20%"
-    },
-    "거미줄 활": {
-        "id": "weap_049",
-        "category": "Bows",
-        "grade": "희귀",
-        "name": "거미줄 활",
-        "physical_attack": "110 ~ 140",
-        "attack_speed": "1.5",
-        "options": "적중 시 10% 둔화"
-    },
-    "유령 버드나무 활": {
-        "id": "weap_050",
-        "category": "Bows",
-        "grade": "희귀",
-        "name": "유령 버드나무 활",
-        "physical_attack": "130 ~ 170",
-        "attack_speed": "1.3",
-        "options": "벽 통과 공격 가능 (데미지 50%)"
-    },
-    "바람의 노래": {
-        "id": "weap_051",
-        "category": "Bows",
-        "grade": "희귀",
-        "name": "바람의 노래",
-        "physical_attack": "100 ~ 130",
-        "attack_speed": "1.6",
-        "options": "이속 +10%"
-    },
-    "타오르는 숯 활": {
-        "id": "weap_052",
-        "category": "Bows",
-        "grade": "희귀",
-        "name": "타오르는 숯 활",
-        "physical_attack": "140 ~ 180",
-        "attack_speed": "1.2",
-        "options": "화염 피해 +50"
-    },
-    "황금 깃털 활": {
-        "id": "weap_053",
-        "category": "Bows",
-        "grade": "희귀",
-        "name": "황금 깃털 활",
-        "physical_attack": "150 ~ 200",
-        "attack_speed": "1.4",
-        "options": "명중률 +20%"
-    },
-    "가루다의 발톱": {
-        "id": "weap_054",
-        "category": "Bows",
-        "grade": "전설",
-        "name": "가루다의 발톱",
-        "physical_attack": "400 ~ 500",
-        "attack_speed": "1.5",
-        "options": "(고유) 3방향 윈드 블레이드 발사"
-    },
-    "태양 관통자": {
-        "id": "weap_055",
-        "category": "Bows",
-        "grade": "전설",
-        "name": "태양 관통자",
-        "physical_attack": "600 ~ 800",
-        "attack_speed": "0.8",
-        "options": "(고유) 폭발하는 화살 (광역)"
-    },
-    "달의 눈물": {
-        "id": "weap_056",
-        "category": "Bows",
-        "grade": "전설",
-        "name": "달의 눈물",
-        "physical_attack": "450 ~ 550",
-        "attack_speed": "1.4",
-        "options": "(고유) 빙결 화살 (20% 확률)"
-    },
-    "아수라의 척추": {
-        "id": "weap_057",
-        "category": "Bows",
-        "grade": "전설",
-        "name": "아수라의 척추",
-        "physical_attack": "550 ~ 650",
-        "attack_speed": "1.2",
-        "options": "(고유) 유도탄 (Homing)"
-    },
-    "천 개의 손": {
-        "id": "weap_058",
-        "category": "Bows",
-        "grade": "전설",
-        "name": "천 개의 손",
-        "physical_attack": "300 ~ 400",
-        "attack_speed": "3",
-        "options": "(고유) 초고속 연사 (머신건)"
-    },
-    "공허의 현": {
-        "id": "weap_059",
-        "category": "Bows",
-        "grade": "신화",
-        "name": "공허의 현",
-        "physical_attack": "1000 ~ 1300",
-        "attack_speed": "1",
-        "options": "(고유) 차원 관통 (모든 지형 무시)"
-    },
-    "윤회의 수레바퀴": {
-        "id": "weap_118",
-        "category": "Staffs",
-        "grade": "전설",
-        "name": "윤회의 수레바퀴",
-        "physical_attack": "300 ~ 400",
-        "magic_attack": "600 ~ 800",
-        "options": "(고유) 스킬 2회 연속 발동 (확률 10%)"
-    },
-    "부러진 쇠칼": {
-        "id": "weap_061",
-        "category": "Daggers",
-        "grade": "일반",
-        "name": "부러진 쇠칼",
-        "physical_attack": "8 ~ 12",
-        "magic_attack": "0",
-        "options": ""
-    },
-    "흑요석 조각칼": {
-        "id": "weap_062",
-        "category": "Daggers",
-        "grade": "일반",
-        "name": "흑요석 조각칼",
-        "physical_attack": "10 ~ 14",
-        "magic_attack": "0",
-        "options": "치명타 +2%"
-    },
-    "과일 깍는 칼": {
-        "id": "weap_063",
-        "category": "Daggers",
-        "grade": "일반",
-        "name": "과일 깍는 칼",
-        "physical_attack": "6 ~ 9",
-        "magic_attack": "0",
-        "options": ""
-    },
-    "대나무 꼬챙이": {
-        "id": "weap_064",
-        "category": "Daggers",
-        "grade": "일반",
-        "name": "대나무 꼬챙이",
-        "physical_attack": "5 ~ 8",
-        "magic_attack": "0",
-        "options": "찌르기 데미지 +5%"
-    },
-    "쥐의 이빨": {
-        "id": "weap_065",
-        "category": "Daggers",
-        "grade": "일반",
-        "name": "쥐의 이빨",
-        "physical_attack": "9 ~ 13",
-        "magic_attack": "0",
-        "options": "질병(DoT) 확률 +1%"
-    },
-    "녹슨 정글 단검": {
-        "id": "weap_066",
-        "category": "Daggers",
-        "grade": "일반",
-        "name": "녹슨 정글 단검",
-        "physical_attack": "11 ~ 15",
-        "magic_attack": "0",
-        "options": ""
-    },
-    "돌조각 칼": {
-        "id": "weap_067",
-        "category": "Daggers",
-        "grade": "일반",
-        "name": "돌조각 칼",
-        "physical_attack": "12 ~ 16",
-        "magic_attack": "0",
-        "options": ""
-    },
-    "요리사의 식칼": {
-        "id": "weap_068",
-        "category": "Daggers",
-        "grade": "일반",
-        "name": "요리사의 식칼",
-        "physical_attack": "15 ~ 20",
-        "magic_attack": "0",
-        "options": "요리 재료 드랍률 +5%"
-    },
-    "정찰병의 단검": {
-        "id": "weap_069",
-        "category": "Daggers",
-        "grade": "고급",
-        "name": "정찰병의 단검",
-        "physical_attack": "30 ~ 45",
-        "magic_attack": "0",
-        "options": "이속 +3%"
-    },
-    "구리 발톱": {
-        "id": "weap_070",
-        "category": "Daggers",
-        "grade": "고급",
-        "name": "구리 발톱",
-        "physical_attack": "35 ~ 50",
-        "magic_attack": "0",
-        "options": "치명타 피해 +20%"
-    },
-    "쌍날 비수": {
-        "id": "weap_071",
-        "category": "Daggers",
-        "grade": "고급",
-        "name": "쌍날 비수",
-        "physical_attack": "32 ~ 48",
-        "magic_attack": "0",
-        "options": "방어 관통 +5%"
-    },
-    "암살자의 독칼": {
-        "id": "weap_072",
-        "category": "Daggers",
-        "grade": "고급",
-        "name": "암살자의 독칼",
-        "physical_attack": "28 ~ 42",
-        "magic_attack": "10 ~ 20",
-        "options": "독 데미지 +10"
-    },
-    "투척용 나이프": {
-        "id": "weap_073",
-        "category": "Daggers",
-        "grade": "고급",
-        "name": "투척용 나이프",
-        "physical_attack": "25 ~ 35",
-        "magic_attack": "0",
-        "options": "(스킬) 투척 쿨타임 -10%"
-    },
-    "톱니 단검": {
-        "id": "weap_074",
-        "category": "Daggers",
-        "grade": "고급",
-        "name": "톱니 단검",
-        "physical_attack": "38 ~ 55",
-        "magic_attack": "0",
-        "options": "출혈 +15%"
-    },
-    "사슬 단검": {
-        "id": "weap_075",
-        "category": "Daggers",
-        "grade": "고급",
-        "name": "사슬 단검",
-        "physical_attack": "30 ~ 45",
-        "magic_attack": "0",
-        "options": "사거리 +20%"
-    },
-    "장식용 은장도": {
-        "id": "weap_076",
-        "category": "Daggers",
-        "grade": "고급",
-        "name": "장식용 은장도",
-        "physical_attack": "20 ~ 30",
-        "magic_attack": "30 ~ 50",
-        "options": "최대 MP +30"
-    },
-    "밋 머 (퇴마칼)": {
-        "id": "weap_077",
-        "category": "Daggers",
-        "grade": "희귀",
-        "name": "밋 머 (퇴마칼)",
-        "physical_attack": "50 ~ 80",
-        "magic_attack": "150 ~ 200",
-        "options": "(하이브리드) 마법 치명타 +10%"
-    },
-    "나가 송곳니": {
-        "id": "weap_078",
-        "category": "Daggers",
-        "grade": "희귀",
-        "name": "나가 송곳니",
-        "physical_attack": "100 ~ 140",
-        "magic_attack": "40 ~ 60",
-        "options": "맹독 중첩 가능"
-    },
-    "뼈 조각칼": {
-        "id": "weap_079",
-        "category": "Daggers",
-        "grade": "희귀",
-        "name": "뼈 조각칼",
-        "physical_attack": "110 ~ 150",
-        "magic_attack": "50 ~ 80",
-        "options": "처치 시 HP 흡수 +3%"
-    },
-    "비취(옥) 단검": {
-        "id": "weap_080",
-        "category": "Daggers",
-        "grade": "희귀",
-        "name": "비취(옥) 단검",
-        "physical_attack": "90 ~ 120",
-        "magic_attack": "120 ~ 160",
-        "options": "스킬 쿨타임 -5%"
-    },
-    "향 피우는 칼": {
-        "id": "weap_081",
-        "category": "Daggers",
-        "grade": "희귀",
-        "name": "향 피우는 칼",
-        "physical_attack": "80 ~ 110",
-        "magic_attack": "100 ~ 140",
-        "options": "주변 적 공격력 -5% (디버프)"
-    },
-    "붉은 실 단검": {
-        "id": "weap_082",
-        "category": "Daggers",
-        "grade": "희귀",
-        "name": "붉은 실 단검",
-        "physical_attack": "100 ~ 130",
-        "magic_attack": "80 ~ 110",
-        "options": "속박 확률 +5%"
-    },
-    "그림자 가시": {
-        "id": "weap_083",
-        "category": "Daggers",
-        "grade": "희귀",
-        "name": "그림자 가시",
-        "physical_attack": "130 ~ 170",
-        "magic_attack": "20 ~ 40",
-        "options": "배후 공격(Backstab) 시 데미지 2배"
-    },
-    "황금 크리스": {
-        "id": "weap_084",
-        "category": "Daggers",
-        "grade": "전설",
-        "name": "황금 크리스",
-        "physical_attack": "350 ~ 450",
-        "magic_attack": "400 ~ 500",
-        "options": "(고유) 모든 속성 저항 +30%"
-    },
-    "아수라의 손톱": {
-        "id": "weap_085",
-        "category": "Daggers",
-        "grade": "전설",
-        "name": "아수라의 손톱",
-        "physical_attack": "500 ~ 650",
-        "magic_attack": "100",
-        "options": "(고유) 출혈 상태 적에게 데미지 50% 증가"
-    },
-    "유령의 비명": {
-        "id": "weap_086",
-        "category": "Daggers",
-        "grade": "전설",
-        "name": "유령의 비명",
-        "physical_attack": "300 ~ 400",
-        "magic_attack": "300 ~ 400",
-        "options": "(고유) 공포(Fear) 효과 10%"
-    },
-    "번개 조각": {
-        "id": "weap_087",
-        "category": "Daggers",
-        "grade": "전설",
-        "name": "번개 조각",
-        "physical_attack": "400 ~ 500",
-        "magic_attack": "600 ~ 700",
-        "options": "(고유) 연쇄 번개(Chain Lightning) 발동"
-    },
-    "피의 계약": {
-        "id": "weap_088",
-        "category": "Daggers",
-        "grade": "전설",
-        "name": "피의 계약",
-        "physical_attack": "550 ~ 700",
-        "magic_attack": "0",
-        "options": "(고유) HP 소모하여 공격력 대폭 증가"
-    },
-    "연꽃 봉오리": {
-        "id": "weap_089",
-        "category": "Daggers",
-        "grade": "신화",
-        "name": "연꽃 봉오리",
-        "physical_attack": "800 ~ 1000",
-        "magic_attack": "1000 ~ 1200",
-        "options": "(고유) 10타마다 폭발(Nuclear) 데미지"
-    },
-    "공허의 송곳": {
-        "id": "weap_090",
-        "category": "Daggers",
-        "grade": "신화",
-        "name": "공허의 송곳",
-        "physical_attack": "1200 ~ 1500",
-        "magic_attack": "500",
-        "options": "(고유) 타격 시 적의 현재 체력 5% 비례 피해"
-    },
-    "마른 나무 지팡이": {
-        "id": "weap_091",
-        "category": "Staffs",
-        "grade": "일반",
-        "name": "마른 나무 지팡이",
-        "physical_attack": "5 ~ 8",
-        "magic_attack": "15 ~ 25",
-        "options": "MP +5"
-    },
-    "대나무 장대": {
-        "id": "weap_092",
-        "category": "Staffs",
-        "grade": "일반",
-        "name": "대나무 장대",
-        "physical_attack": "6 ~ 9",
-        "magic_attack": "12 ~ 20",
-        "options": ""
-    },
-    "수련승의 막대": {
-        "id": "weap_093",
-        "category": "Staffs",
-        "grade": "일반",
-        "name": "수련승의 막대",
-        "physical_attack": "10 ~ 15",
-        "magic_attack": "10 ~ 15",
-        "options": "(물리/마법 균형)"
-    },
-    "짐꾼의 멜대": {
-        "id": "weap_094",
-        "category": "Staffs",
-        "grade": "일반",
-        "name": "짐꾼의 멜대",
-        "physical_attack": "8 ~ 12",
-        "magic_attack": "8 ~ 12",
-        "options": ""
-    },
-    "철사 지팡이": {
-        "id": "weap_095",
-        "category": "Staffs",
-        "grade": "일반",
-        "name": "철사 지팡이",
-        "physical_attack": "12 ~ 18",
-        "magic_attack": "10 ~ 15",
-        "options": "내구도 +50%"
-    },
-    "횃불 막대": {
-        "id": "weap_096",
-        "category": "Staffs",
-        "grade": "일반",
-        "name": "횃불 막대",
-        "physical_attack": "10 ~ 14",
-        "magic_attack": "18 ~ 28",
-        "options": "화염 데미지 +2"
-    },
-    "돌 장식 지팡이": {
-        "id": "weap_097",
-        "category": "Staffs",
-        "grade": "일반",
-        "name": "돌 장식 지팡이",
-        "physical_attack": "15 ~ 22",
-        "magic_attack": "5 ~ 10",
-        "options": "기절 +1%"
-    },
-    "구부러진 뿌리": {
-        "id": "weap_098",
-        "category": "Staffs",
-        "grade": "일반",
-        "name": "구부러진 뿌리",
-        "physical_attack": "7 ~ 11",
-        "magic_attack": "20 ~ 30",
-        "options": ""
-    },
-    "청동 석장": {
-        "id": "weap_099",
-        "category": "Staffs",
-        "grade": "고급",
-        "name": "청동 석장",
-        "physical_attack": "30 ~ 45",
-        "magic_attack": "60 ~ 80",
-        "options": "언데드 퇴치 +10%"
-    },
-    "사원 수호자의 봉": {
-        "id": "weap_100",
-        "category": "Staffs",
-        "grade": "고급",
-        "name": "사원 수호자의 봉",
-        "physical_attack": "50 ~ 70",
-        "magic_attack": "30 ~ 50",
-        "options": "방어력 +20"
-    },
-    "은 장식 지팡이": {
-        "id": "weap_101",
-        "category": "Staffs",
-        "grade": "고급",
-        "name": "은 장식 지팡이",
-        "physical_attack": "25 ~ 35",
-        "magic_attack": "70 ~ 95",
-        "options": "MP 재생 +2"
-    },
-    "뱀 가죽 로드": {
-        "id": "weap_102",
-        "category": "Staffs",
-        "grade": "고급",
-        "name": "뱀 가죽 로드",
-        "physical_attack": "20 ~ 30",
-        "magic_attack": "65 ~ 90",
-        "options": "독 저항 +10%"
-    },
-    "향로 지팡이": {
-        "id": "weap_103",
-        "category": "Staffs",
-        "grade": "고급",
-        "name": "향로 지팡이",
-        "physical_attack": "35 ~ 45",
-        "magic_attack": "50 ~ 70",
-        "options": "범위 공격 범위 +5%"
-    },
-    "퇴마사의 육척봉": {
-        "id": "weap_104",
-        "category": "Staffs",
-        "grade": "고급",
-        "name": "퇴마사의 육척봉",
-        "physical_attack": "60 ~ 80",
-        "magic_attack": "40 ~ 60",
-        "options": "리치(사거리) +10%"
-    },
-    "해골 주술봉": {
-        "id": "weap_105",
-        "category": "Staffs",
-        "grade": "고급",
-        "name": "해골 주술봉",
-        "physical_attack": "20 ~ 30",
-        "magic_attack": "80 ~ 110",
-        "options": "저주 지속시간 +10%"
-    },
-    "랜턴 스태프": {
-        "id": "weap_106",
-        "category": "Staffs",
-        "grade": "고급",
-        "name": "랜턴 스태프",
-        "physical_attack": "25 ~ 35",
-        "magic_attack": "55 ~ 75",
-        "options": "시야 반경 +20%"
-    },
-    "나가 비늘 지팡이": {
-        "id": "weap_107",
-        "category": "Staffs",
-        "grade": "희귀",
-        "name": "나가 비늘 지팡이",
-        "physical_attack": "50 ~ 80",
-        "magic_attack": "180 ~ 240",
-        "options": "소환수 체력 +20%"
-    },
-    "비취(옥) 홀": {
-        "id": "weap_108",
-        "category": "Staffs",
-        "grade": "희귀",
-        "name": "비취(옥) 홀",
-        "physical_attack": "60 ~ 90",
-        "magic_attack": "200 ~ 280",
-        "options": "골드 획득 +20%"
-    },
-    "떠다니는 수정": {
-        "id": "weap_109",
-        "category": "Staffs",
-        "grade": "희귀",
-        "name": "떠다니는 수정",
-        "physical_attack": "10 ~ 20",
-        "magic_attack": "250 ~ 320",
-        "options": "마나 소모량 -10%"
-    },
-    "불타는 숯 막대": {
-        "id": "weap_110",
-        "category": "Staffs",
-        "grade": "희귀",
-        "name": "불타는 숯 막대",
-        "physical_attack": "70 ~ 100",
-        "magic_attack": "150 ~ 200",
-        "options": "화염 지속 피해 +30%"
-    },
-    "바람의 종소리": {
-        "id": "weap_111",
-        "category": "Staffs",
-        "grade": "희귀",
-        "name": "바람의 종소리",
-        "physical_attack": "40 ~ 60",
-        "magic_attack": "170 ~ 230",
-        "options": "이속 +10%"
-    },
-    "거미 백합 지팡이": {
-        "id": "weap_112",
-        "category": "Staffs",
-        "grade": "희귀",
-        "name": "거미 백합 지팡이",
-        "physical_attack": "50 ~ 70",
-        "magic_attack": "190 ~ 250",
-        "options": "처치 시 MP +5 회복"
-    },
-    "번개나무 가지": {
-        "id": "weap_113",
-        "category": "Staffs",
-        "grade": "희귀",
-        "name": "번개나무 가지",
-        "physical_attack": "60 ~ 90",
-        "magic_attack": "220 ~ 290",
-        "options": "마법 치명타 +10%"
-    },
-    "인드라의 금강저": {
-        "id": "weap_114",
-        "category": "Staffs",
-        "grade": "전설",
-        "name": "인드라의 금강저",
-        "physical_attack": "150 ~ 200",
-        "magic_attack": "800 ~ 1000",
-        "options": "(고유) 번개 폭풍 소환 (광역)"
-    },
-    "브라흐마의 기둥": {
-        "id": "weap_115",
-        "category": "Staffs",
-        "grade": "전설",
-        "name": "브라흐마의 기둥",
-        "physical_attack": "500 ~ 700",
-        "magic_attack": "500 ~ 700",
-        "options": "(고유) 물리/마법 하이브리드 최강"
-    },
-    "아수라의 눈": {
-        "id": "weap_116",
-        "category": "Staffs",
-        "grade": "전설",
-        "name": "아수라의 눈",
-        "physical_attack": "50",
-        "magic_attack": "900 ~ 1100",
-        "options": "(고유) 시선 집중 (단일 타겟 데미지 2배)"
-    },
-    "공허의 지팡이": {
-        "id": "weap_117",
-        "category": "Staffs",
-        "grade": "전설",
-        "name": "공허의 지팡이",
-        "physical_attack": "0",
-        "magic_attack": "1000 ~ 1200",
-        "options": "(고유) 마법 방어 무시 30%"
-    },
-    "천상의 연꽃": {
-        "id": "weap_119",
-        "category": "Staffs",
-        "grade": "신화",
-        "name": "천상의 연꽃",
-        "physical_attack": "400 ~ 500",
-        "magic_attack": "1500 ~ 2000",
-        "options": "(고유) 오라: 아군 전체 힐 + 버프"
-    },
-    "용의 여의주": {
-        "id": "weap_120",
-        "category": "Staffs",
-        "grade": "신화",
-        "name": "용의 여의주",
-        "physical_attack": "200 ~ 300",
-        "magic_attack": "1800 ~ 2200",
-        "options": "(고유) 랜덤 원소 마법 자동 발사 (오토캐스팅)"
-    },
-    "돌 절구공이": {
-        "id": "weap_121",
-        "category": "Heavy Weapons",
-        "grade": "일반",
-        "name": "돌 절구공이",
-        "physical_attack": "20 ~ 30",
-        "magic_attack": "0",
-        "options": ""
-    },
-    "나무꾼의 도끼": {
-        "id": "weap_122",
-        "category": "Heavy Weapons",
-        "grade": "일반",
-        "name": "나무꾼의 도끼",
-        "physical_attack": "25 ~ 35",
-        "magic_attack": "0",
-        "options": "(나무 몬스터 추뎀)"
-    },
-    "타작용 도리깨": {
-        "id": "weap_123",
-        "category": "Heavy Weapons",
-        "grade": "일반",
-        "name": "타작용 도리깨",
-        "physical_attack": "18 ~ 25",
-        "magic_attack": "0",
-        "options": "범위 공격 +5%"
-    },
-    "철거용 오함마": {
-        "id": "weap_124",
-        "category": "Heavy Weapons",
-        "grade": "일반",
-        "name": "철거용 오함마",
-        "physical_attack": "30 ~ 45",
-        "magic_attack": "0",
-        "options": "구조물 파괴 +10%"
-    },
-    "녹슨 쇠지렛대": {
-        "id": "weap_125",
-        "category": "Heavy Weapons",
-        "grade": "일반",
-        "name": "녹슨 쇠지렛대",
-        "physical_attack": "22 ~ 32",
-        "magic_attack": "0",
-        "options": ""
-    },
-    "벽돌 몽둥이": {
-        "id": "weap_126",
-        "category": "Heavy Weapons",
-        "grade": "일반",
-        "name": "벽돌 몽둥이",
-        "physical_attack": "20 ~ 28",
-        "magic_attack": "0",
-        "options": ""
-    },
-    "고기 다짐육 망치": {
-        "id": "weap_127",
-        "category": "Heavy Weapons",
-        "grade": "일반",
-        "name": "고기 다짐육 망치",
-        "physical_attack": "24 ~ 34",
-        "magic_attack": "0",
-        "options": ""
-    },
-    "채굴용 곡괭이": {
-        "id": "weap_128",
-        "category": "Heavy Weapons",
-        "grade": "일반",
-        "name": "채굴용 곡괭이",
-        "physical_attack": "28 ~ 40",
-        "magic_attack": "0",
-        "options": "방어 관통 +2%"
-    },
-    "강철 전투 도끼": {
-        "id": "weap_129",
-        "category": "Heavy Weapons",
-        "grade": "고급",
-        "name": "강철 전투 도끼",
-        "physical_attack": "70 ~ 100",
-        "magic_attack": "0",
-        "options": "치명타 피해 +10%"
-    },
-    "철퇴 (모닝스타)": {
-        "id": "weap_130",
-        "category": "Heavy Weapons",
-        "grade": "고급",
-        "name": "철퇴 (모닝스타)",
-        "physical_attack": "65 ~ 95",
-        "magic_attack": "0",
-        "options": "출혈 +10%"
-    },
-    "쌍과 (멜론 망치)": {
-        "id": "weap_131",
-        "category": "Heavy Weapons",
-        "grade": "고급",
-        "name": "쌍과 (멜론 망치)",
-        "physical_attack": "80 ~ 120",
-        "magic_attack": "0",
-        "options": "기절 +5%"
-    },
-    "월아산": {
-        "id": "weap_132",
-        "category": "Heavy Weapons",
-        "grade": "고급",
-        "name": "월아산",
-        "physical_attack": "75 ~ 110",
-        "magic_attack": "20 ~ 30",
-        "options": "리치 +15%"
-    },
-    "코끼리 몰이 낫": {
-        "id": "weap_133",
-        "category": "Heavy Weapons",
-        "grade": "고급",
-        "name": "코끼리 몰이 낫",
-        "physical_attack": "60 ~ 90",
-        "magic_attack": "0",
-        "options": "야수 조련 (확률)"
-    },
-    "쇠사슬 철퇴": {
-        "id": "weap_134",
-        "category": "Heavy Weapons",
-        "grade": "고급",
-        "name": "쇠사슬 철퇴",
-        "physical_attack": "70 ~ 105",
-        "magic_attack": "0",
-        "options": "방패 파괴 확률 +10%"
-    },
-    "청동 도끼": {
-        "id": "weap_135",
-        "category": "Heavy Weapons",
-        "grade": "고급",
-        "name": "청동 도끼",
-        "physical_attack": "85 ~ 125",
-        "magic_attack": "0",
-        "options": ""
-    },
-    "가시 방망이": {
-        "id": "weap_136",
-        "category": "Heavy Weapons",
-        "grade": "고급",
-        "name": "가시 방망이",
-        "physical_attack": "90 ~ 130",
-        "magic_attack": "0",
-        "options": "출혈 +20%"
-    },
-    "비취(옥) 도끼": {
-        "id": "weap_137",
-        "category": "Heavy Weapons",
-        "grade": "희귀",
-        "name": "비취(옥) 도끼",
-        "physical_attack": "200 ~ 280",
-        "magic_attack": "50 ~ 80",
-        "options": "체력 +200"
-    },
-    "사원 종 망치": {
-        "id": "weap_138",
-        "category": "Heavy Weapons",
-        "grade": "희귀",
-        "name": "사원 종 망치",
-        "physical_attack": "180 ~ 250",
-        "magic_attack": "100 ~ 150",
-        "options": "음파 공격 (광역 기절)"
-    },
-    "나가 꼬리 도리깨": {
-        "id": "weap_139",
-        "category": "Heavy Weapons",
-        "grade": "희귀",
-        "name": "나가 꼬리 도리깨",
-        "physical_attack": "190 ~ 260",
-        "magic_attack": "80 ~ 120",
-        "options": "독 웅덩이 생성"
-    },
-    "해골 분쇄자": {
-        "id": "weap_140",
-        "category": "Heavy Weapons",
-        "grade": "희귀",
-        "name": "해골 분쇄자",
-        "physical_attack": "220 ~ 300",
-        "magic_attack": "0",
-        "options": "치명타 시 적 즉사 (일반몹 1%)"
-    },
-    "용암 돌덩이": {
-        "id": "weap_141",
-        "category": "Heavy Weapons",
-        "grade": "희귀",
-        "name": "용암 돌덩이",
-        "physical_attack": "210 ~ 290",
-        "magic_attack": "100 ~ 140",
-        "options": "화염 폭발 (Splash)"
-    },
-    "뇌전의 북": {
-        "id": "weap_142",
-        "category": "Heavy Weapons",
-        "grade": "희귀",
-        "name": "뇌전의 북",
-        "physical_attack": "170 ~ 240",
-        "magic_attack": "150 ~ 200",
-        "options": "번개 떨어짐 (확률)"
-    },
-    "얼음 결정 도끼": {
-        "id": "weap_143",
-        "category": "Heavy Weapons",
-        "grade": "희귀",
-        "name": "얼음 결정 도끼",
-        "physical_attack": "200 ~ 270",
-        "magic_attack": "80 ~ 120",
-        "options": "적 이동속도 -20%"
-    },
-    "피 묻은 기요틴": {
-        "id": "weap_144",
-        "category": "Heavy Weapons",
-        "grade": "희귀",
-        "name": "피 묻은 기요틴",
-        "physical_attack": "250 ~ 350",
-        "magic_attack": "0",
-        "options": "처형 (체력 10% 이하 즉사)"
-    },
-    "반고의 도끼": {
-        "id": "weap_145",
-        "category": "Heavy Weapons",
-        "grade": "전설",
-        "name": "반고의 도끼",
-        "physical_attack": "800 ~ 1200",
-        "magic_attack": "0",
-        "options": "(고유) 대지 가르기 (직선 광역기)"
-    },
-    "황금 탑(스투파)": {
-        "id": "weap_146",
-        "category": "Heavy Weapons",
-        "grade": "전설",
-        "name": "황금 탑(스투파)",
-        "physical_attack": "900 ~ 1100",
-        "magic_attack": "300",
-        "options": "(고유) 내리찍기 시 충격파 3배"
-    },
-    "아수라의 철구": {
-        "id": "weap_147",
-        "category": "Heavy Weapons",
-        "grade": "전설",
-        "name": "아수라의 철구",
-        "physical_attack": "1000 ~ 1300",
-        "magic_attack": "100",
-        "options": "(고유) 넉백(Knockback) 거리 2배"
-    },
-    "대지 진동자": {
-        "id": "weap_148",
-        "category": "Heavy Weapons",
-        "grade": "전설",
-        "name": "대지 진동자",
-        "physical_attack": "850 ~ 1150",
-        "magic_attack": "200",
-        "options": "(고유) 지진 발생 (화면 전체 둔화)"
-    },
-    "역린의 도리깨": {
-        "id": "weap_149",
-        "category": "Heavy Weapons",
-        "grade": "신화",
-        "name": "역린의 도리깨",
-        "physical_attack": "1500 ~ 2000",
-        "magic_attack": "500",
-        "options": "(고유) 용의 숨결 (360도 화염)"
-    },
-    "공허의 망치": {
-        "id": "weap_150",
-        "category": "Heavy Weapons",
-        "grade": "신화",
-        "name": "공허의 망치",
-        "physical_attack": "1800 ~ 2500",
-        "magic_attack": "1000",
-        "options": "(고유) 블랙홀 생성 (적들을 한 점으로 모음)"
+  "훈련용 목검": {
+    "id": "weap_001",
+    "category": "Swords",
+    "grade": "일반",
+    "name": "훈련용 목검",
+    "attack": {
+      "physical": {
+        "min": 5,
+        "max": 8
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "",
+    "effects": [],
+    "creator": {
+      "item_id": "weap_001",
+      "description": "",
+      "target_category": "Equipment",
+      "equipment_slot": "RightArm",
+      "linked_weapon_id": "weap_001",
+      "stackable": false,
+      "max_stack": 1,
+      "buy_price": 0,
+      "sell_price": 0,
+      "requirements": {
+        "required_level": 1,
+        "strength": 0,
+        "vitality": 0,
+        "agility": 0,
+        "focus": 0,
+        "intelligence": 0
+      },
+      "bonuses": {
+        "health": 0,
+        "mana": 0,
+        "stamina": 0,
+        "moveSpeed": 0.0,
+        "attack": 0,
+        "defense": 0,
+        "strength": 0,
+        "vitality": 0,
+        "agility": 0,
+        "focus": 0,
+        "intelligence": 0,
+        "physicalDestruction": 0.0,
+        "magicDestruction": 0.0,
+        "attackSpeed": 0.0,
+        "criticalChance": 0.0,
+        "criticalDamage": 0.0,
+        "armorPenetration": 0.0,
+        "areaSplash": 0.0,
+        "maxLifePercent": 0.0,
+        "guardBonus": 0.0,
+        "dodgeRate": 0.0,
+        "damageReduction": 0.0,
+        "cooldownReduction": 0.0,
+        "moveSpeedPercent": 0.0,
+        "luck": 0.0,
+        "vitalityRegen": 0.0
+      },
+      "restore_health": 0,
+      "restore_mana": 0,
+      "enhancement_target_id": "",
+      "enhancement_power": 0,
+      "currency_id": "gold",
+      "currency_amount": 0,
+      "equipment_model_path": "Assets/Model/Equitment/Sword/Wooden Sword.glb",
+      "swing_sound_path": "",
+      "hit_sound_path": "",
+      "attach": {
+        "position": {
+          "x": 0.127067521,
+          "y": 0.1652763,
+          "z": -0.00615647528
+        },
+        "euler": {
+          "x": 6.93128538,
+          "y": 278.150848,
+          "z": 9.616919
+        },
+        "scale": {
+          "x": 0.7,
+          "y": 0.7,
+          "z": 1.0
+        },
+        "use_marker": false
+      },
+      "weight": 1.0,
+      "durability": {
+        "max": 100,
+        "current": 100
+      }
     }
+  },
+  "대나무 검": {
+    "id": "weap_002",
+    "category": "Swords",
+    "grade": "일반",
+    "name": "대나무 검",
+    "attack": {
+      "physical": {
+        "min": 7,
+        "max": 10
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "",
+    "effects": [],
+    "creator": {
+      "item_id": "weap_002",
+      "description": "",
+      "target_category": "Equipment",
+      "equipment_slot": "RightArm",
+      "linked_weapon_id": "weap_002",
+      "stackable": false,
+      "max_stack": 1,
+      "buy_price": 0,
+      "sell_price": 0,
+      "requirements": {
+        "required_level": 1,
+        "strength": 0,
+        "vitality": 0,
+        "agility": 0,
+        "focus": 0,
+        "intelligence": 0
+      },
+      "bonuses": {
+        "health": 0,
+        "mana": 0,
+        "stamina": 0,
+        "moveSpeed": 0.0,
+        "attack": 0,
+        "defense": 0,
+        "strength": 0,
+        "vitality": 0,
+        "agility": 0,
+        "focus": 0,
+        "intelligence": 0,
+        "physicalDestruction": 0.0,
+        "magicDestruction": 0.0,
+        "attackSpeed": 0.0,
+        "criticalChance": 0.0,
+        "criticalDamage": 0.0,
+        "armorPenetration": 0.0,
+        "areaSplash": 0.0,
+        "maxLifePercent": 0.0,
+        "guardBonus": 0.0,
+        "dodgeRate": 0.0,
+        "damageReduction": 0.0,
+        "cooldownReduction": 0.0,
+        "moveSpeedPercent": 0.0,
+        "luck": 0.0,
+        "vitalityRegen": 0.0
+      },
+      "restore_health": 0,
+      "restore_mana": 0,
+      "enhancement_target_id": "",
+      "enhancement_power": 0,
+      "currency_id": "gold",
+      "currency_amount": 0,
+      "equipment_model_path": "Assets/Model/Equitment/Sword/Bamboo Sword.glb",
+      "swing_sound_path": "",
+      "hit_sound_path": "",
+      "attach": {
+        "position": {
+          "x": -0.8990387,
+          "y": 0.150351465,
+          "z": 0.00449643563
+        },
+        "euler": {
+          "x": 2.95682042E-07,
+          "y": -1.1257697E-07,
+          "z": -6.547262E-07
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "use_marker": false
+      },
+      "weight": 1.0,
+      "durability": {
+        "max": 100,
+        "current": 100
+      }
+    }
+  },
+  "흑요석 파편검": {
+    "id": "weap_003",
+    "category": "Swords",
+    "grade": "일반",
+    "name": "흑요석 파편검",
+    "attack": {
+      "physical": {
+        "min": 12,
+        "max": 15
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "출혈 부여 확률 +1%",
+    "effects": [
+      {
+        "type": "PROC_EFFECT",
+        "target": "BLEED",
+        "chance": 1.0
+      }
+    ],
+    "creator": {
+      "item_id": "weap_003",
+      "description": "",
+      "target_category": "Equipment",
+      "equipment_slot": "RightArm",
+      "linked_weapon_id": "weap_003",
+      "stackable": false,
+      "max_stack": 1,
+      "buy_price": 0,
+      "sell_price": 0,
+      "requirements": {
+        "required_level": 1,
+        "strength": 0,
+        "vitality": 0,
+        "agility": 0,
+        "focus": 0,
+        "intelligence": 0
+      },
+      "bonuses": {
+        "health": 0,
+        "mana": 0,
+        "stamina": 0,
+        "moveSpeed": 0.0,
+        "attack": 0,
+        "defense": 0,
+        "strength": 0,
+        "vitality": 0,
+        "agility": 0,
+        "focus": 0,
+        "intelligence": 0,
+        "physicalDestruction": 0.0,
+        "magicDestruction": 0.0,
+        "attackSpeed": 0.0,
+        "criticalChance": 0.0,
+        "criticalDamage": 0.0,
+        "armorPenetration": 0.0,
+        "areaSplash": 0.0,
+        "maxLifePercent": 0.0,
+        "guardBonus": 0.0,
+        "dodgeRate": 0.0,
+        "damageReduction": 0.0,
+        "cooldownReduction": 0.0,
+        "moveSpeedPercent": 0.0,
+        "luck": 0.0,
+        "vitalityRegen": 0.0
+      },
+      "restore_health": 0,
+      "restore_mana": 0,
+      "enhancement_target_id": "",
+      "enhancement_power": 0,
+      "currency_id": "gold",
+      "currency_amount": 0,
+      "equipment_model_path": "Assets/Generated/InstrumentGripPrefabs/weap_003_Grip.prefab",
+      "swing_sound_path": "",
+      "hit_sound_path": "",
+      "attach": {
+        "position": {
+          "x": 0.6045347,
+          "y": 0.144655421,
+          "z": -0.018557569
+        },
+        "euler": {
+          "x": 7.81492758,
+          "y": 273.0899,
+          "z": 357.2098
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "use_marker": true
+      },
+      "weight": 1.0,
+      "durability": {
+        "max": 100,
+        "current": 100
+      }
+    }
+  },
+  "녹슨 답": {
+    "id": "weap_004",
+    "category": "Swords",
+    "grade": "일반",
+    "name": "녹슨 답",
+    "attack": {
+      "physical": {
+        "min": 15,
+        "max": 20
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "",
+    "effects": [],
+    "creator": {
+      "item_id": "weap_004",
+      "description": "",
+      "target_category": "Equipment",
+      "equipment_slot": "RightArm",
+      "linked_weapon_id": "weap_004",
+      "stackable": false,
+      "max_stack": 1,
+      "buy_price": 0,
+      "sell_price": 0,
+      "requirements": {
+        "required_level": 1,
+        "strength": 0,
+        "vitality": 0,
+        "agility": 0,
+        "focus": 0,
+        "intelligence": 0
+      },
+      "bonuses": {
+        "health": 0,
+        "mana": 0,
+        "stamina": 0,
+        "moveSpeed": 0.0,
+        "attack": 0,
+        "defense": 0,
+        "strength": 0,
+        "vitality": 0,
+        "agility": 0,
+        "focus": 0,
+        "intelligence": 0,
+        "physicalDestruction": 0.0,
+        "magicDestruction": 0.0,
+        "attackSpeed": 0.0,
+        "criticalChance": 0.0,
+        "criticalDamage": 0.0,
+        "armorPenetration": 0.0,
+        "areaSplash": 0.0,
+        "maxLifePercent": 0.0,
+        "guardBonus": 0.0,
+        "dodgeRate": 0.0,
+        "damageReduction": 0.0,
+        "cooldownReduction": 0.0,
+        "moveSpeedPercent": 0.0,
+        "luck": 0.0,
+        "vitalityRegen": 0.0
+      },
+      "restore_health": 0,
+      "restore_mana": 0,
+      "enhancement_target_id": "",
+      "enhancement_power": 0,
+      "currency_id": "gold",
+      "currency_amount": 0,
+      "equipment_model_path": "Assets/Model/Equitment/Sword/Daab.glb",
+      "swing_sound_path": "",
+      "hit_sound_path": "",
+      "attach": {
+        "position": {
+          "x": 0.113688275,
+          "y": 0.113784514,
+          "z": -0.00627672439
+        },
+        "euler": {
+          "x": 270.0,
+          "y": 180.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "use_marker": false
+      },
+      "weight": 1.0,
+      "durability": {
+        "max": 100,
+        "current": 100
+      }
+    }
+  },
+  "이 빠진 낫검": {
+    "id": "weap_005",
+    "category": "Swords",
+    "grade": "일반",
+    "name": "이 빠진 낫검",
+    "attack": {
+      "physical": {
+        "min": 18,
+        "max": 22
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "치명타 +1%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "CRIT_CHANCE",
+        "value": 1.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "정글 마체테": {
+    "id": "weap_006",
+    "category": "Swords",
+    "grade": "일반",
+    "name": "정글 마체테",
+    "attack": {
+      "physical": {
+        "min": 20,
+        "max": 25
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "",
+    "effects": []
+  },
+  "어부의 생선칼": {
+    "id": "weap_007",
+    "category": "Swords",
+    "grade": "일반",
+    "name": "어부의 생선칼",
+    "attack": {
+      "physical": {
+        "min": 10,
+        "max": 14
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "(동물형 적 추뎀 +5)",
+    "effects": [
+      {
+        "type": "BONUS_DAMAGE",
+        "target": "BEAST",
+        "value": 5.0,
+        "unit": "FLAT"
+      }
+    ]
+  },
+  "현무암 클리버": {
+    "id": "weap_008",
+    "category": "Swords",
+    "grade": "일반",
+    "name": "현무암 클리버",
+    "attack": {
+      "physical": {
+        "min": 22,
+        "max": 30
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "공속 -5%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "ATTACK_SPEED",
+        "value": -5.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "란쌍 보병검": {
+    "id": "weap_009",
+    "category": "Swords",
+    "grade": "고급",
+    "name": "란쌍 보병검",
+    "attack": {
+      "physical": {
+        "min": 45,
+        "max": 55
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "힘 +5~8",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "STR",
+        "min_value": 5.0,
+        "max_value": 8.0,
+        "unit": "FLAT"
+      }
+    ]
+  },
+  "코끼리 기병 대검": {
+    "id": "weap_010",
+    "category": "Swords",
+    "grade": "고급",
+    "name": "코끼리 기병 대검",
+    "attack": {
+      "physical": {
+        "min": 60,
+        "max": 80
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "힘 +10, 공속 -10%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "STR",
+        "min_value": 10.0,
+        "max_value": 10.0,
+        "unit": "FLAT"
+      },
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "ATTACK_SPEED",
+        "value": -10.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "왕실 호위검": {
+    "id": "weap_011",
+    "category": "Swords",
+    "grade": "고급",
+    "name": "왕실 호위검",
+    "attack": {
+      "physical": {
+        "min": 50,
+        "max": 65
+      },
+      "magical": {
+        "min": 10,
+        "max": 20
+      }
+    },
+    "display_option": "모든 스탯 +3",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "ALL_STATS",
+        "value": 3.0,
+        "unit": "FLAT"
+      }
+    ]
+  },
+  "강철 샴쉬르": {
+    "id": "weap_012",
+    "category": "Swords",
+    "grade": "고급",
+    "name": "강철 샴쉬르",
+    "attack": {
+      "physical": {
+        "min": 48,
+        "max": 60
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "치명타 +5%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "CRIT_CHANCE",
+        "value": 5.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "처형인의 참수도": {
+    "id": "weap_013",
+    "category": "Swords",
+    "grade": "고급",
+    "name": "처형인의 참수도",
+    "attack": {
+      "physical": {
+        "min": 70,
+        "max": 90
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "처치 시 HP +5 회복",
+    "effects": [
+      {
+        "type": "ON_KILL",
+        "target": "HP_RECOVER",
+        "value": 5.0,
+        "unit": "FLAT"
+      }
+    ]
+  },
+  "톱날 답": {
+    "id": "weap_014",
+    "category": "Swords",
+    "grade": "고급",
+    "name": "톱날 답",
+    "attack": {
+      "physical": {
+        "min": 55,
+        "max": 70
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "출혈 확률 +10%",
+    "effects": [
+      {
+        "type": "PROC_EFFECT",
+        "target": "BLEED",
+        "chance": 10.0
+      }
+    ]
+  },
+  "승려의 지팡이칼": {
+    "id": "weap_015",
+    "category": "Swords",
+    "grade": "고급",
+    "name": "승려의 지팡이칼",
+    "attack": {
+      "physical": {
+        "min": 40,
+        "max": 50
+      },
+      "magical": {
+        "min": 30,
+        "max": 40
+      }
+    },
+    "display_option": "지능 +5",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "INT",
+        "value": 5.0,
+        "unit": "FLAT"
+      }
+    ]
+  },
+  "용병의 양손검": {
+    "id": "weap_016",
+    "category": "Swords",
+    "grade": "고급",
+    "name": "용병의 양손검",
+    "attack": {
+      "physical": {
+        "min": 80,
+        "max": 100
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "방어력 관통 +5%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "ARMOR_PENETRATION",
+        "value": 5.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "청동 의식검": {
+    "id": "weap_017",
+    "category": "Swords",
+    "grade": "희귀",
+    "name": "청동 의식검",
+    "attack": {
+      "physical": {
+        "min": 150,
+        "max": 180
+      },
+      "magical": {
+        "min": 80,
+        "max": 100
+      }
+    },
+    "display_option": "언데드 추뎀 +30%",
+    "effects": [
+      {
+        "type": "BONUS_DAMAGE",
+        "target": "UNDEAD",
+        "value": 30.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "상아 단검": {
+    "id": "weap_018",
+    "category": "Swords",
+    "grade": "희귀",
+    "name": "상아 단검",
+    "attack": {
+      "physical": {
+        "min": 130,
+        "max": 160
+      },
+      "magical": {
+        "min": 20,
+        "max": 40
+      }
+    },
+    "display_option": "공속 +15%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "ATTACK_SPEED",
+        "value": 15.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "나가 뼈검": {
+    "id": "weap_019",
+    "category": "Swords",
+    "grade": "희귀",
+    "name": "나가 뼈검",
+    "attack": {
+      "physical": {
+        "min": 160,
+        "max": 200
+      },
+      "magical": {
+        "min": 50,
+        "max": 80
+      }
+    },
+    "display_option": "독 공격력 +30",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "독 공격력 +30"
+      }
+    ]
+  },
+  "비취(옥) 검": {
+    "id": "weap_020",
+    "category": "Swords",
+    "grade": "희귀",
+    "name": "비취(옥) 검",
+    "attack": {
+      "physical": {
+        "min": 140,
+        "max": 170
+      },
+      "magical": {
+        "min": 100,
+        "max": 120
+      }
+    },
+    "display_option": "최대 MP +100",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "최대 MP +100"
+      }
+    ]
+  },
+  "뱀 혓바닥 단검": {
+    "id": "weap_021",
+    "category": "Swords",
+    "grade": "희귀",
+    "name": "뱀 혓바닥 단검",
+    "attack": {
+      "physical": {
+        "min": 155,
+        "max": 185
+      },
+      "magical": {
+        "min": 60,
+        "max": 90
+      }
+    },
+    "display_option": "치명타 피해 +20%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "CRIT_DAMAGE",
+        "value": 20.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "운석철 검": {
+    "id": "weap_022",
+    "category": "Swords",
+    "grade": "희귀",
+    "name": "운석철 검",
+    "attack": {
+      "physical": {
+        "min": 200,
+        "max": 250
+      },
+      "magical": {
+        "min": 30,
+        "max": 50
+      }
+    },
+    "display_option": "기절 확률 +5%",
+    "effects": [
+      {
+        "type": "PROC_EFFECT",
+        "target": "STUN",
+        "chance": 5.0
+      }
+    ]
+  },
+  "부적 검": {
+    "id": "weap_023",
+    "category": "Swords",
+    "grade": "희귀",
+    "name": "부적 검",
+    "attack": {
+      "physical": {
+        "min": 170,
+        "max": 210
+      },
+      "magical": {
+        "min": 150,
+        "max": 200
+      }
+    },
+    "display_option": "마법 저항 +15%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "마법 저항 +15%"
+      }
+    ]
+  },
+  "크리스": {
+    "id": "weap_024",
+    "category": "Swords",
+    "grade": "전설",
+    "name": "크리스",
+    "attack": {
+      "physical": {
+        "min": 450,
+        "max": 550
+      },
+      "magical": {
+        "min": 200,
+        "max": 300
+      }
+    },
+    "display_option": "(고유) 방어력 무시 15%",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 방어력 무시 15%"
+      }
+    ]
+  },
+  "아수라의 뿔검": {
+    "id": "weap_025",
+    "category": "Swords",
+    "grade": "전설",
+    "name": "아수라의 뿔검",
+    "attack": {
+      "physical": {
+        "min": 600,
+        "max": 750
+      },
+      "magical": {
+        "min": 100,
+        "max": 150
+      }
+    },
+    "display_option": "(고유) 피격 시 광폭화 (공격력 +20%)",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 피격 시 광폭화 (공격력 +20%)"
+      }
+    ]
+  },
+  "연꽃잎 곡도": {
+    "id": "weap_026",
+    "category": "Swords",
+    "grade": "전설",
+    "name": "연꽃잎 곡도",
+    "attack": {
+      "physical": {
+        "min": 500,
+        "max": 600
+      },
+      "magical": {
+        "min": 300,
+        "max": 400
+      }
+    },
+    "display_option": "(고유) 스킬 사용 시 꽃잎 날리기 (광역)",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 스킬 사용 시 꽃잎 날리기 (광역)"
+      }
+    ]
+  },
+  "뇌전의 금강저": {
+    "id": "weap_027",
+    "category": "Swords",
+    "grade": "전설",
+    "name": "뇌전의 금강저",
+    "attack": {
+      "physical": {
+        "min": 550,
+        "max": 650
+      },
+      "magical": {
+        "min": 500,
+        "max": 700
+      }
+    },
+    "display_option": "(고유) 번개 속성 부여, 감전",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 번개 속성 부여, 감전"
+      }
+    ]
+  },
+  "수정 파편검": {
+    "id": "weap_028",
+    "category": "Swords",
+    "grade": "전설",
+    "name": "수정 파편검",
+    "attack": {
+      "physical": {
+        "min": 700,
+        "max": 800
+      },
+      "magical": {
+        "min": 100,
+        "max": 100
+      }
+    },
+    "display_option": "(고유) 치명타 시 수정 폭발",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 치명타 시 수정 폭발"
+      }
+    ]
+  },
+  "탑 파괴자": {
+    "id": "weap_029",
+    "category": "Swords",
+    "grade": "신화",
+    "name": "탑 파괴자",
+    "attack": {
+      "physical": {
+        "min": 1200,
+        "max": 1500
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "(고유) 건물형 적 즉사 확률 5%",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 건물형 적 즉사 확률 5%"
+      }
+    ]
+  },
+  "공허의 형상": {
+    "id": "weap_030",
+    "category": "Swords",
+    "grade": "신화",
+    "name": "공허의 형상",
+    "attack": {
+      "physical": {
+        "min": 900,
+        "max": 1800
+      },
+      "magical": {
+        "min": 900,
+        "max": 1800
+      }
+    },
+    "display_option": "(고유) 물리/마법 중 낮은 수치를 높은 수치로 통합",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 물리/마법 중 낮은 수치를 높은 수치로 통합"
+      }
+    ]
+  },
+  "대나무 숏보우": {
+    "id": "weap_031",
+    "category": "Bows",
+    "grade": "일반",
+    "name": "대나무 숏보우",
+    "attack_speed": "1.4",
+    "attack": {
+      "physical": {
+        "min": 4,
+        "max": 7
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "",
+    "effects": []
+  },
+  "사냥꾼의 목재 쇠뇌": {
+    "id": "weap_032",
+    "category": "Bows",
+    "grade": "일반",
+    "name": "사냥꾼의 목재 쇠뇌",
+    "attack_speed": "0.8",
+    "attack": {
+      "physical": {
+        "min": 15,
+        "max": 25
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "",
+    "effects": []
+  },
+  "등나무 활": {
+    "id": "weap_033",
+    "category": "Bows",
+    "grade": "일반",
+    "name": "등나무 활",
+    "attack_speed": "1.5",
+    "attack": {
+      "physical": {
+        "min": 6,
+        "max": 9
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "이속 +2%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "MOVE_SPEED",
+        "value": 2.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "진흙 탄궁": {
+    "id": "weap_034",
+    "category": "Bows",
+    "grade": "일반",
+    "name": "진흙 탄궁",
+    "attack_speed": "1.2",
+    "attack": {
+      "physical": {
+        "min": 8,
+        "max": 12
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "기절 +1%",
+    "effects": [
+      {
+        "type": "PROC_EFFECT",
+        "target": "STUN",
+        "chance": 1.0
+      }
+    ]
+  },
+  "낡은 병사의 활": {
+    "id": "weap_035",
+    "category": "Bows",
+    "grade": "일반",
+    "name": "낡은 병사의 활",
+    "attack_speed": "1.3",
+    "attack": {
+      "physical": {
+        "min": 10,
+        "max": 15
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "",
+    "effects": []
+  },
+  "강가마우지 활": {
+    "id": "weap_036",
+    "category": "Bows",
+    "grade": "일반",
+    "name": "강가마우지 활",
+    "attack_speed": "1.3",
+    "attack": {
+      "physical": {
+        "min": 12,
+        "max": 16
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "수속성 저항 +5",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "수속성 저항 +5"
+      }
+    ]
+  },
+  "독개구리 쇠뇌": {
+    "id": "weap_037",
+    "category": "Bows",
+    "grade": "일반",
+    "name": "독개구리 쇠뇌",
+    "attack_speed": "0.9",
+    "attack": {
+      "physical": {
+        "min": 18,
+        "max": 28
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "독 데미지 +2",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "독 데미지 +2"
+      }
+    ]
+  },
+  "짐승 뼈 활": {
+    "id": "weap_038",
+    "category": "Bows",
+    "grade": "일반",
+    "name": "짐승 뼈 활",
+    "attack_speed": "1.2",
+    "attack": {
+      "physical": {
+        "min": 14,
+        "max": 18
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "",
+    "effects": []
+  },
+  "란쌍 장궁": {
+    "id": "weap_039",
+    "category": "Bows",
+    "grade": "고급",
+    "name": "란쌍 장궁",
+    "attack_speed": "1.1",
+    "attack": {
+      "physical": {
+        "min": 40,
+        "max": 60
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "사거리 +10%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "사거리 +10%"
+      }
+    ]
+  },
+  "물소뿔 각궁": {
+    "id": "weap_040",
+    "category": "Bows",
+    "grade": "고급",
+    "name": "물소뿔 각궁",
+    "attack_speed": "1.4",
+    "attack": {
+      "physical": {
+        "min": 35,
+        "max": 50
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "민첩 +5~8",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "DEX",
+        "min_value": 5.0,
+        "max_value": 8.0,
+        "unit": "FLAT"
+      }
+    ]
+  },
+  "왕실 저격 쇠뇌": {
+    "id": "weap_041",
+    "category": "Bows",
+    "grade": "고급",
+    "name": "왕실 저격 쇠뇌",
+    "attack_speed": "0.8",
+    "attack": {
+      "physical": {
+        "min": 70,
+        "max": 90
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "치명타 +8%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "CRIT_CHANCE",
+        "value": 8.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "코끼리 상아 활": {
+    "id": "weap_042",
+    "category": "Bows",
+    "grade": "고급",
+    "name": "코끼리 상아 활",
+    "attack_speed": "1.3",
+    "attack": {
+      "physical": {
+        "min": 45,
+        "max": 60
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "마법 공격력 +20",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "마법 공격력 +20"
+      }
+    ]
+  },
+  "강철 쇠뇌": {
+    "id": "weap_043",
+    "category": "Bows",
+    "grade": "고급",
+    "name": "강철 쇠뇌",
+    "attack_speed": "0.7",
+    "attack": {
+      "physical": {
+        "min": 80,
+        "max": 110
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "방어 관통 +10%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "ARMOR_PENETRATION",
+        "value": 10.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "연발 쇠뇌": {
+    "id": "weap_044",
+    "category": "Bows",
+    "grade": "고급",
+    "name": "연발 쇠뇌",
+    "attack_speed": "2.0 (High)",
+    "attack": {
+      "physical": {
+        "min": 30,
+        "max": 40
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "(패널티) 명중률 -10%",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(패널티) 명중률 -10%"
+      }
+    ]
+  },
+  "가시나무 활": {
+    "id": "weap_045",
+    "category": "Bows",
+    "grade": "고급",
+    "name": "가시나무 활",
+    "attack_speed": "1.3",
+    "attack": {
+      "physical": {
+        "min": 40,
+        "max": 55
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "반사 데미지 +10",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "반사 데미지 +10"
+      }
+    ]
+  },
+  "붉은 옻칠 활": {
+    "id": "weap_046",
+    "category": "Bows",
+    "grade": "고급",
+    "name": "붉은 옻칠 활",
+    "attack_speed": "1.2",
+    "attack": {
+      "physical": {
+        "min": 50,
+        "max": 70
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "화염 저항 +10%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "화염 저항 +10%"
+      }
+    ]
+  },
+  "나가 비늘 활": {
+    "id": "weap_047",
+    "category": "Bows",
+    "grade": "희귀",
+    "name": "나가 비늘 활",
+    "attack_speed": "1.4",
+    "attack": {
+      "physical": {
+        "min": 120,
+        "max": 160
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "독 속성 피해 +40",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "독 속성 피해 +40"
+      }
+    ]
+  },
+  "비취(옥) 쇠뇌": {
+    "id": "weap_048",
+    "category": "Bows",
+    "grade": "희귀",
+    "name": "비취(옥) 쇠뇌",
+    "attack_speed": "0.9",
+    "attack": {
+      "physical": {
+        "min": 180,
+        "max": 220
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "관통 확률 +20%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "관통 확률 +20%"
+      }
+    ]
+  },
+  "거미줄 활": {
+    "id": "weap_049",
+    "category": "Bows",
+    "grade": "희귀",
+    "name": "거미줄 활",
+    "attack_speed": "1.5",
+    "attack": {
+      "physical": {
+        "min": 110,
+        "max": 140
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "적중 시 10% 둔화",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "적중 시 10% 둔화"
+      }
+    ]
+  },
+  "유령 버드나무 활": {
+    "id": "weap_050",
+    "category": "Bows",
+    "grade": "희귀",
+    "name": "유령 버드나무 활",
+    "attack_speed": "1.3",
+    "attack": {
+      "physical": {
+        "min": 130,
+        "max": 170
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "벽 통과 공격 가능 (데미지 50%)",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "벽 통과 공격 가능 (데미지 50%)"
+      }
+    ]
+  },
+  "바람의 노래": {
+    "id": "weap_051",
+    "category": "Bows",
+    "grade": "희귀",
+    "name": "바람의 노래",
+    "attack_speed": "1.6",
+    "attack": {
+      "physical": {
+        "min": 100,
+        "max": 130
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "이속 +10%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "MOVE_SPEED",
+        "value": 10.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "타오르는 숯 활": {
+    "id": "weap_052",
+    "category": "Bows",
+    "grade": "희귀",
+    "name": "타오르는 숯 활",
+    "attack_speed": "1.2",
+    "attack": {
+      "physical": {
+        "min": 140,
+        "max": 180
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "화염 피해 +50",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "화염 피해 +50"
+      }
+    ]
+  },
+  "황금 깃털 활": {
+    "id": "weap_053",
+    "category": "Bows",
+    "grade": "희귀",
+    "name": "황금 깃털 활",
+    "attack_speed": "1.4",
+    "attack": {
+      "physical": {
+        "min": 150,
+        "max": 200
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "명중률 +20%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "ACCURACY",
+        "value": 20.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "가루다의 발톱": {
+    "id": "weap_054",
+    "category": "Bows",
+    "grade": "전설",
+    "name": "가루다의 발톱",
+    "attack_speed": "1.5",
+    "attack": {
+      "physical": {
+        "min": 400,
+        "max": 500
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "(고유) 3방향 윈드 블레이드 발사",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 3방향 윈드 블레이드 발사"
+      }
+    ]
+  },
+  "태양 관통자": {
+    "id": "weap_055",
+    "category": "Bows",
+    "grade": "전설",
+    "name": "태양 관통자",
+    "attack_speed": "0.8",
+    "attack": {
+      "physical": {
+        "min": 600,
+        "max": 800
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "(고유) 폭발하는 화살 (광역)",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 폭발하는 화살 (광역)"
+      }
+    ]
+  },
+  "달의 눈물": {
+    "id": "weap_056",
+    "category": "Bows",
+    "grade": "전설",
+    "name": "달의 눈물",
+    "attack_speed": "1.4",
+    "attack": {
+      "physical": {
+        "min": 450,
+        "max": 550
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "(고유) 빙결 화살 (20% 확률)",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 빙결 화살 (20% 확률)"
+      }
+    ]
+  },
+  "아수라의 척추": {
+    "id": "weap_057",
+    "category": "Bows",
+    "grade": "전설",
+    "name": "아수라의 척추",
+    "attack_speed": "1.2",
+    "attack": {
+      "physical": {
+        "min": 550,
+        "max": 650
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "(고유) 유도탄 (Homing)",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 유도탄 (Homing)"
+      }
+    ]
+  },
+  "천 개의 손": {
+    "id": "weap_058",
+    "category": "Bows",
+    "grade": "전설",
+    "name": "천 개의 손",
+    "attack_speed": "3",
+    "attack": {
+      "physical": {
+        "min": 300,
+        "max": 400
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "(고유) 초고속 연사 (머신건)",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 초고속 연사 (머신건)"
+      }
+    ]
+  },
+  "공허의 현": {
+    "id": "weap_059",
+    "category": "Bows",
+    "grade": "신화",
+    "name": "공허의 현",
+    "attack_speed": "1",
+    "attack": {
+      "physical": {
+        "min": 1000,
+        "max": 1300
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "(고유) 차원 관통 (모든 지형 무시)",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 차원 관통 (모든 지형 무시)"
+      }
+    ]
+  },
+  "윤회의 수레바퀴": {
+    "id": "weap_118",
+    "category": "Staffs",
+    "grade": "전설",
+    "name": "윤회의 수레바퀴",
+    "attack": {
+      "physical": {
+        "min": 300,
+        "max": 400
+      },
+      "magical": {
+        "min": 600,
+        "max": 800
+      }
+    },
+    "display_option": "(고유) 스킬 2회 연속 발동 (확률 10%)",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 스킬 2회 연속 발동 (확률 10%)"
+      }
+    ]
+  },
+  "부러진 쇠칼": {
+    "id": "weap_061",
+    "category": "Daggers",
+    "grade": "일반",
+    "name": "부러진 쇠칼",
+    "attack": {
+      "physical": {
+        "min": 8,
+        "max": 12
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "",
+    "effects": []
+  },
+  "흑요석 조각칼": {
+    "id": "weap_062",
+    "category": "Daggers",
+    "grade": "일반",
+    "name": "흑요석 조각칼",
+    "attack": {
+      "physical": {
+        "min": 10,
+        "max": 14
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "치명타 +2%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "CRIT_CHANCE",
+        "value": 2.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "과일 깍는 칼": {
+    "id": "weap_063",
+    "category": "Daggers",
+    "grade": "일반",
+    "name": "과일 깍는 칼",
+    "attack": {
+      "physical": {
+        "min": 6,
+        "max": 9
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "",
+    "effects": []
+  },
+  "대나무 꼬챙이": {
+    "id": "weap_064",
+    "category": "Daggers",
+    "grade": "일반",
+    "name": "대나무 꼬챙이",
+    "attack": {
+      "physical": {
+        "min": 5,
+        "max": 8
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "찌르기 데미지 +5%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "찌르기 데미지 +5%"
+      }
+    ]
+  },
+  "쥐의 이빨": {
+    "id": "weap_065",
+    "category": "Daggers",
+    "grade": "일반",
+    "name": "쥐의 이빨",
+    "attack": {
+      "physical": {
+        "min": 9,
+        "max": 13
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "질병(DoT) 확률 +1%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "질병(DoT) 확률 +1%"
+      }
+    ]
+  },
+  "녹슨 정글 단검": {
+    "id": "weap_066",
+    "category": "Daggers",
+    "grade": "일반",
+    "name": "녹슨 정글 단검",
+    "attack": {
+      "physical": {
+        "min": 11,
+        "max": 15
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "",
+    "effects": []
+  },
+  "돌조각 칼": {
+    "id": "weap_067",
+    "category": "Daggers",
+    "grade": "일반",
+    "name": "돌조각 칼",
+    "attack": {
+      "physical": {
+        "min": 12,
+        "max": 16
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "",
+    "effects": []
+  },
+  "요리사의 식칼": {
+    "id": "weap_068",
+    "category": "Daggers",
+    "grade": "일반",
+    "name": "요리사의 식칼",
+    "attack": {
+      "physical": {
+        "min": 15,
+        "max": 20
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "요리 재료 드랍률 +5%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "요리 재료 드랍률 +5%"
+      }
+    ]
+  },
+  "정찰병의 단검": {
+    "id": "weap_069",
+    "category": "Daggers",
+    "grade": "고급",
+    "name": "정찰병의 단검",
+    "attack": {
+      "physical": {
+        "min": 30,
+        "max": 45
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "이속 +3%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "MOVE_SPEED",
+        "value": 3.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "구리 발톱": {
+    "id": "weap_070",
+    "category": "Daggers",
+    "grade": "고급",
+    "name": "구리 발톱",
+    "attack": {
+      "physical": {
+        "min": 35,
+        "max": 50
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "치명타 피해 +20%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "CRIT_DAMAGE",
+        "value": 20.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "쌍날 비수": {
+    "id": "weap_071",
+    "category": "Daggers",
+    "grade": "고급",
+    "name": "쌍날 비수",
+    "attack": {
+      "physical": {
+        "min": 32,
+        "max": 48
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "방어 관통 +5%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "ARMOR_PENETRATION",
+        "value": 5.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "암살자의 독칼": {
+    "id": "weap_072",
+    "category": "Daggers",
+    "grade": "고급",
+    "name": "암살자의 독칼",
+    "attack": {
+      "physical": {
+        "min": 28,
+        "max": 42
+      },
+      "magical": {
+        "min": 10,
+        "max": 20
+      }
+    },
+    "display_option": "독 데미지 +10",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "독 데미지 +10"
+      }
+    ]
+  },
+  "투척용 나이프": {
+    "id": "weap_073",
+    "category": "Daggers",
+    "grade": "고급",
+    "name": "투척용 나이프",
+    "attack": {
+      "physical": {
+        "min": 25,
+        "max": 35
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "(스킬) 투척 쿨타임 -10%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "(스킬) 투척 쿨타임 -10%"
+      }
+    ]
+  },
+  "톱니 단검": {
+    "id": "weap_074",
+    "category": "Daggers",
+    "grade": "고급",
+    "name": "톱니 단검",
+    "attack": {
+      "physical": {
+        "min": 38,
+        "max": 55
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "출혈 +15%",
+    "effects": [
+      {
+        "type": "PROC_EFFECT",
+        "target": "BLEED",
+        "chance": 15.0
+      }
+    ]
+  },
+  "사슬 단검": {
+    "id": "weap_075",
+    "category": "Daggers",
+    "grade": "고급",
+    "name": "사슬 단검",
+    "attack": {
+      "physical": {
+        "min": 30,
+        "max": 45
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "사거리 +20%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "사거리 +20%"
+      }
+    ]
+  },
+  "장식용 은장도": {
+    "id": "weap_076",
+    "category": "Daggers",
+    "grade": "고급",
+    "name": "장식용 은장도",
+    "attack": {
+      "physical": {
+        "min": 20,
+        "max": 30
+      },
+      "magical": {
+        "min": 30,
+        "max": 50
+      }
+    },
+    "display_option": "최대 MP +30",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "최대 MP +30"
+      }
+    ]
+  },
+  "밋 머 (퇴마칼)": {
+    "id": "weap_077",
+    "category": "Daggers",
+    "grade": "희귀",
+    "name": "밋 머 (퇴마칼)",
+    "attack": {
+      "physical": {
+        "min": 50,
+        "max": 80
+      },
+      "magical": {
+        "min": 150,
+        "max": 200
+      }
+    },
+    "display_option": "(하이브리드) 마법 치명타 +10%",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(하이브리드) 마법 치명타 +10%"
+      }
+    ]
+  },
+  "나가 송곳니": {
+    "id": "weap_078",
+    "category": "Daggers",
+    "grade": "희귀",
+    "name": "나가 송곳니",
+    "attack": {
+      "physical": {
+        "min": 100,
+        "max": 140
+      },
+      "magical": {
+        "min": 40,
+        "max": 60
+      }
+    },
+    "display_option": "맹독 중첩 가능",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "맹독 중첩 가능"
+      }
+    ]
+  },
+  "뼈 조각칼": {
+    "id": "weap_079",
+    "category": "Daggers",
+    "grade": "희귀",
+    "name": "뼈 조각칼",
+    "attack": {
+      "physical": {
+        "min": 110,
+        "max": 150
+      },
+      "magical": {
+        "min": 50,
+        "max": 80
+      }
+    },
+    "display_option": "처치 시 HP 흡수 +3%",
+    "effects": [
+      {
+        "type": "ON_KILL",
+        "target": "HP_RECOVER",
+        "value": 3.0,
+        "unit": "FLAT"
+      }
+    ]
+  },
+  "비취(옥) 단검": {
+    "id": "weap_080",
+    "category": "Daggers",
+    "grade": "희귀",
+    "name": "비취(옥) 단검",
+    "attack": {
+      "physical": {
+        "min": 90,
+        "max": 120
+      },
+      "magical": {
+        "min": 120,
+        "max": 160
+      }
+    },
+    "display_option": "스킬 쿨타임 -5%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "스킬 쿨타임 -5%"
+      }
+    ]
+  },
+  "향 피우는 칼": {
+    "id": "weap_081",
+    "category": "Daggers",
+    "grade": "희귀",
+    "name": "향 피우는 칼",
+    "attack": {
+      "physical": {
+        "min": 80,
+        "max": 110
+      },
+      "magical": {
+        "min": 100,
+        "max": 140
+      }
+    },
+    "display_option": "주변 적 공격력 -5% (디버프)",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "주변 적 공격력 -5% (디버프)"
+      }
+    ]
+  },
+  "붉은 실 단검": {
+    "id": "weap_082",
+    "category": "Daggers",
+    "grade": "희귀",
+    "name": "붉은 실 단검",
+    "attack": {
+      "physical": {
+        "min": 100,
+        "max": 130
+      },
+      "magical": {
+        "min": 80,
+        "max": 110
+      }
+    },
+    "display_option": "속박 확률 +5%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "속박 확률 +5%"
+      }
+    ]
+  },
+  "그림자 가시": {
+    "id": "weap_083",
+    "category": "Daggers",
+    "grade": "희귀",
+    "name": "그림자 가시",
+    "attack": {
+      "physical": {
+        "min": 130,
+        "max": 170
+      },
+      "magical": {
+        "min": 20,
+        "max": 40
+      }
+    },
+    "display_option": "배후 공격(Backstab) 시 데미지 2배",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "배후 공격(Backstab) 시 데미지 2배"
+      }
+    ]
+  },
+  "황금 크리스": {
+    "id": "weap_084",
+    "category": "Daggers",
+    "grade": "전설",
+    "name": "황금 크리스",
+    "attack": {
+      "physical": {
+        "min": 350,
+        "max": 450
+      },
+      "magical": {
+        "min": 400,
+        "max": 500
+      }
+    },
+    "display_option": "(고유) 모든 속성 저항 +30%",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 모든 속성 저항 +30%"
+      }
+    ]
+  },
+  "아수라의 손톱": {
+    "id": "weap_085",
+    "category": "Daggers",
+    "grade": "전설",
+    "name": "아수라의 손톱",
+    "attack": {
+      "physical": {
+        "min": 500,
+        "max": 650
+      },
+      "magical": {
+        "min": 100,
+        "max": 100
+      }
+    },
+    "display_option": "(고유) 출혈 상태 적에게 데미지 50% 증가",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 출혈 상태 적에게 데미지 50% 증가"
+      }
+    ]
+  },
+  "유령의 비명": {
+    "id": "weap_086",
+    "category": "Daggers",
+    "grade": "전설",
+    "name": "유령의 비명",
+    "attack": {
+      "physical": {
+        "min": 300,
+        "max": 400
+      },
+      "magical": {
+        "min": 300,
+        "max": 400
+      }
+    },
+    "display_option": "(고유) 공포(Fear) 효과 10%",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 공포(Fear) 효과 10%"
+      }
+    ]
+  },
+  "번개 조각": {
+    "id": "weap_087",
+    "category": "Daggers",
+    "grade": "전설",
+    "name": "번개 조각",
+    "attack": {
+      "physical": {
+        "min": 400,
+        "max": 500
+      },
+      "magical": {
+        "min": 600,
+        "max": 700
+      }
+    },
+    "display_option": "(고유) 연쇄 번개(Chain Lightning) 발동",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 연쇄 번개(Chain Lightning) 발동"
+      }
+    ]
+  },
+  "피의 계약": {
+    "id": "weap_088",
+    "category": "Daggers",
+    "grade": "전설",
+    "name": "피의 계약",
+    "attack": {
+      "physical": {
+        "min": 550,
+        "max": 700
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "(고유) HP 소모하여 공격력 대폭 증가",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) HP 소모하여 공격력 대폭 증가"
+      }
+    ]
+  },
+  "연꽃 봉오리": {
+    "id": "weap_089",
+    "category": "Daggers",
+    "grade": "신화",
+    "name": "연꽃 봉오리",
+    "attack": {
+      "physical": {
+        "min": 800,
+        "max": 1000
+      },
+      "magical": {
+        "min": 1000,
+        "max": 1200
+      }
+    },
+    "display_option": "(고유) 10타마다 폭발(Nuclear) 데미지",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 10타마다 폭발(Nuclear) 데미지"
+      }
+    ]
+  },
+  "공허의 송곳": {
+    "id": "weap_090",
+    "category": "Daggers",
+    "grade": "신화",
+    "name": "공허의 송곳",
+    "attack": {
+      "physical": {
+        "min": 1200,
+        "max": 1500
+      },
+      "magical": {
+        "min": 500,
+        "max": 500
+      }
+    },
+    "display_option": "(고유) 타격 시 적의 현재 체력 5% 비례 피해",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 타격 시 적의 현재 체력 5% 비례 피해"
+      }
+    ]
+  },
+  "마른 나무 지팡이": {
+    "id": "weap_091",
+    "category": "Staffs",
+    "grade": "일반",
+    "name": "마른 나무 지팡이",
+    "attack": {
+      "physical": {
+        "min": 5,
+        "max": 8
+      },
+      "magical": {
+        "min": 15,
+        "max": 25
+      }
+    },
+    "display_option": "MP +5",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "MP +5"
+      }
+    ]
+  },
+  "대나무 장대": {
+    "id": "weap_092",
+    "category": "Staffs",
+    "grade": "일반",
+    "name": "대나무 장대",
+    "attack": {
+      "physical": {
+        "min": 6,
+        "max": 9
+      },
+      "magical": {
+        "min": 12,
+        "max": 20
+      }
+    },
+    "display_option": "",
+    "effects": []
+  },
+  "수련승의 막대": {
+    "id": "weap_093",
+    "category": "Staffs",
+    "grade": "일반",
+    "name": "수련승의 막대",
+    "attack": {
+      "physical": {
+        "min": 10,
+        "max": 15
+      },
+      "magical": {
+        "min": 10,
+        "max": 15
+      }
+    },
+    "display_option": "(물리/마법 균형)",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "(물리/마법 균형)"
+      }
+    ]
+  },
+  "짐꾼의 멜대": {
+    "id": "weap_094",
+    "category": "Staffs",
+    "grade": "일반",
+    "name": "짐꾼의 멜대",
+    "attack": {
+      "physical": {
+        "min": 8,
+        "max": 12
+      },
+      "magical": {
+        "min": 8,
+        "max": 12
+      }
+    },
+    "display_option": "",
+    "effects": []
+  },
+  "철사 지팡이": {
+    "id": "weap_095",
+    "category": "Staffs",
+    "grade": "일반",
+    "name": "철사 지팡이",
+    "attack": {
+      "physical": {
+        "min": 12,
+        "max": 18
+      },
+      "magical": {
+        "min": 10,
+        "max": 15
+      }
+    },
+    "display_option": "내구도 +50%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "내구도 +50%"
+      }
+    ]
+  },
+  "횃불 막대": {
+    "id": "weap_096",
+    "category": "Staffs",
+    "grade": "일반",
+    "name": "횃불 막대",
+    "attack": {
+      "physical": {
+        "min": 10,
+        "max": 14
+      },
+      "magical": {
+        "min": 18,
+        "max": 28
+      }
+    },
+    "display_option": "화염 데미지 +2",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "화염 데미지 +2"
+      }
+    ]
+  },
+  "돌 장식 지팡이": {
+    "id": "weap_097",
+    "category": "Staffs",
+    "grade": "일반",
+    "name": "돌 장식 지팡이",
+    "attack": {
+      "physical": {
+        "min": 15,
+        "max": 22
+      },
+      "magical": {
+        "min": 5,
+        "max": 10
+      }
+    },
+    "display_option": "기절 +1%",
+    "effects": [
+      {
+        "type": "PROC_EFFECT",
+        "target": "STUN",
+        "chance": 1.0
+      }
+    ]
+  },
+  "구부러진 뿌리": {
+    "id": "weap_098",
+    "category": "Staffs",
+    "grade": "일반",
+    "name": "구부러진 뿌리",
+    "attack": {
+      "physical": {
+        "min": 7,
+        "max": 11
+      },
+      "magical": {
+        "min": 20,
+        "max": 30
+      }
+    },
+    "display_option": "",
+    "effects": []
+  },
+  "청동 석장": {
+    "id": "weap_099",
+    "category": "Staffs",
+    "grade": "고급",
+    "name": "청동 석장",
+    "attack": {
+      "physical": {
+        "min": 30,
+        "max": 45
+      },
+      "magical": {
+        "min": 60,
+        "max": 80
+      }
+    },
+    "display_option": "언데드 퇴치 +10%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "언데드 퇴치 +10%"
+      }
+    ]
+  },
+  "사원 수호자의 봉": {
+    "id": "weap_100",
+    "category": "Staffs",
+    "grade": "고급",
+    "name": "사원 수호자의 봉",
+    "attack": {
+      "physical": {
+        "min": 50,
+        "max": 70
+      },
+      "magical": {
+        "min": 30,
+        "max": 50
+      }
+    },
+    "display_option": "방어력 +20",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "방어력 +20"
+      }
+    ]
+  },
+  "은 장식 지팡이": {
+    "id": "weap_101",
+    "category": "Staffs",
+    "grade": "고급",
+    "name": "은 장식 지팡이",
+    "attack": {
+      "physical": {
+        "min": 25,
+        "max": 35
+      },
+      "magical": {
+        "min": 70,
+        "max": 95
+      }
+    },
+    "display_option": "MP 재생 +2",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "MP 재생 +2"
+      }
+    ]
+  },
+  "뱀 가죽 로드": {
+    "id": "weap_102",
+    "category": "Staffs",
+    "grade": "고급",
+    "name": "뱀 가죽 로드",
+    "attack": {
+      "physical": {
+        "min": 20,
+        "max": 30
+      },
+      "magical": {
+        "min": 65,
+        "max": 90
+      }
+    },
+    "display_option": "독 저항 +10%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "독 저항 +10%"
+      }
+    ]
+  },
+  "향로 지팡이": {
+    "id": "weap_103",
+    "category": "Staffs",
+    "grade": "고급",
+    "name": "향로 지팡이",
+    "attack": {
+      "physical": {
+        "min": 35,
+        "max": 45
+      },
+      "magical": {
+        "min": 50,
+        "max": 70
+      }
+    },
+    "display_option": "범위 공격 범위 +5%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "범위 공격 범위 +5%"
+      }
+    ]
+  },
+  "퇴마사의 육척봉": {
+    "id": "weap_104",
+    "category": "Staffs",
+    "grade": "고급",
+    "name": "퇴마사의 육척봉",
+    "attack": {
+      "physical": {
+        "min": 60,
+        "max": 80
+      },
+      "magical": {
+        "min": 40,
+        "max": 60
+      }
+    },
+    "display_option": "리치(사거리) +10%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "리치(사거리) +10%"
+      }
+    ]
+  },
+  "해골 주술봉": {
+    "id": "weap_105",
+    "category": "Staffs",
+    "grade": "고급",
+    "name": "해골 주술봉",
+    "attack": {
+      "physical": {
+        "min": 20,
+        "max": 30
+      },
+      "magical": {
+        "min": 80,
+        "max": 110
+      }
+    },
+    "display_option": "저주 지속시간 +10%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "저주 지속시간 +10%"
+      }
+    ]
+  },
+  "랜턴 스태프": {
+    "id": "weap_106",
+    "category": "Staffs",
+    "grade": "고급",
+    "name": "랜턴 스태프",
+    "attack": {
+      "physical": {
+        "min": 25,
+        "max": 35
+      },
+      "magical": {
+        "min": 55,
+        "max": 75
+      }
+    },
+    "display_option": "시야 반경 +20%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "시야 반경 +20%"
+      }
+    ]
+  },
+  "나가 비늘 지팡이": {
+    "id": "weap_107",
+    "category": "Staffs",
+    "grade": "희귀",
+    "name": "나가 비늘 지팡이",
+    "attack": {
+      "physical": {
+        "min": 50,
+        "max": 80
+      },
+      "magical": {
+        "min": 180,
+        "max": 240
+      }
+    },
+    "display_option": "소환수 체력 +20%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "소환수 체력 +20%"
+      }
+    ]
+  },
+  "비취(옥) 홀": {
+    "id": "weap_108",
+    "category": "Staffs",
+    "grade": "희귀",
+    "name": "비취(옥) 홀",
+    "attack": {
+      "physical": {
+        "min": 60,
+        "max": 90
+      },
+      "magical": {
+        "min": 200,
+        "max": 280
+      }
+    },
+    "display_option": "골드 획득 +20%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "골드 획득 +20%"
+      }
+    ]
+  },
+  "떠다니는 수정": {
+    "id": "weap_109",
+    "category": "Staffs",
+    "grade": "희귀",
+    "name": "떠다니는 수정",
+    "attack": {
+      "physical": {
+        "min": 10,
+        "max": 20
+      },
+      "magical": {
+        "min": 250,
+        "max": 320
+      }
+    },
+    "display_option": "마나 소모량 -10%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "마나 소모량 -10%"
+      }
+    ]
+  },
+  "불타는 숯 막대": {
+    "id": "weap_110",
+    "category": "Staffs",
+    "grade": "희귀",
+    "name": "불타는 숯 막대",
+    "attack": {
+      "physical": {
+        "min": 70,
+        "max": 100
+      },
+      "magical": {
+        "min": 150,
+        "max": 200
+      }
+    },
+    "display_option": "화염 지속 피해 +30%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "화염 지속 피해 +30%"
+      }
+    ]
+  },
+  "바람의 종소리": {
+    "id": "weap_111",
+    "category": "Staffs",
+    "grade": "희귀",
+    "name": "바람의 종소리",
+    "attack": {
+      "physical": {
+        "min": 40,
+        "max": 60
+      },
+      "magical": {
+        "min": 170,
+        "max": 230
+      }
+    },
+    "display_option": "이속 +10%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "MOVE_SPEED",
+        "value": 10.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "거미 백합 지팡이": {
+    "id": "weap_112",
+    "category": "Staffs",
+    "grade": "희귀",
+    "name": "거미 백합 지팡이",
+    "attack": {
+      "physical": {
+        "min": 50,
+        "max": 70
+      },
+      "magical": {
+        "min": 190,
+        "max": 250
+      }
+    },
+    "display_option": "처치 시 MP +5 회복",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "처치 시 MP +5 회복"
+      }
+    ]
+  },
+  "번개나무 가지": {
+    "id": "weap_113",
+    "category": "Staffs",
+    "grade": "희귀",
+    "name": "번개나무 가지",
+    "attack": {
+      "physical": {
+        "min": 60,
+        "max": 90
+      },
+      "magical": {
+        "min": 220,
+        "max": 290
+      }
+    },
+    "display_option": "마법 치명타 +10%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "CRIT_CHANCE",
+        "value": 10.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "인드라의 금강저": {
+    "id": "weap_114",
+    "category": "Staffs",
+    "grade": "전설",
+    "name": "인드라의 금강저",
+    "attack": {
+      "physical": {
+        "min": 150,
+        "max": 200
+      },
+      "magical": {
+        "min": 800,
+        "max": 1000
+      }
+    },
+    "display_option": "(고유) 번개 폭풍 소환 (광역)",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 번개 폭풍 소환 (광역)"
+      }
+    ]
+  },
+  "브라흐마의 기둥": {
+    "id": "weap_115",
+    "category": "Staffs",
+    "grade": "전설",
+    "name": "브라흐마의 기둥",
+    "attack": {
+      "physical": {
+        "min": 500,
+        "max": 700
+      },
+      "magical": {
+        "min": 500,
+        "max": 700
+      }
+    },
+    "display_option": "(고유) 물리/마법 하이브리드 최강",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 물리/마법 하이브리드 최강"
+      }
+    ]
+  },
+  "아수라의 눈": {
+    "id": "weap_116",
+    "category": "Staffs",
+    "grade": "전설",
+    "name": "아수라의 눈",
+    "attack": {
+      "physical": {
+        "min": 50,
+        "max": 50
+      },
+      "magical": {
+        "min": 900,
+        "max": 1100
+      }
+    },
+    "display_option": "(고유) 시선 집중 (단일 타겟 데미지 2배)",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 시선 집중 (단일 타겟 데미지 2배)"
+      }
+    ]
+  },
+  "공허의 지팡이": {
+    "id": "weap_117",
+    "category": "Staffs",
+    "grade": "전설",
+    "name": "공허의 지팡이",
+    "attack": {
+      "physical": {
+        "min": 0,
+        "max": 0
+      },
+      "magical": {
+        "min": 1000,
+        "max": 1200
+      }
+    },
+    "display_option": "(고유) 마법 방어 무시 30%",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 마법 방어 무시 30%"
+      }
+    ]
+  },
+  "천상의 연꽃": {
+    "id": "weap_119",
+    "category": "Staffs",
+    "grade": "신화",
+    "name": "천상의 연꽃",
+    "attack": {
+      "physical": {
+        "min": 400,
+        "max": 500
+      },
+      "magical": {
+        "min": 1500,
+        "max": 2000
+      }
+    },
+    "display_option": "(고유) 오라: 아군 전체 힐 + 버프",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 오라: 아군 전체 힐 + 버프"
+      }
+    ]
+  },
+  "용의 여의주": {
+    "id": "weap_120",
+    "category": "Staffs",
+    "grade": "신화",
+    "name": "용의 여의주",
+    "attack": {
+      "physical": {
+        "min": 200,
+        "max": 300
+      },
+      "magical": {
+        "min": 1800,
+        "max": 2200
+      }
+    },
+    "display_option": "(고유) 랜덤 원소 마법 자동 발사 (오토캐스팅)",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 랜덤 원소 마법 자동 발사 (오토캐스팅)"
+      }
+    ]
+  },
+  "돌 절구공이": {
+    "id": "weap_121",
+    "category": "Heavy Weapons",
+    "grade": "일반",
+    "name": "돌 절구공이",
+    "attack": {
+      "physical": {
+        "min": 20,
+        "max": 30
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "",
+    "effects": []
+  },
+  "나무꾼의 도끼": {
+    "id": "weap_122",
+    "category": "Heavy Weapons",
+    "grade": "일반",
+    "name": "나무꾼의 도끼",
+    "attack": {
+      "physical": {
+        "min": 25,
+        "max": 35
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "(나무 몬스터 추뎀)",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "(나무 몬스터 추뎀)"
+      }
+    ]
+  },
+  "타작용 도리깨": {
+    "id": "weap_123",
+    "category": "Heavy Weapons",
+    "grade": "일반",
+    "name": "타작용 도리깨",
+    "attack": {
+      "physical": {
+        "min": 18,
+        "max": 25
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "범위 공격 +5%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "범위 공격 +5%"
+      }
+    ]
+  },
+  "철거용 오함마": {
+    "id": "weap_124",
+    "category": "Heavy Weapons",
+    "grade": "일반",
+    "name": "철거용 오함마",
+    "attack": {
+      "physical": {
+        "min": 30,
+        "max": 45
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "구조물 파괴 +10%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "구조물 파괴 +10%"
+      }
+    ]
+  },
+  "녹슨 쇠지렛대": {
+    "id": "weap_125",
+    "category": "Heavy Weapons",
+    "grade": "일반",
+    "name": "녹슨 쇠지렛대",
+    "attack": {
+      "physical": {
+        "min": 22,
+        "max": 32
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "",
+    "effects": []
+  },
+  "벽돌 몽둥이": {
+    "id": "weap_126",
+    "category": "Heavy Weapons",
+    "grade": "일반",
+    "name": "벽돌 몽둥이",
+    "attack": {
+      "physical": {
+        "min": 20,
+        "max": 28
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "",
+    "effects": []
+  },
+  "고기 다짐육 망치": {
+    "id": "weap_127",
+    "category": "Heavy Weapons",
+    "grade": "일반",
+    "name": "고기 다짐육 망치",
+    "attack": {
+      "physical": {
+        "min": 24,
+        "max": 34
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "",
+    "effects": []
+  },
+  "채굴용 곡괭이": {
+    "id": "weap_128",
+    "category": "Heavy Weapons",
+    "grade": "일반",
+    "name": "채굴용 곡괭이",
+    "attack": {
+      "physical": {
+        "min": 28,
+        "max": 40
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "방어 관통 +2%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "ARMOR_PENETRATION",
+        "value": 2.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "강철 전투 도끼": {
+    "id": "weap_129",
+    "category": "Heavy Weapons",
+    "grade": "고급",
+    "name": "강철 전투 도끼",
+    "attack": {
+      "physical": {
+        "min": 70,
+        "max": 100
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "치명타 피해 +10%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "CRIT_DAMAGE",
+        "value": 10.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "철퇴 (모닝스타)": {
+    "id": "weap_130",
+    "category": "Heavy Weapons",
+    "grade": "고급",
+    "name": "철퇴 (모닝스타)",
+    "attack": {
+      "physical": {
+        "min": 65,
+        "max": 95
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "출혈 +10%",
+    "effects": [
+      {
+        "type": "PROC_EFFECT",
+        "target": "BLEED",
+        "chance": 10.0
+      }
+    ]
+  },
+  "쌍과 (멜론 망치)": {
+    "id": "weap_131",
+    "category": "Heavy Weapons",
+    "grade": "고급",
+    "name": "쌍과 (멜론 망치)",
+    "attack": {
+      "physical": {
+        "min": 80,
+        "max": 120
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "기절 +5%",
+    "effects": [
+      {
+        "type": "PROC_EFFECT",
+        "target": "STUN",
+        "chance": 5.0
+      }
+    ]
+  },
+  "월아산": {
+    "id": "weap_132",
+    "category": "Heavy Weapons",
+    "grade": "고급",
+    "name": "월아산",
+    "attack": {
+      "physical": {
+        "min": 75,
+        "max": 110
+      },
+      "magical": {
+        "min": 20,
+        "max": 30
+      }
+    },
+    "display_option": "리치 +15%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "리치 +15%"
+      }
+    ]
+  },
+  "코끼리 몰이 낫": {
+    "id": "weap_133",
+    "category": "Heavy Weapons",
+    "grade": "고급",
+    "name": "코끼리 몰이 낫",
+    "attack": {
+      "physical": {
+        "min": 60,
+        "max": 90
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "야수 조련 (확률)",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "야수 조련 (확률)"
+      }
+    ]
+  },
+  "쇠사슬 철퇴": {
+    "id": "weap_134",
+    "category": "Heavy Weapons",
+    "grade": "고급",
+    "name": "쇠사슬 철퇴",
+    "attack": {
+      "physical": {
+        "min": 70,
+        "max": 105
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "방패 파괴 확률 +10%",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "방패 파괴 확률 +10%"
+      }
+    ]
+  },
+  "청동 도끼": {
+    "id": "weap_135",
+    "category": "Heavy Weapons",
+    "grade": "고급",
+    "name": "청동 도끼",
+    "attack": {
+      "physical": {
+        "min": 85,
+        "max": 125
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "",
+    "effects": []
+  },
+  "가시 방망이": {
+    "id": "weap_136",
+    "category": "Heavy Weapons",
+    "grade": "고급",
+    "name": "가시 방망이",
+    "attack": {
+      "physical": {
+        "min": 90,
+        "max": 130
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "출혈 +20%",
+    "effects": [
+      {
+        "type": "PROC_EFFECT",
+        "target": "BLEED",
+        "chance": 20.0
+      }
+    ]
+  },
+  "비취(옥) 도끼": {
+    "id": "weap_137",
+    "category": "Heavy Weapons",
+    "grade": "희귀",
+    "name": "비취(옥) 도끼",
+    "attack": {
+      "physical": {
+        "min": 200,
+        "max": 280
+      },
+      "magical": {
+        "min": 50,
+        "max": 80
+      }
+    },
+    "display_option": "체력 +200",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "체력 +200"
+      }
+    ]
+  },
+  "사원 종 망치": {
+    "id": "weap_138",
+    "category": "Heavy Weapons",
+    "grade": "희귀",
+    "name": "사원 종 망치",
+    "attack": {
+      "physical": {
+        "min": 180,
+        "max": 250
+      },
+      "magical": {
+        "min": 100,
+        "max": 150
+      }
+    },
+    "display_option": "음파 공격 (광역 기절)",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "음파 공격 (광역 기절)"
+      }
+    ]
+  },
+  "나가 꼬리 도리깨": {
+    "id": "weap_139",
+    "category": "Heavy Weapons",
+    "grade": "희귀",
+    "name": "나가 꼬리 도리깨",
+    "attack": {
+      "physical": {
+        "min": 190,
+        "max": 260
+      },
+      "magical": {
+        "min": 80,
+        "max": 120
+      }
+    },
+    "display_option": "독 웅덩이 생성",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "독 웅덩이 생성"
+      }
+    ]
+  },
+  "해골 분쇄자": {
+    "id": "weap_140",
+    "category": "Heavy Weapons",
+    "grade": "희귀",
+    "name": "해골 분쇄자",
+    "attack": {
+      "physical": {
+        "min": 220,
+        "max": 300
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "치명타 시 적 즉사 (일반몹 1%)",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "CRIT_CHANCE",
+        "value": 1.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "용암 돌덩이": {
+    "id": "weap_141",
+    "category": "Heavy Weapons",
+    "grade": "희귀",
+    "name": "용암 돌덩이",
+    "attack": {
+      "physical": {
+        "min": 210,
+        "max": 290
+      },
+      "magical": {
+        "min": 100,
+        "max": 140
+      }
+    },
+    "display_option": "화염 폭발 (Splash)",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "화염 폭발 (Splash)"
+      }
+    ]
+  },
+  "뇌전의 북": {
+    "id": "weap_142",
+    "category": "Heavy Weapons",
+    "grade": "희귀",
+    "name": "뇌전의 북",
+    "attack": {
+      "physical": {
+        "min": 170,
+        "max": 240
+      },
+      "magical": {
+        "min": 150,
+        "max": 200
+      }
+    },
+    "display_option": "번개 떨어짐 (확률)",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "번개 떨어짐 (확률)"
+      }
+    ]
+  },
+  "얼음 결정 도끼": {
+    "id": "weap_143",
+    "category": "Heavy Weapons",
+    "grade": "희귀",
+    "name": "얼음 결정 도끼",
+    "attack": {
+      "physical": {
+        "min": 200,
+        "max": 270
+      },
+      "magical": {
+        "min": 80,
+        "max": 120
+      }
+    },
+    "display_option": "적 이동속도 -20%",
+    "effects": [
+      {
+        "type": "STAT_MODIFIER",
+        "stat": "MOVE_SPEED",
+        "value": -20.0,
+        "unit": "PERCENT"
+      }
+    ]
+  },
+  "피 묻은 기요틴": {
+    "id": "weap_144",
+    "category": "Heavy Weapons",
+    "grade": "희귀",
+    "name": "피 묻은 기요틴",
+    "attack": {
+      "physical": {
+        "min": 250,
+        "max": 350
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "처형 (체력 10% 이하 즉사)",
+    "effects": [
+      {
+        "type": "CUSTOM",
+        "raw_text": "처형 (체력 10% 이하 즉사)"
+      }
+    ]
+  },
+  "반고의 도끼": {
+    "id": "weap_145",
+    "category": "Heavy Weapons",
+    "grade": "전설",
+    "name": "반고의 도끼",
+    "attack": {
+      "physical": {
+        "min": 800,
+        "max": 1200
+      },
+      "magical": {
+        "min": 0,
+        "max": 0
+      }
+    },
+    "display_option": "(고유) 대지 가르기 (직선 광역기)",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 대지 가르기 (직선 광역기)"
+      }
+    ]
+  },
+  "황금 탑(스투파)": {
+    "id": "weap_146",
+    "category": "Heavy Weapons",
+    "grade": "전설",
+    "name": "황금 탑(스투파)",
+    "attack": {
+      "physical": {
+        "min": 900,
+        "max": 1100
+      },
+      "magical": {
+        "min": 300,
+        "max": 300
+      }
+    },
+    "display_option": "(고유) 내리찍기 시 충격파 3배",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 내리찍기 시 충격파 3배"
+      }
+    ]
+  },
+  "아수라의 철구": {
+    "id": "weap_147",
+    "category": "Heavy Weapons",
+    "grade": "전설",
+    "name": "아수라의 철구",
+    "attack": {
+      "physical": {
+        "min": 1000,
+        "max": 1300
+      },
+      "magical": {
+        "min": 100,
+        "max": 100
+      }
+    },
+    "display_option": "(고유) 넉백(Knockback) 거리 2배",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 넉백(Knockback) 거리 2배"
+      }
+    ]
+  },
+  "대지 진동자": {
+    "id": "weap_148",
+    "category": "Heavy Weapons",
+    "grade": "전설",
+    "name": "대지 진동자",
+    "attack": {
+      "physical": {
+        "min": 850,
+        "max": 1150
+      },
+      "magical": {
+        "min": 200,
+        "max": 200
+      }
+    },
+    "display_option": "(고유) 지진 발생 (화면 전체 둔화)",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 지진 발생 (화면 전체 둔화)"
+      }
+    ]
+  },
+  "역린의 도리깨": {
+    "id": "weap_149",
+    "category": "Heavy Weapons",
+    "grade": "신화",
+    "name": "역린의 도리깨",
+    "attack": {
+      "physical": {
+        "min": 1500,
+        "max": 2000
+      },
+      "magical": {
+        "min": 500,
+        "max": 500
+      }
+    },
+    "display_option": "(고유) 용의 숨결 (360도 화염)",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 용의 숨결 (360도 화염)"
+      }
+    ]
+  },
+  "공허의 망치": {
+    "id": "weap_150",
+    "category": "Heavy Weapons",
+    "grade": "신화",
+    "name": "공허의 망치",
+    "attack": {
+      "physical": {
+        "min": 1800,
+        "max": 2500
+      },
+      "magical": {
+        "min": 1000,
+        "max": 1000
+      }
+    },
+    "display_option": "(고유) 블랙홀 생성 (적들을 한 점으로 모음)",
+    "effects": [
+      {
+        "type": "UNIQUE_PASSIVE",
+        "description": "(고유) 블랙홀 생성 (적들을 한 점으로 모음)"
+      }
+    ]
+  }
 }

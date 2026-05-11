@@ -25,6 +25,10 @@ public class AdaptiveMapGeneratorInspector : Editor
         {
             gen.ClearAllTiles();
         }
+        if (GUILayout.Button("Rebuild NavMesh from Tiles"))
+        {
+            gen.RebuildNavMesh();
+        }
         GUI.enabled = true;
 
         EditorGUILayout.HelpBox("Buttons are enabled in Play Mode. (In Edit Mode, generation depends on runtime player position.)", MessageType.Info);

@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70bc53cad64d14b96b7f682fae53cbab, type: 3}
+  m_Name: Stage_R3_S4
+  m_EditorClassIdentifier: Assembly-CSharp::World.StageDefinition
+  stageId: R3_S4
+  displayName: "3-4 \uCD94\uB77D\uD55C \uC2E0\uC758 \uC0AC\uC6D0"
+  mapArchetype: 0
+  mapWidth: 48
+  mapHeight: 48
+  backgroundTexture: {fileID: 0}
+  bgmAsset: {fileID: 0}
+  tilePaletteCatalog: {fileID: 11400000, guid: f08a11126358342d08c2038560ad74b0, type: 2}
+  objectPrefabCatalog: {fileID: 0}
+  seed: 3004
+  activeRadius: 20
+  keepRadius: 28
+  tileSize: 1
+  floorY: 0
+  floorThickness: 0.2
+  wallHeight: 2
+  playerSafeRadiusCells: 2
+  entranceCell: {x: -10, y: 0}
+  exitCell: {x: 10, y: 0}
+  routeWidth: 1
+  routePaddingCells: 1
+  overlapJunctionCount: 2
+  routeRandomness: 0.85
+  fieldArenaCount: 1
+  fieldArenaSize: {x: 10, y: 10}
+  fieldArenaSpacing: 4
+  fieldExtraConnections: 1
+  dungeonExtraCorridors: 1
+  chunkCatalog: {fileID: 0}
+  chunkCountMin: 8
+  chunkCountMax: 15
+  chunkCorridorWidth: 2
+  chunkSpacing: 1
+  chunkExtraLoops: 1
+  premadeSkipWallGeneration: 1
+  savePointCount: 1
+  sideEntranceCount: 0
+  minSpecialPointSpacing: 6
+  fallbackSideEntranceTargetStageId: 
+  sideEntranceTargetStageIds: []
+  completionNextStageId: R3_S5
+  useAutoRespawnPoints: 1
+  autoRespawnPointCount: 3
+  minRespawnPointSpacing: 8
+  defaultRespawnEnemyId: brown_monkey
+  defaultRespawnMaxAlivePerPoint: 3
+  defaultRespawnSpawnRadius: 1.5
+  manualRespawnPointCells: []
+  manualRespawnPointSettings: []
+  monsterCatalog: {fileID: 11400000, guid: 0af56b2cc7671480eb8e69d337d2b8b8, type: 2}
+  stageMonsters:
+  - enemyId: brown_monkey
+    monsterPrefab: {fileID: 4602249506009019460, guid: 296824cf8ec334b15be4aa11735a4202, type: 3}
+    spawnScale: {x: 1, y: 1, z: 1}
+    enabled: 1
+    preplacedCount: 0
+    preplacedPatrolRadius: 3.5
+    autoRespawnPointCount: 3
+    respawnMaxAlive: 3
+    respawnRadius: 1.5
+  useAutoItemChests: 1
+  autoItemChestCount: 2
+  minItemChestSpacing: 8
+  defaultItemChestId: common_chest
+  manualItemChestSettings: []
+  heightStep: 1
+  defaultHeightValue: 1
+  heightOverrides: []
+  heightMinValue: 1
+  heightMaxValue: 1
+  heightChangeChance: 0.22
+  useSurfaceRelief: 1
+  surfaceReliefAmplitude: 0.08
+  surfaceReliefNoiseScale: 0.6
+  useSingleChunkTerrain: 0
+  terrainSubdivisionsPerCell: 4
+  terrainMaterial: {fileID: 0}
+  blockedAreaMaterial: {fileID: 0}
+  bakeNavMesh: 1
+  navMeshAgentRadius: 0.35
+  navMeshAgentHeight: 2
+  navMeshMaxSlope: 45
+  navMeshStepHeight: 0.4
+  baseWallChance: 0.24
+  maxAdditionalWallChance: 0.24
+  noiseScale: 0.08
+  easyCorridorSpacing: 4
+  hardCorridorSpacing: 9
+  slowReliefSpeedThreshold: 0.8
+  slowReliefWallReduction: 0.12
+  useAdaptiveDifficulty: 1
+  fixedDifficulty: 0.35
+  speedWindowSeconds: 6
+  easySpeedThreshold: 1.2
+  hardSpeedThreshold: 4
+  speedWeight: 0.45
+  pressureWeight: 0.35
+  survivalWeight: 0.2
+  secondsToMaxSurvivalDifficulty: 240
+  adaptationChangePerSecond: 0.8
+  pressureCheckInterval: 1
+  pressureRadius: 12
+  enemiesForMaxPressure: 8
+  overrideVisuals: 0
+  floorPrefab: {fileID: 0}
+  wallPrefab: {fileID: 0}
+  floorMaterialA: {fileID: 0}
+  floorMaterialB: {fileID: 0}
+  wallMaterial: {fileID: 0}
+  cellOverrides: []
+  defaultRoadTileId: road_basic
+  mainRouteTileId: road_basic
+  defaultWallTileId: wall_basic
+  defaultGroundMaterialOverride: {fileID: 0}
+  mainRouteMaterialOverride: {fileID: 0}
+  defaultWallMaterialOverride: {fileID: 0}
+  objectPoints: []
+  buildingPlacements: []
+  storyNpcCatalog: {fileID: 0}
+  storyScenes: []
+  useAutoTreePlacements: 0
+  hideBlockedTileVisuals: 0
+  autoObjectRules: []
+  autoTreePrefabFolder: Assets/Dry_Trees/Prefab
+  autoTreePrefabs: []
+  autoTreeCount: 80
+  minTreeSpacing: 2
+  autoTreeEdgePadding: 2
+  allowTreesOnRoad: 0
+  autoTreeYOffset: 0
+  randomizeTreeYaw: 1
+  autoTreeScaleRange: {x: 0.9, y: 1.2}
+  editorCenterCell: {x: 0, y: 0}
+  editorPreviewRadius: 16

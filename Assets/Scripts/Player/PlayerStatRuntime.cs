@@ -1,6 +1,8 @@
 using Combat;
 using Core.Stats;
 using UnityEngine;
+using UnityEngine.Serialization;
+using UI;
 
 namespace Player
 {
@@ -32,6 +34,10 @@ namespace Player
         [SerializeField] private bool autoAddHealthIfMissing = true;
         [SerializeField] private Stamina stamina;
         [SerializeField] private bool autoAddStaminaIfMissing = true;
+        [FormerlySerializedAs("objectHpBarController")]
+        [SerializeField] private UIUXController uiuxController;
+        [FormerlySerializedAs("autoAddObjectHpBarControllerIfMissing")]
+        [SerializeField] private bool autoAddUIUXControllerIfMissing = true;
 
         [Header("Debug")]
         [SerializeField] private bool logApply;
@@ -48,6 +54,7 @@ namespace Player
         [SerializeField] private float appliedAttackSpeedPercent;
         [SerializeField] private float appliedCooldownReductionPercent;
         [SerializeField] private float appliedLuck;
+        [SerializeField] private float appliedStaminaRegenPerSecond;
 
         private bool _subscribed;
         private bool _hasRunRatio;
@@ -115,6 +122,11 @@ namespace Player
             if (stamina == null && autoAddStaminaIfMissing)
                 stamina = gameObject.AddComponent<Stamina>();
 
+            if (uiuxController == null)
+                uiuxController = GetComponent<UIUXController>();
+            if (uiuxController == null && autoAddUIUXControllerIfMissing)
+                uiuxController = gameObject.AddComponent<UIUXController>();
+
             ConfigureLoader();
             CaptureRunRatioIfNeeded();
         }
@@ -171,6 +183,7 @@ namespace Player
             appliedAttackSpeedPercent = stats.GetEffectiveAttackSpeedPercent();
             appliedCooldownReductionPercent = stats.GetEffectiveCooldownReductionPercent();
             appliedLuck = stats.GetEffectiveLuck();
+            appliedStaminaRegenPerSecond = stats.GetEffectiveVitalityRegenPerSecond();
 
             float effectiveMoveSpeed = stats.GetEffectiveMoveSpeed();
             float runRatio = preserveCurrentRunSpeedRatio
@@ -202,7 +215,12 @@ namespace Player
             if (health != null && appliedHealth > 0)
                 health.SetMaxHealth(appliedHealth, healToFull);
             if (stamina != null)
+            {
                 stamina.SetMaxStamina(appliedStamina, healToFull);
+                stamina.SetRegenPerSecond(appliedStaminaRegenPerSecond);
+            }
+
+            ConfigurePlayerObjectBars();
 
             if (playerMovement != null)
             {
@@ -223,9 +241,19 @@ namespace Player
             if (logApply)
             {
                 Debug.Log(
-                    $"[PlayerStatRuntime] Applied key={stats.keyId}, hp={appliedHealth}, mp={appliedMana}, st={appliedStamina}, atk={appliedAttack}, def={appliedDefense}, hit={appliedHitRatePercent:F2}%, crit={appliedCriticalChancePercent:F2}%, atkSpd={appliedAttackSpeedPercent:F2}%, move={appliedMoveSpeed:F2}, run={appliedRunSpeed:F2}",
+                    $"[PlayerStatRuntime] Applied key={stats.keyId}, hp={appliedHealth}, mp={appliedMana}, st={appliedStamina}, stRegen={appliedStaminaRegenPerSecond:F2}/s, atk={appliedAttack}, def={appliedDefense}, hit={appliedHitRatePercent:F2}%, crit={appliedCriticalChancePercent:F2}%, atkSpd={appliedAttackSpeedPercent:F2}%, move={appliedMoveSpeed:F2}, run={appliedRunSpeed:F2}",
                     this);
             }
+        }
+
+        private void ConfigurePlayerObjectBars()
+        {
+            if (uiuxController == null)
+                return;
+
+            uiuxController.SetBindings(health, stamina, transform);
+            uiuxController.SetBarVisibility(false, true);
+            uiuxController.RefreshImmediate();
         }
 
         private void CaptureRunRatioIfNeeded()

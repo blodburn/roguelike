@@ -1,0 +1,8 @@
+{
+    "weaponId": "weap_003",
+    "weaponName": "흑요석 파편검",
+    "minAttack": 12,
+    "maxAttack": 15,
+    "requireLv": 1,
+    "requireStr": 0
+}

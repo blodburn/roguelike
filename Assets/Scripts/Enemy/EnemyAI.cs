@@ -26,7 +26,15 @@ namespace Enemy
                 // Verify tag to avoid friendly fire if needed, but for now simple is good
                 if (collision.gameObject.CompareTag("Player")) 
                 {
-                    damageable.TakeDamage(damage, Combat.DamagePopupStyle.EnemyToPlayer);
+                    damageable.TakeDamage(
+                        damage,
+                        Combat.DamagePopupStyle.EnemyToPlayer,
+                        new Combat.DamageLogContext
+                        {
+                            attackerName = string.IsNullOrWhiteSpace(gameObject.name) ? "Enemy" : gameObject.name.Trim(),
+                            attackLabel = "접촉 공격",
+                            rawDamage = damage
+                        });
                     lastDamageTime = Time.time;
                     Debug.Log($"[Enemy] Hit Player! Cooldown started.");
                 }

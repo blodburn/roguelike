@@ -1,0 +1,1396 @@
+{
+    "행운의 동전 목걸이": {
+        "id": "acc_271",
+        "category": "Necklace",
+        "grade": "일반",
+        "name": "행운의 동전 목걸이",
+        "display_option": "골드 획득 +5~10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "GOLD_GAIN",
+                "min_value": 5.0,
+                "max_value": 10.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "조개껍질 펜던트": {
+        "id": "acc_272",
+        "category": "Necklace",
+        "grade": "일반",
+        "name": "조개껍질 펜던트",
+        "display_option": "HP +30 ~ 50수속성 저항 +5%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "min_value": 30.0,
+                "max_value": 50.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "수속성_RESIST",
+                "value": 5.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "짐승 송곳니 목걸이": {
+        "id": "acc_273",
+        "category": "Necklace",
+        "grade": "일반",
+        "name": "짐승 송곳니 목걸이",
+        "display_option": "힘(Kaya) +2 ~ 5",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "STR",
+                "min_value": 2.0,
+                "max_value": 5.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "나무 조각 목걸이": {
+        "id": "acc_274",
+        "category": "Necklace",
+        "grade": "일반",
+        "name": "나무 조각 목걸이",
+        "display_option": "MP +20 ~ 40",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MP",
+                "min_value": 20.0,
+                "max_value": 40.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "말린 꽃 목걸이": {
+        "id": "acc_275",
+        "category": "Necklace",
+        "grade": "일반",
+        "name": "말린 꽃 목걸이",
+        "display_option": "HP 재생 +2 ~ 4",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP_REGEN",
+                "min_value": 2.0,
+                "max_value": 4.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "녹슨 열쇠 목걸이": {
+        "id": "acc_276",
+        "category": "Necklace",
+        "grade": "일반",
+        "name": "녹슨 열쇠 목걸이",
+        "display_option": "마법 발견율 +5%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "마법 발견율 +5%"
+            }
+        ]
+    },
+    "매듭 공예 목걸이": {
+        "id": "acc_277",
+        "category": "Necklace",
+        "grade": "일반",
+        "name": "매듭 공예 목걸이",
+        "display_option": "모든 저항 +2%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ALL_RESIST",
+                "value": 2.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "작은 돌멩이 부적": {
+        "id": "acc_278",
+        "category": "Necklace",
+        "grade": "일반",
+        "name": "작은 돌멩이 부적",
+        "display_option": "방어력 +5",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "DEFENSE",
+                "value": 5.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "은세공 펜던트": {
+        "id": "acc_279",
+        "category": "Necklace",
+        "grade": "고급",
+        "name": "은세공 펜던트",
+        "display_option": "지능(Jit) +10 ~ 15MP 소모 감소 5%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "INT",
+                "min_value": 10.0,
+                "max_value": 15.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "비취(옥) 목걸이": {
+        "id": "acc_280",
+        "category": "Necklace",
+        "grade": "고급",
+        "name": "비취(옥) 목걸이",
+        "display_option": "민첩(Sati) +10 ~ 15이동 속도 +3%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "DEX",
+                "min_value": 10.0,
+                "max_value": 15.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MOVE_SPEED",
+                "value": 3.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "루비 초커": {
+        "id": "acc_281",
+        "category": "Necklace",
+        "grade": "고급",
+        "name": "루비 초커",
+        "display_option": "힘(Kaya) +10 ~ 15화염 저항 +10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "STR",
+                "min_value": 10.0,
+                "max_value": 15.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "화염_RESIST",
+                "value": 10.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "황금 체인": {
+        "id": "acc_282",
+        "category": "Necklace",
+        "grade": "고급",
+        "name": "황금 체인",
+        "display_option": "골드 획득 +20 ~ 30%매혹 저항 +10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "GOLD_GAIN",
+                "min_value": 20.0,
+                "max_value": 30.0,
+                "unit": "PERCENT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "매혹_RESIST",
+                "value": 10.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "사파이어 물방울": {
+        "id": "acc_283",
+        "category": "Necklace",
+        "grade": "고급",
+        "name": "사파이어 물방울",
+        "display_option": "최대 MP +100 ~ 150빙결 저항 +10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MP",
+                "min_value": 100.0,
+                "max_value": 150.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "빙결_RESIST",
+                "value": 10.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "흑요석 거울 목걸이": {
+        "id": "acc_284",
+        "category": "Necklace",
+        "grade": "고급",
+        "name": "흑요석 거울 목걸이",
+        "display_option": "마법 저항 +10 ~ 15%반사 데미지 +20",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "마법_RESIST",
+                "value": 10.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "호랑이 눈(안광석)": {
+        "id": "acc_285",
+        "category": "Necklace",
+        "grade": "고급",
+        "name": "호랑이 눈(안광석)",
+        "display_option": "명중률 +10%치명타 확률 +3%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ACCURACY",
+                "value": 10.0,
+                "unit": "PERCENT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "CRIT_CHANCE",
+                "value": 3.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "상아 로켓": {
+        "id": "acc_286",
+        "category": "Necklace",
+        "grade": "고급",
+        "name": "상아 로켓",
+        "display_option": "최대 HP +150 ~ 200회복 스킬 효과 +10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "min_value": 150.0,
+                "max_value": 200.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "나가(Naga)의 심장": {
+        "id": "acc_287",
+        "category": "Necklace",
+        "grade": "희귀",
+        "name": "나가(Naga)의 심장",
+        "display_option": "모든 스탯 +15 ~ 25독 면역 확률 50%",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "모든 스탯 +15 ~ 25독 면역 확률 50%"
+            }
+        ]
+    },
+    "태양의 파편": {
+        "id": "acc_288",
+        "category": "Necklace",
+        "grade": "희귀",
+        "name": "태양의 파편",
+        "display_option": "힘 +30 / 지능 +30주변 적 화상 데미지 (오라)",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "STR",
+                "value": 30.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "INT",
+                "value": 30.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "달빛 프리즘": {
+        "id": "acc_289",
+        "category": "Necklace",
+        "grade": "희귀",
+        "name": "달빛 프리즘",
+        "display_option": "민첩 +30 / 지능 +30은신 감지",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "민첩 +30 / 지능 +30은신 감지"
+            }
+        ]
+    },
+    "피의 성배": {
+        "id": "acc_290",
+        "category": "Necklace",
+        "grade": "희귀",
+        "name": "피의 성배",
+        "display_option": "최대 HP +10% (퍼센트)흡혈 +5%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 10.0,
+                "unit": "PERCENT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "LIFESTEAL",
+                "value": 5.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "봉인된 영혼석": {
+        "id": "acc_291",
+        "category": "Necklace",
+        "grade": "희귀",
+        "name": "봉인된 영혼석",
+        "display_option": "최대 MP +10% (퍼센트)처치 시 MP +10 회복",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MP",
+                "value": 10.0,
+                "unit": "PERCENT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MP",
+                "value": 10.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "": {
+        "id": "acc_353",
+        "category": "Ring",
+        "grade": "희귀",
+        "name": "",
+        "display_option": "대지의 결속방어력 +50넉백/다운 면역",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "대지의 결속방어력 +50넉백/다운 면역"
+            }
+        ]
+    },
+    "영원한 얼음 결정": {
+        "id": "acc_293",
+        "category": "Necklace",
+        "grade": "희귀",
+        "name": "영원한 얼음 결정",
+        "display_option": "모든 저항 +20%빙결 지속시간 50%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ALL_RESIST",
+                "value": 20.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "아수라의 족쇄": {
+        "id": "acc_294",
+        "category": "Necklace",
+        "grade": "전설",
+        "name": "아수라의 족쇄",
+        "display_option": "힘 +100 / 공격력 +50(고유) 생명력이 50% 미만일 때 데미지 30% 증가",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "힘 +100 / 공격력 +50(고유) 생명력이 50% 미만일 때 데미지 30% 증가"
+            }
+        ]
+    },
+    "깨달음의 목걸이": {
+        "id": "acc_295",
+        "category": "Necklace",
+        "grade": "전설",
+        "name": "깨달음의 목걸이",
+        "display_option": "지능 +100 / MP +500(고유) 경험치 획득량 +50%",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "지능 +100 / MP +500(고유) 경험치 획득량 +50%"
+            }
+        ]
+    },
+    "공허의 눈": {
+        "id": "acc_296",
+        "category": "Necklace",
+        "grade": "전설",
+        "name": "공허의 눈",
+        "display_option": "받는 피해감소 15%(고유) 피해의 30%를 마나로 대신 소모 (마나 쉴드)",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "받는 피해감소 15%(고유) 피해의 30%를 마나로 대신 소모 (마나 쉴드)"
+            }
+        ]
+    },
+    "가루다의 깃털 장식": {
+        "id": "acc_297",
+        "category": "Necklace",
+        "grade": "전설",
+        "name": "가루다의 깃털 장식",
+        "display_option": "민첩 +100 / 이속 +10%(고유) 낙하 데미지 면역 & 2단 점프 가능",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "민첩 +100 / 이속 +10%(고유) 낙하 데미지 면역 & 2단 점프 가능"
+            }
+        ]
+    },
+    "용왕의 여의주": {
+        "id": "acc_298",
+        "category": "Necklace",
+        "grade": "신화",
+        "name": "용왕의 여의주",
+        "display_option": "모든 스탯 +150(고유) 1분마다 랜덤한 강력한 버프 획득",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "모든 스탯 +150(고유) 1분마다 랜덤한 강력한 버프 획득"
+            }
+        ]
+    },
+    "윤회의 고리": {
+        "id": "acc_299",
+        "category": "Necklace",
+        "grade": "신화",
+        "name": "윤회의 고리",
+        "display_option": "최대 HP/MP +30%(고유) 사망 시 1회 부활 (쿨타임 300초)",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "최대 HP/MP +30%(고유) 사망 시 1회 부활 (쿨타임 300초)"
+            }
+        ]
+    },
+    "삼위일체 (Trimurti)": {
+        "id": "acc_300",
+        "category": "Necklace",
+        "grade": "신화",
+        "name": "삼위일체 (Trimurti)",
+        "display_option": "모든 스킬 레벨 +2(고유) 힘/민/지 중 가장 낮은 스탯을 가장 높은 스탯만큼 보정",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "모든 스킬 레벨 +2(고유) 힘/민/지 중 가장 낮은 스탯을 가장 높은 스탯만큼 보정"
+            }
+        ]
+    },
+    "나무 귀찌": {
+        "id": "acc_301",
+        "category": "Earring",
+        "grade": "일반",
+        "name": "나무 귀찌",
+        "display_option": "명중률 +20 ~ 30",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ACCURACY",
+                "min_value": 20.0,
+                "max_value": 30.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "뼈 고리": {
+        "id": "acc_302",
+        "category": "Earring",
+        "grade": "일반",
+        "name": "뼈 고리",
+        "display_option": "회피율 +1 ~ 2%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "EVASION",
+                "min_value": 1.0,
+                "max_value": 2.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "구리 귀걸이": {
+        "id": "acc_303",
+        "category": "Earring",
+        "grade": "일반",
+        "name": "구리 귀걸이",
+        "display_option": "공격력 +2",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ATTACK",
+                "value": 2.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "조개 조각": {
+        "id": "acc_304",
+        "category": "Earring",
+        "grade": "일반",
+        "name": "조개 조각",
+        "display_option": "이동 속도 +1%수영 속도 +10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MOVE_SPEED",
+                "value": 1.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "새 깃털 귀걸이": {
+        "id": "acc_305",
+        "category": "Earring",
+        "grade": "일반",
+        "name": "새 깃털 귀걸이",
+        "display_option": "민첩 +3 ~ 5",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "DEX",
+                "min_value": 3.0,
+                "max_value": 5.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "실타래 귀걸이": {
+        "id": "acc_306",
+        "category": "Earring",
+        "grade": "일반",
+        "name": "실타래 귀걸이",
+        "display_option": "HP 재생 +2",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP_REGEN",
+                "value": 2.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "철사 고리": {
+        "id": "acc_307",
+        "category": "Earring",
+        "grade": "일반",
+        "name": "철사 고리",
+        "display_option": "방어력 +3",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "DEFENSE",
+                "value": 3.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "강가 돌 귀걸이": {
+        "id": "acc_308",
+        "category": "Earring",
+        "grade": "일반",
+        "name": "강가 돌 귀걸이",
+        "display_option": "상태이상 저항 +2%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ALL_RESIST",
+                "value": 2.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "은방울 귀걸이": {
+        "id": "acc_309",
+        "category": "Earring",
+        "grade": "고급",
+        "name": "은방울 귀걸이",
+        "display_option": "이동 속도 +3 ~ 5%몬스터 어그로 감소",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MOVE_SPEED",
+                "min_value": 3.0,
+                "max_value": 5.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "금 귀걸이": {
+        "id": "acc_310",
+        "category": "Earring",
+        "grade": "고급",
+        "name": "금 귀걸이",
+        "display_option": "골드 획득 +10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "GOLD_GAIN",
+                "value": 10.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "비취 드롭": {
+        "id": "acc_311",
+        "category": "Earring",
+        "grade": "고급",
+        "name": "비취 드롭",
+        "display_option": "마법 명중률 +5%MP 재생 +3",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MP_REGEN",
+                "value": 3.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ACCURACY",
+                "value": 5.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "루비 귀걸이": {
+        "id": "acc_312",
+        "category": "Earring",
+        "grade": "고급",
+        "name": "루비 귀걸이",
+        "display_option": "물리 관통력 +10화염 공격력 +5",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ATTACK",
+                "value": 5.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "상아 조각 귀걸이": {
+        "id": "acc_313",
+        "category": "Earring",
+        "grade": "고급",
+        "name": "상아 조각 귀걸이",
+        "display_option": "모든 방어력 +20힐량 증가 +5%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "DEFENSE",
+                "value": 20.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "검은 진주": {
+        "id": "acc_314",
+        "category": "Earring",
+        "grade": "고급",
+        "name": "검은 진주",
+        "display_option": "치명타 저항 +10%어둠 속성 저항 +10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "치명타_RESIST",
+                "value": 10.0,
+                "unit": "PERCENT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "속성_RESIST",
+                "value": 10.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "호박석(Amber) 귀걸이": {
+        "id": "acc_315",
+        "category": "Earring",
+        "grade": "고급",
+        "name": "호박석(Amber) 귀걸이",
+        "display_option": "최대 HP +80 ~ 120벌레/곤충형 적 추뎀 +10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "min_value": 80.0,
+                "max_value": 120.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "청동 고리": {
+        "id": "acc_316",
+        "category": "Earring",
+        "grade": "고급",
+        "name": "청동 고리",
+        "display_option": "기절 저항 +15%방어력 +15",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "DEFENSE",
+                "value": 15.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "기절_RESIST",
+                "value": 15.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "나가 비늘 귀걸이": {
+        "id": "acc_317",
+        "category": "Earring",
+        "grade": "희귀",
+        "name": "나가 비늘 귀걸이",
+        "display_option": "민첩 +20 ~ 30중독 상태 적에게 데미지 +15%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "DEX",
+                "min_value": 20.0,
+                "max_value": 30.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "바람의 속삭임": {
+        "id": "acc_318",
+        "category": "Earring",
+        "grade": "희귀",
+        "name": "바람의 속삭임",
+        "display_option": "회피율 +5 ~ 8%투사체 회피율 +10% 추가",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "EVASION",
+                "min_value": 5.0,
+                "max_value": 8.0,
+                "unit": "PERCENT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "EVASION",
+                "value": 10.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "불꽃 결정": {
+        "id": "acc_319",
+        "category": "Earring",
+        "grade": "희귀",
+        "name": "불꽃 결정",
+        "display_option": "치명타 피해 +20%화상 지속시간 +20%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "CRIT_DAMAGE",
+                "value": 20.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "심해의 빛": {
+        "id": "acc_320",
+        "category": "Earring",
+        "grade": "희귀",
+        "name": "심해의 빛",
+        "display_option": "시야 범위 +30%은신 감지 레벨 +1",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "시야 범위 +30%은신 감지 레벨 +1"
+            }
+        ]
+    },
+    "유령의 귀찌": {
+        "id": "acc_321",
+        "category": "Earring",
+        "grade": "희귀",
+        "name": "유령의 귀찌",
+        "display_option": "물리 회피 +10%벽 통과 (쿨타임 60초)",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "물리 회피 +10%벽 통과 (쿨타임 60초)"
+            }
+        ]
+    },
+    "피 맺힌 가시": {
+        "id": "acc_322",
+        "category": "Earring",
+        "grade": "희귀",
+        "name": "피 맺힌 가시",
+        "display_option": "공격력 +20 ~ 30피격 시 공격자에게 출혈 부여",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ATTACK",
+                "min_value": 20.0,
+                "max_value": 30.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "천둥 소리": {
+        "id": "acc_323",
+        "category": "Earring",
+        "grade": "희귀",
+        "name": "천둥 소리",
+        "display_option": "스킬 시전 속도 +10%침묵 저항 +50%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "침묵_RESIST",
+                "value": 50.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "아수라의 귀": {
+        "id": "acc_324",
+        "category": "Earring",
+        "grade": "전설",
+        "name": "아수라의 귀",
+        "display_option": "방어 관통 +30%(고유) 주변 적의 은신/투명화 무효화 (상시)",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "방어 관통 +30%(고유) 주변 적의 은신/투명화 무효화 (상시)"
+            }
+        ]
+    },
+    "전지적 청각": {
+        "id": "acc_325",
+        "category": "Earring",
+        "grade": "전설",
+        "name": "전지적 청각",
+        "display_option": "명중률 +50%(고유) 미니맵에 모든 적/보물 위치 표시",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "명중률 +50%(고유) 미니맵에 모든 적/보물 위치 표시"
+            }
+        ]
+    },
+    "공허의 균열": {
+        "id": "acc_326",
+        "category": "Earring",
+        "grade": "전설",
+        "name": "공허의 균열",
+        "display_option": "마법 공격력 +10%(고유) 스킬 사용 시 5% 확률로 텔레포트(회피)",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "마법 공격력 +10%(고유) 스킬 사용 시 5% 확률로 텔레포트(회피)"
+            }
+        ]
+    },
+    "가루다의 날개깃": {
+        "id": "acc_327",
+        "category": "Earring",
+        "grade": "전설",
+        "name": "가루다의 날개깃",
+        "display_option": "이동 속도 +15%(고유) 이동 시 가속도 붙음 (최대 스피드 돌파)",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "이동 속도 +15%(고유) 이동 시 가속도 붙음 (최대 스피드 돌파)"
+            }
+        ]
+    },
+    "용왕의 수염": {
+        "id": "acc_328",
+        "category": "Earring",
+        "grade": "신화",
+        "name": "용왕의 수염",
+        "display_option": "회피율 +25%(고유) 회피 성공 시 HP 5% 회복",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "회피율 +25%(고유) 회피 성공 시 HP 5% 회복"
+            }
+        ]
+    },
+    "깨달음의 연꽃": {
+        "id": "acc_329",
+        "category": "Earring",
+        "grade": "신화",
+        "name": "깨달음의 연꽃",
+        "display_option": "모든 상태이상 저항 +100%(고유) 디버프 완전 면역",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "모든 상태이상 저항 +100%(고유) 디버프 완전 면역"
+            }
+        ]
+    },
+    "시간의 모래쿨타임 감소 +10%(고유)": {
+        "id": "acc_330",
+        "category": "Earring",
+        "grade": "신화",
+        "name": "시간의 모래쿨타임 감소 +10%(고유)",
+        "display_option": "피격 시 3초 전 상태(HP/위치)로 되돌아감 (쿨 60초)",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "피격 시 3초 전 상태(HP/위치)로 되돌아감 (쿨 60초)"
+            }
+        ]
+    },
+    "철사 반지": {
+        "id": "acc_331",
+        "category": "Ring",
+        "grade": "일반",
+        "name": "철사 반지",
+        "display_option": "공격력 +2 ~ 4",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ATTACK",
+                "min_value": 2.0,
+                "max_value": 4.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "나무 반지": {
+        "id": "acc_332",
+        "category": "Ring",
+        "grade": "일반",
+        "name": "나무 반지",
+        "display_option": "명중률 +10",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ACCURACY",
+                "value": 10.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "구리 반지": {
+        "id": "acc_333",
+        "category": "Ring",
+        "grade": "일반",
+        "name": "구리 반지",
+        "display_option": "공격력 +3 ~ 6",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ATTACK",
+                "min_value": 3.0,
+                "max_value": 6.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "돌 반지": {
+        "id": "acc_334",
+        "category": "Ring",
+        "grade": "일반",
+        "name": "돌 반지",
+        "display_option": "방어력 +5넉백 저항 +5%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "DEFENSE",
+                "value": 5.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "넉백_RESIST",
+                "value": 5.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "뼈 반지": {
+        "id": "acc_335",
+        "category": "Ring",
+        "grade": "일반",
+        "name": "뼈 반지",
+        "display_option": "치명타 확률 +1%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "CRIT_CHANCE",
+                "value": 1.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "가죽 끈 반지": {
+        "id": "acc_336",
+        "category": "Ring",
+        "grade": "일반",
+        "name": "가죽 끈 반지",
+        "display_option": "공격 속도 +1%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ATTACK_SPEED",
+                "value": 1.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "깨진 옥 반지": {
+        "id": "acc_337",
+        "category": "Ring",
+        "grade": "일반",
+        "name": "깨진 옥 반지",
+        "display_option": "MP 재생 +1",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MP_REGEN",
+                "value": 1.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "황동 반지": {
+        "id": "acc_338",
+        "category": "Ring",
+        "grade": "일반",
+        "name": "황동 반지",
+        "display_option": "최대 스태미나 +10",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "최대 스태미나 +10"
+            }
+        ]
+    },
+    "왕실 인장 반지": {
+        "id": "acc_339",
+        "category": "Ring",
+        "grade": "고급",
+        "name": "왕실 인장 반지",
+        "display_option": "모든 스탯 +5명성 획득량 +10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ALL_STATS",
+                "value": 5.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "은 가락지": {
+        "id": "acc_340",
+        "category": "Ring",
+        "grade": "고급",
+        "name": "은 가락지",
+        "display_option": "대쉬 쿨타임 0.5초독 저항 +10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "초독_RESIST",
+                "value": 10.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "루비 반지": {
+        "id": "acc_341",
+        "category": "Ring",
+        "grade": "고급",
+        "name": "루비 반지",
+        "display_option": "물리 공격력 +15 ~ 25힘 +5",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "STR",
+                "value": 5.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "PHYS_ATTACK",
+                "min_value": 15.0,
+                "max_value": 25.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ATTACK",
+                "min_value": 15.0,
+                "max_value": 25.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "사파이어 반지": {
+        "id": "acc_342",
+        "category": "Ring",
+        "grade": "고급",
+        "name": "사파이어 반지",
+        "display_option": "마법 공격력 +15 ~ 25지능 +5",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "INT",
+                "value": 5.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "MAG_ATTACK",
+                "min_value": 15.0,
+                "max_value": 25.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ATTACK",
+                "min_value": 15.0,
+                "max_value": 25.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "에메랄드 반지": {
+        "id": "acc_343",
+        "category": "Ring",
+        "grade": "고급",
+        "name": "에메랄드 반지",
+        "display_option": "독 공격력 +15민첩 +5",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "DEX",
+                "value": 5.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "POISON_ATTACK",
+                "value": 15.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ATTACK",
+                "value": 15.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "전사의 철반지": {
+        "id": "acc_344",
+        "category": "Ring",
+        "grade": "고급",
+        "name": "전사의 철반지",
+        "display_option": "방어 관통 +5%무기 내구도 감소 완화",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "ARMOR_PENETRATION",
+                "value": 5.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "상인 길드 반지": {
+        "id": "acc_345",
+        "category": "Ring",
+        "grade": "고급",
+        "name": "상인 길드 반지",
+        "display_option": "골드 획득 +30%아이템 판매가 +10%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "GOLD_GAIN",
+                "value": 30.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "타오르는 불꽃 반지": {
+        "id": "acc_347",
+        "category": "Ring",
+        "grade": "희귀",
+        "name": "타오르는 불꽃 반지",
+        "display_option": "화염 피해 +15%치명타 피해 +20%",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "CRIT_DAMAGE",
+                "value": 20.0,
+                "unit": "PERCENT"
+            }
+        ]
+    },
+    "얼어붙은 눈물": {
+        "id": "acc_348",
+        "category": "Ring",
+        "grade": "희귀",
+        "name": "얼어붙은 눈물",
+        "display_option": "빙결 피해 +15%적중 시 10% 둔화",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "빙결 피해 +15%적중 시 10% 둔화"
+            }
+        ]
+    },
+    "흡혈의 반지": {
+        "id": "acc_350",
+        "category": "Ring",
+        "grade": "희귀",
+        "name": "흡혈의 반지",
+        "display_option": "공격 시 HP 5 회복처치 시 HP +50 회복",
+        "effects": [
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 5.0,
+                "unit": "FLAT"
+            },
+            {
+                "type": "STAT_MODIFIER",
+                "stat": "HP",
+                "value": 50.0,
+                "unit": "FLAT"
+            }
+        ]
+    },
+    "나가 비늘 반지": {
+        "id": "acc_351",
+        "category": "Ring",
+        "grade": "희귀",
+        "name": "나가 비늘 반지",
+        "display_option": "독 피해 +20%중독 시간 +30%",
+        "effects": [
+            {
+                "type": "CUSTOM",
+                "raw_text": "독 피해 +20%중독 시간 +30%"
+            }
+        ]
+    },
+    "유령의 서약": {
+        "id": "acc_352",
+        "category": "Ring",
+        "grade": "희귀",
+        "name": "유령의 서약",
+        "display_option": "물리 피해 면역 5%저주 스킬 레벨 +1",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "물리 피해 면역 5%저주 스킬 레벨 +1"
+            }
+        ]
+    },
+    "아수라의 분노": {
+        "id": "acc_354",
+        "category": "Ring",
+        "grade": "전설",
+        "name": "아수라의 분노",
+        "display_option": "치명타 확률 +20%(고유) 치명타 발생 시 공격 속도 50% 증가 (3초)",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "치명타 확률 +20%(고유) 치명타 발생 시 공격 속도 50% 증가 (3초)"
+            }
+        ]
+    },
+    "절대자의 권위": {
+        "id": "acc_355",
+        "category": "Ring",
+        "grade": "전설",
+        "name": "절대자의 권위",
+        "display_option": "공격력 +100(고유) 보스 몬스터에게 주는 피해 +30%",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "공격력 +100(고유) 보스 몬스터에게 주는 피해 +30%"
+            }
+        ]
+    },
+    "공허의 고리": {
+        "id": "acc_356",
+        "category": "Ring",
+        "grade": "전설",
+        "name": "공허의 고리",
+        "display_option": "스킬 쿨타임 15%(고유) 마나 소모량 20% 감소",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "스킬 쿨타임 15%(고유) 마나 소모량 20% 감소"
+            }
+        ]
+    },
+    "가루다의 발톱 반지": {
+        "id": "acc_357",
+        "category": "Ring",
+        "grade": "전설",
+        "name": "가루다의 발톱 반지",
+        "display_option": "공격 속도 +20%(고유) 5타마다 2배 데미지 (강타)",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "공격 속도 +20%(고유) 5타마다 2배 데미지 (강타)"
+            }
+        ]
+    },
+    "용왕의 심장": {
+        "id": "acc_358",
+        "category": "Ring",
+        "grade": "신화",
+        "name": "용왕의 심장",
+        "display_option": "최대 HP/MP +1000(고유) 초당 HP/MP 3% 회복",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "최대 HP/MP +1000(고유) 초당 HP/MP 3% 회복"
+            }
+        ]
+    },
+    "쌍둥이 연꽃": {
+        "id": "acc_359",
+        "category": "Ring",
+        "grade": "신화",
+        "name": "쌍둥이 연꽃",
+        "display_option": "모든 공격력 +20%(고유) (세트) 2개 착용 시 모든 스킬 데미지 2배",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "모든 공격력 +20%(고유) (세트) 2개 착용 시 모든 스킬 데미지 2배"
+            }
+        ]
+    },
+    "무한의 뫼비우스": {
+        "id": "acc_360",
+        "category": "Ring",
+        "grade": "신화",
+        "name": "무한의 뫼비우스",
+        "display_option": "치명타 피해 +50%(고유) 스킬 사용 시 10% 확률로 쿨타임 초기화",
+        "effects": [
+            {
+                "type": "UNIQUE_PASSIVE",
+                "description": "치명타 피해 +50%(고유) 스킬 사용 시 10% 확률로 쿨타임 초기화"
+            }
+        ]
+    }
+}

@@ -13,64 +13,13 @@ MonoBehaviour:
   m_Name: ItemCatalog_Main
   m_EditorClassIdentifier: Assembly-CSharp::Items.ItemCatalog
   items:
-  - itemId: starter_yacha_weapon
-    displayName: Starter Yacha Blade
-    description: Basic starter weapon entry linked to the default Yacha weapon runtime.
-    category: 0
-    equipmentSlot: 0
-    linkedWeaponId: weapon_yacha_basic
-    icon: {fileID: 0}
-    stackable: 0
-    maxStack: 1
-    buyPrice: 0
-    sellPrice: 0
-    requirements:
-      requiredLevel: 1
-      strength: 0
-      vitality: 0
-      agility: 0
-      focus: 0
-      intelligence: 0
-    bonuses:
-      health: 0
-      mana: 0
-      stamina: 0
-      moveSpeed: 0
-      attack: 2
-      defense: 0
-      strength: 0
-      vitality: 0
-      agility: 0
-      focus: 0
-      intelligence: 0
-      physicalDestruction: 0
-      magicDestruction: 0
-      attackSpeed: 0
-      criticalChance: 0
-      criticalDamage: 0
-      armorPenetration: 0
-      areaSplash: 0
-      maxLifePercent: 0
-      guardBonus: 0
-      dodgeRate: 0
-      damageReduction: 0
-      cooldownReduction: 0
-      moveSpeedPercent: 0
-      luck: 0
-      vitalityRegen: 0
-    restoreHealth: 0
-    restoreMana: 0
-    enhancementTargetId: 
-    enhancementPower: 0
-    currencyId: gold
-    currencyAmount: 0
   - itemId: small_potion
     displayName: Small Potion
     description: Restores a small amount of health.
     category: 1
     equipmentSlot: 0
     linkedWeaponId: 
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: 016a973168ff44c85bd4e56d6f12f535, type: 3}
     stackable: 1
     maxStack: 20
     buyPrice: 25
@@ -109,12 +58,24 @@ MonoBehaviour:
       moveSpeedPercent: 0
       luck: 0
       vitalityRegen: 0
+    displayOption: 
+    effectsJson: '[]'
     restoreHealth: 30
     restoreMana: 0
     enhancementTargetId: 
     enhancementPower: 0
     currencyId: gold
     currencyAmount: 0
+    equipmentModelPrefab: {fileID: 0}
+    swingSound: {fileID: 0}
+    hitSound: {fileID: 0}
+    attachLocalPosition: {x: 0, y: 0, z: 0}
+    attachLocalEuler: {x: 0, y: 0, z: 0}
+    attachLocalScale: {x: 1, y: 1, z: 1}
+    attachUsingGripMarker: 0
+    weight: 1
+    maxDurability: 100
+    currentDurability: 100
   - itemId: sharpen_stone
     displayName: Sharpen Stone
     description: Basic enhancement material for weapon upgrades.
@@ -160,19 +121,31 @@ MonoBehaviour:
       moveSpeedPercent: 0
       luck: 0
       vitalityRegen: 0
+    displayOption: 
+    effectsJson: '[]'
     restoreHealth: 0
     restoreMana: 0
     enhancementTargetId: weapon
     enhancementPower: 1
     currencyId: gold
     currencyAmount: 0
+    equipmentModelPrefab: {fileID: 0}
+    swingSound: {fileID: 0}
+    hitSound: {fileID: 0}
+    attachLocalPosition: {x: 0, y: 0, z: 0}
+    attachLocalEuler: {x: 0, y: 0, z: 0}
+    attachLocalScale: {x: 1, y: 1, z: 1}
+    attachUsingGripMarker: 0
+    weight: 1
+    maxDurability: 100
+    currentDurability: 100
   - itemId: gold_coin
     displayName: Gold
     description: Basic currency entry.
     category: 3
     equipmentSlot: 0
     linkedWeaponId: 
-    icon: {fileID: 0}
+    icon: {fileID: 21300000, guid: 891c8af84f61c4ecb8d65ac008fbf087, type: 3}
     stackable: 1
     maxStack: 999999
     buyPrice: 0
@@ -211,9 +184,273 @@ MonoBehaviour:
       moveSpeedPercent: 0
       luck: 0
       vitalityRegen: 0
+    displayOption: 
+    effectsJson: '[]'
     restoreHealth: 0
     restoreMana: 0
     enhancementTargetId: 
     enhancementPower: 0
     currencyId: gold
     currencyAmount: 1
+    equipmentModelPrefab: {fileID: 0}
+    swingSound: {fileID: 0}
+    hitSound: {fileID: 0}
+    attachLocalPosition: {x: 0, y: 0, z: 0}
+    attachLocalEuler: {x: 0, y: 0, z: 0}
+    attachLocalScale: {x: 1, y: 1, z: 1}
+    attachUsingGripMarker: 0
+    weight: 1
+    maxDurability: 100
+    currentDurability: 100
+  - itemId: weap_001
+    displayName: "\uD6C8\uB828\uC6A9 \uBAA9\uAC80"
+    description: "Grade: \uC77C\uBC18"
+    category: 0
+    equipmentSlot: 0
+    linkedWeaponId: weap_001
+    icon: {fileID: 0}
+    stackable: 0
+    maxStack: 1
+    buyPrice: 0
+    sellPrice: 0
+    requirements:
+      requiredLevel: 1
+      strength: 0
+      vitality: 0
+      agility: 0
+      focus: 0
+      intelligence: 0
+    bonuses:
+      health: 0
+      mana: 0
+      stamina: 0
+      moveSpeed: 0
+      attack: 0
+      defense: 0
+      strength: 0
+      vitality: 0
+      agility: 0
+      focus: 0
+      intelligence: 0
+      physicalDestruction: 0
+      magicDestruction: 0
+      attackSpeed: 0
+      criticalChance: 0
+      criticalDamage: 0
+      armorPenetration: 0
+      areaSplash: 0
+      maxLifePercent: 0
+      guardBonus: 0
+      dodgeRate: 0
+      damageReduction: 0
+      cooldownReduction: 0
+      moveSpeedPercent: 0
+      luck: 0
+      vitalityRegen: 0
+    displayOption: 
+    effectsJson: '[]'
+    restoreHealth: 0
+    restoreMana: 0
+    enhancementTargetId: 
+    enhancementPower: 0
+    currencyId: gold
+    currencyAmount: 0
+    equipmentModelPrefab: {fileID: 4814140183114437194, guid: 896b8cddb64ba46db8ebf5849f7c5264, type: 3}
+    swingSound: {fileID: 0}
+    hitSound: {fileID: 0}
+    attachLocalPosition: {x: 0.12706752, y: 0.1652763, z: -0.0061564753}
+    attachLocalEuler: {x: 6.9312854, y: 278.15085, z: 9.616919}
+    attachLocalScale: {x: 0.7, y: 0.7, z: 1}
+    attachUsingGripMarker: 0
+    weight: 1
+    maxDurability: 100
+    currentDurability: 100
+  - itemId: weap_002
+    displayName: "\uB300\uB098\uBB34 \uAC80"
+    description: "Grade: \uC77C\uBC18"
+    category: 0
+    equipmentSlot: 0
+    linkedWeaponId: weap_002
+    icon: {fileID: 0}
+    stackable: 0
+    maxStack: 1
+    buyPrice: 0
+    sellPrice: 0
+    requirements:
+      requiredLevel: 1
+      strength: 0
+      vitality: 0
+      agility: 0
+      focus: 0
+      intelligence: 0
+    bonuses:
+      health: 0
+      mana: 0
+      stamina: 0
+      moveSpeed: 0
+      attack: 0
+      defense: 0
+      strength: 0
+      vitality: 0
+      agility: 0
+      focus: 0
+      intelligence: 0
+      physicalDestruction: 0
+      magicDestruction: 0
+      attackSpeed: 0
+      criticalChance: 0
+      criticalDamage: 0
+      armorPenetration: 0
+      areaSplash: 0
+      maxLifePercent: 0
+      guardBonus: 0
+      dodgeRate: 0
+      damageReduction: 0
+      cooldownReduction: 0
+      moveSpeedPercent: 0
+      luck: 0
+      vitalityRegen: 0
+    displayOption: 
+    effectsJson: '[]'
+    restoreHealth: 0
+    restoreMana: 0
+    enhancementTargetId: 
+    enhancementPower: 0
+    currencyId: gold
+    currencyAmount: 0
+    equipmentModelPrefab: {fileID: 4814140183114437194, guid: a3b000a0e438448518b5af5da73a9c90, type: 3}
+    swingSound: {fileID: 0}
+    hitSound: {fileID: 0}
+    attachLocalPosition: {x: -0.8990387, y: 0.15035146, z: 0.0044964356}
+    attachLocalEuler: {x: 0.00000029568204, y: -0.00000011257697, z: -0.0000006547262}
+    attachLocalScale: {x: 1, y: 1, z: 1}
+    attachUsingGripMarker: 0
+    weight: 1
+    maxDurability: 100
+    currentDurability: 100
+  - itemId: weap_003
+    displayName: "\uD751\uC694\uC11D \uD30C\uD3B8\uAC80"
+    description: "Grade: \uC77C\uBC18"
+    category: 0
+    equipmentSlot: 0
+    linkedWeaponId: weap_003
+    icon: {fileID: 0}
+    stackable: 0
+    maxStack: 1
+    buyPrice: 0
+    sellPrice: 0
+    requirements:
+      requiredLevel: 1
+      strength: 0
+      vitality: 0
+      agility: 0
+      focus: 0
+      intelligence: 0
+    bonuses:
+      health: 0
+      mana: 0
+      stamina: 0
+      moveSpeed: 0
+      attack: 0
+      defense: 0
+      strength: 0
+      vitality: 0
+      agility: 0
+      focus: 0
+      intelligence: 0
+      physicalDestruction: 0
+      magicDestruction: 0
+      attackSpeed: 0
+      criticalChance: 0
+      criticalDamage: 0
+      armorPenetration: 0
+      areaSplash: 0
+      maxLifePercent: 0
+      guardBonus: 0
+      dodgeRate: 0
+      damageReduction: 0
+      cooldownReduction: 0
+      moveSpeedPercent: 0
+      luck: 0
+      vitalityRegen: 0
+    displayOption: "\uCD9C\uD608 \uBD80\uC5EC \uD655\uB960 +1%"
+    effectsJson: '[{"type":"PROC_EFFECT","target":"BLEED","chance":1.0}]'
+    restoreHealth: 0
+    restoreMana: 0
+    enhancementTargetId: 
+    enhancementPower: 0
+    currencyId: gold
+    currencyAmount: 0
+    equipmentModelPrefab: {fileID: 8290121971067592939, guid: c2d28681e86894df6aa73a2b6cd492d0, type: 3}
+    swingSound: {fileID: 0}
+    hitSound: {fileID: 0}
+    attachLocalPosition: {x: 0.6045347, y: 0.14465542, z: -0.018557569}
+    attachLocalEuler: {x: 7.8149276, y: 273.0899, z: 357.2098}
+    attachLocalScale: {x: 1, y: 1, z: 1}
+    attachUsingGripMarker: 1
+    weight: 1
+    maxDurability: 100
+    currentDurability: 100
+  - itemId: weap_004
+    displayName: "\uB179\uC2A8 \uB2F5"
+    description: "Grade: \uC77C\uBC18"
+    category: 0
+    equipmentSlot: 0
+    linkedWeaponId: weap_004
+    icon: {fileID: 0}
+    stackable: 0
+    maxStack: 1
+    buyPrice: 0
+    sellPrice: 0
+    requirements:
+      requiredLevel: 1
+      strength: 0
+      vitality: 0
+      agility: 0
+      focus: 0
+      intelligence: 0
+    bonuses:
+      health: 0
+      mana: 0
+      stamina: 0
+      moveSpeed: 0
+      attack: 0
+      defense: 0
+      strength: 0
+      vitality: 0
+      agility: 0
+      focus: 0
+      intelligence: 0
+      physicalDestruction: 0
+      magicDestruction: 0
+      attackSpeed: 0
+      criticalChance: 0
+      criticalDamage: 0
+      armorPenetration: 0
+      areaSplash: 0
+      maxLifePercent: 0
+      guardBonus: 0
+      dodgeRate: 0
+      damageReduction: 0
+      cooldownReduction: 0
+      moveSpeedPercent: 0
+      luck: 0
+      vitalityRegen: 0
+    displayOption: 
+    effectsJson: '[]'
+    restoreHealth: 0
+    restoreMana: 0
+    enhancementTargetId: 
+    enhancementPower: 0
+    currencyId: gold
+    currencyAmount: 0
+    equipmentModelPrefab: {fileID: 4814140183114437194, guid: ccf7b9bf9040c4c3984a47058087eaa9, type: 3}
+    swingSound: {fileID: 0}
+    hitSound: {fileID: 0}
+    attachLocalPosition: {x: 0.113688275, y: 0.113784514, z: -0.0062767244}
+    attachLocalEuler: {x: 270, y: 180, z: 0}
+    attachLocalScale: {x: 1, y: 1, z: 1}
+    attachUsingGripMarker: 0
+    weight: 1
+    maxDurability: 100
+    currentDurability: 100

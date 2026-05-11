@@ -18,6 +18,9 @@
 /.idea/
 /.vs/
 /.vscode/
+/server/node_modules/
+/server/dist/
+/server/.env
 
 # Local tooling / debug artifacts
 /.codex_tmp_disabled/

@@ -1,11 +1,15 @@
 using System;
+using Managers;
 using UnityEngine;
+using UI;
 
 namespace World
 {
     [DisallowMultipleComponent]
     public class StageManager : MonoBehaviour
     {
+        public static event Action<StageDefinition> OnStageLoaded;
+
         [Header("References")]
         [SerializeField] private StageCatalog stageCatalog;
         [SerializeField] private AdaptiveMapGenerator mapGenerator;
@@ -15,7 +19,7 @@ namespace World
         [SerializeField] private string startStageId = "stage_01";
         [SerializeField, Min(0)] private int startStageIndex;
         [SerializeField] private bool movePlayerToEntranceOnLoad = true;
-        [SerializeField, Min(0f)] private float playerSpawnYOffset = 0.15f;
+        [SerializeField, Min(0f)] private float playerSpawnYOffset = 0f;
         [SerializeField] private bool useCatalogOrderForCompletion = true;
 
         [Header("Debug Hotkeys")]
@@ -38,6 +42,28 @@ namespace World
 
         public StageDefinition CurrentStage { get; private set; }
         public int CurrentRunSeed => runSeed;
+        public StageCatalog StageCatalog => stageCatalog;
+
+        private bool _suppressInitialLoadOnce;
+        private PendingPortalArrival _pendingPortalArrival;
+
+        private struct PendingPortalArrival
+        {
+            public string sourceStageId;
+            public string portalLinkId;
+            public StagePortalRole sourcePortalRole;
+
+            public bool IsValid =>
+                !string.IsNullOrWhiteSpace(sourceStageId) &&
+                sourcePortalRole != StagePortalRole.Unknown;
+
+            public void Clear()
+            {
+                sourceStageId = string.Empty;
+                portalLinkId = string.Empty;
+                sourcePortalRole = StagePortalRole.Unknown;
+            }
+        }
 
         private void Awake()
         {
@@ -55,6 +81,9 @@ namespace World
 
         private void Start()
         {
+            if (_suppressInitialLoadOnce || CharacterSlotBootstrap.ShouldBlockInitialStageLoad)
+                return;
+
             if (!loadOnStart)
                 return;
 
@@ -162,6 +191,9 @@ namespace World
 
         private void Update()
         {
+            if (StorySceneManager.IsOverlayActive)
+                return;
+
             if (!enableDebugHotkeys)
                 return;
 
@@ -173,6 +205,7 @@ namespace World
 
         public bool LoadStageById(string stageId)
         {
+            _pendingPortalArrival.Clear();
             if (stageCatalog == null)
                 return false;
 
@@ -184,12 +217,12 @@ namespace World
             if (foundIndex >= 0)
                 currentStageIndex = foundIndex;
 
-            ApplyStage(stage);
-            return true;
+            return LoadResolvedStage(stage, currentStageIndex);
         }
 
         public bool LoadStageByIndex(int index)
         {
+            _pendingPortalArrival.Clear();
             if (stageCatalog == null)
                 return false;
 
@@ -198,12 +231,25 @@ namespace World
                 return false;
 
             currentStageIndex = index;
-            ApplyStage(stage);
-            return true;
+            return LoadResolvedStage(stage, index);
+        }
+
+        public bool LoadStageByPortal(string targetStageId, string sourceStageId, string portalLinkId, StagePortalRole sourcePortalRole)
+        {
+            _pendingPortalArrival.sourceStageId = string.IsNullOrWhiteSpace(sourceStageId) ? string.Empty : sourceStageId.Trim();
+            _pendingPortalArrival.portalLinkId = string.IsNullOrWhiteSpace(portalLinkId) ? string.Empty : portalLinkId.Trim();
+            _pendingPortalArrival.sourcePortalRole = sourcePortalRole;
+
+            bool loaded = LoadStageByIdInternal(targetStageId);
+            if (!loaded)
+                _pendingPortalArrival.Clear();
+
+            return loaded;
         }
 
         public void LoadNextStage()
         {
+            _pendingPortalArrival.Clear();
             if (stageCatalog == null || stageCatalog.Count == 0)
                 return;
 
@@ -244,6 +290,7 @@ namespace World
 
         public void LoadPreviousStage()
         {
+            _pendingPortalArrival.Clear();
             if (stageCatalog == null || stageCatalog.Count == 0)
                 return;
 
@@ -252,6 +299,34 @@ namespace World
                 prev = stageCatalog.Count - 1;
 
             LoadStageByIndex(prev);
+        }
+
+        public void SuppressInitialLoadOnce()
+        {
+            _suppressInitialLoadOnce = true;
+        }
+
+        public bool TryGetFirstPlayableStageId(out string stageId)
+        {
+            stageId = string.Empty;
+
+            if (stageCatalog != null)
+            {
+                StageDefinition firstStage = stageCatalog.GetAt(0);
+                if (firstStage != null && !string.IsNullOrWhiteSpace(firstStage.StageId))
+                {
+                    stageId = firstStage.StageId.Trim();
+                    return true;
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(startStageId))
+            {
+                stageId = startStageId.Trim();
+                return true;
+            }
+
+            return false;
         }
 
         private int FindStageIndex(StageDefinition stage)
@@ -266,6 +341,25 @@ namespace World
             }
 
             return -1;
+        }
+
+        private bool LoadResolvedStage(StageDefinition stage, int stageIndex)
+        {
+            if (stage == null)
+                return false;
+
+            currentStageIndex = stageIndex;
+            if (FullscreenStorySceneManager.TryPlayStageIntro(stage, () =>
+                {
+                    currentStageIndex = stageIndex;
+                    ApplyStage(stage);
+                }))
+            {
+                return true;
+            }
+
+            ApplyStage(stage);
+            return true;
         }
 
         private void ApplyStage(StageDefinition stage)
@@ -293,25 +387,26 @@ namespace World
 
             mapGenerator.SetStage(stage, true, seedOverride);
             if (movePlayerToEntranceOnLoad)
-                MovePlayerToEntranceIfPossible();
+                MovePlayerToStageSpawnIfPossible();
 
             int resolvedSeed = seedOverride ?? stage.Seed;
             Debug.Log($"[StageManager] Loaded stage: {stage.StageId}, resolvedSeed={resolvedSeed}, stageSeed={stage.Seed}, runSeed={runSeed}");
+            OnStageLoaded?.Invoke(stage);
         }
 
-        private void MovePlayerToEntranceIfPossible()
+        private void MovePlayerToStageSpawnIfPossible()
         {
             if (mapGenerator == null)
                 return;
 
-            if (!mapGenerator.TryGetEntranceWorldPosition(out Vector3 entranceWorld))
+            if (!TryGetStageSpawnWorldPosition(out Vector3 stageSpawnWorld))
                 return;
 
             GameObject playerGo = GameObject.FindGameObjectWithTag("Player");
             if (playerGo == null)
                 return;
 
-            Vector3 destination = entranceWorld + Vector3.up * playerSpawnYOffset;
+            Vector3 destination = stageSpawnWorld + Vector3.up * playerSpawnYOffset;
             CharacterController cc = playerGo.GetComponent<CharacterController>();
             if (cc != null)
             {
@@ -324,6 +419,51 @@ namespace World
             {
                 playerGo.transform.position = destination;
             }
+        }
+
+        private bool TryGetStageSpawnWorldPosition(out Vector3 spawnWorld)
+        {
+            spawnWorld = Vector3.zero;
+
+            if (_pendingPortalArrival.IsValid &&
+                mapGenerator.TryGetPortalArrivalWorldPosition(
+                    _pendingPortalArrival.sourceStageId,
+                    _pendingPortalArrival.portalLinkId,
+                    _pendingPortalArrival.sourcePortalRole,
+                    out spawnWorld))
+            {
+                _pendingPortalArrival.Clear();
+                return true;
+            }
+
+            if (CurrentStage != null &&
+                StageSavePoint.TryGetCheckpointFromPrefs(out string savedStageId, out Vector2Int savedStageCell) &&
+                string.Equals(savedStageId, CurrentStage.StageId, StringComparison.OrdinalIgnoreCase) &&
+                mapGenerator.TryGetGameplaySurfacePosition(savedStageCell, out spawnWorld))
+            {
+                _pendingPortalArrival.Clear();
+                return true;
+            }
+
+            bool found = mapGenerator.TryGetEntranceWorldPosition(out spawnWorld);
+            _pendingPortalArrival.Clear();
+            return found;
+        }
+
+        private bool LoadStageByIdInternal(string stageId)
+        {
+            if (stageCatalog == null)
+                return false;
+
+            StageDefinition stage = stageCatalog.GetById(stageId);
+            if (stage == null)
+                return false;
+
+            int foundIndex = FindStageIndex(stage);
+            if (foundIndex >= 0)
+                currentStageIndex = foundIndex;
+
+            return LoadResolvedStage(stage, currentStageIndex);
         }
     }
 }

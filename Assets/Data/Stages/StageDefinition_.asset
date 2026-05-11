@@ -48,7 +48,7 @@ MonoBehaviour:
   useAutoRespawnPoints: 1
   autoRespawnPointCount: 3
   minRespawnPointSpacing: 8
-  defaultRespawnEnemyId: brown_monkey
+  defaultRespawnEnemyId: 
   defaultRespawnMaxAlivePerPoint: 2
   defaultRespawnSpawnRadius: 1.5
   manualRespawnPointCells: []
@@ -70,6 +70,14 @@ MonoBehaviour:
   heightMinValue: 1
   heightMaxValue: 1
   heightChangeChance: 0.22
+  useSurfaceRelief: 1
+  surfaceReliefAmplitude: 0.08
+  surfaceReliefNoiseScale: 0.6
+  bakeNavMesh: 1
+  navMeshAgentRadius: 0.35
+  navMeshAgentHeight: 2
+  navMeshMaxSlope: 45
+  navMeshStepHeight: 0.4
   baseWallChance: 0.24
   maxAdditionalWallChance: 0.24
   noiseScale: 0.08

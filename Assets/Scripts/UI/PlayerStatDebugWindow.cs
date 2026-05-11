@@ -22,11 +22,11 @@ namespace UI
         private const float StepButtonWidth = 20f;
 
         [Header("Window")]
-        [SerializeField] private bool showOnStart = true;
+        [SerializeField] private bool showOnStart = false;
         [SerializeField] private KeyCode toggleKey = KeyCode.T;
         [SerializeField] private KeyCode alternateToggleKey = KeyCode.None;
         [SerializeField] private bool showLauncherButton = true;
-        [SerializeField] private Vector2 windowSize = new Vector2(660f, 460f);
+        [SerializeField] private Vector2 windowSize = new Vector2(620f, 380f);
 
         [Header("Target")]
         [SerializeField] private string playerTag = "Player";
@@ -42,6 +42,7 @@ namespace UI
         private PlayerLevelSystem _playerLevelSystem;
         private Health _health;
         private Stamina _stamina;
+        private UIUXController _uiuxController;
 
         private BaseStatData _editable = new BaseStatData();
         private bool _hasEditable;
@@ -50,8 +51,20 @@ namespace UI
         private float _statusUntil;
         private bool _pendingAutoApply;
         private static PlayerStatDebugWindow _instance;
+        private GUISkin _scaledSkin;
+        private float _appliedGuiScale = -1f;
 
         public static bool IsVisible => _instance != null && _instance._visible;
+
+        public static void EnsureExists()
+        {
+            if (FindFirstObjectByType<PlayerStatDebugWindow>() != null)
+                return;
+
+            GameObject go = new GameObject("PlayerStatDebugWindow");
+            DontDestroyOnLoad(go);
+            go.AddComponent<PlayerStatDebugWindow>();
+        }
 
         public static bool IsPointerBlockingAttackInput()
         {
@@ -66,22 +79,18 @@ namespace UI
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void AutoCreate()
         {
-            if (FindFirstObjectByType<PlayerStatDebugWindow>() != null)
-                return;
-
-            GameObject go = new GameObject("PlayerStatDebugWindow");
-            DontDestroyOnLoad(go);
-            go.AddComponent<PlayerStatDebugWindow>();
+            EnsureExists();
         }
 
         private void Awake()
         {
             _instance = this;
             _visible = showOnStart;
-            float width = Mathf.Clamp(windowSize.x, 460f, 1300f);
-            float height = Mathf.Clamp(windowSize.y, 280f, 900f);
+            float width = Mathf.Clamp(windowSize.x, 500f, 640f);
+            float height = Mathf.Clamp(windowSize.y, 320f, 420f);
             _windowRect = new Rect(24f, 24f, width, height);
             TryResolvePlayer(true);
+            ApplyUiSettings();
         }
 
         private void OnDestroy()
@@ -108,8 +117,20 @@ namespace UI
 
         private void Update()
         {
+            ApplyUiSettings();
+
+            if (StorySceneManager.IsOverlayActive)
+                return;
+
             if (Input.GetKeyDown(toggleKey) || Input.GetKeyDown(alternateToggleKey))
             {
+                if (_uiuxController != null &&
+                    _uiuxController.TryGetMenuButtonSettings(UIUXController.LinkedMenu.PlayerStats, out UIUXController.MenuButtonSettings settings) &&
+                    !settings.enabled)
+                {
+                    return;
+                }
+
                 _visible = !_visible;
                 if (_visible)
                     TryResolvePlayer(false);
@@ -124,9 +145,33 @@ namespace UI
 
         private void OnGUI()
         {
-            if (!_visible && showLauncherButton)
+            if (InventoryUI.IsAnyOpen || StorySceneManager.IsOverlayActive)
+                return;
+
+            float guiScale = PrepareGuiScale();
+            Matrix4x4 previousMatrix = GUI.matrix;
+            GUISkin previousSkin = GUI.skin;
+            GUI.matrix = Matrix4x4.Scale(new Vector3(guiScale, guiScale, 1f));
+            GUI.skin = _scaledSkin != null ? _scaledSkin : previousSkin;
+
+            bool showLauncher = showLauncherButton;
+            if (_uiuxController != null &&
+                _uiuxController.TryGetMenuButtonSettings(UIUXController.LinkedMenu.PlayerStats, out UIUXController.MenuButtonSettings settings))
             {
-                if (GUI.Button(_launcherRect, "STAT"))
+                if (!settings.enabled)
+                {
+                    _visible = false;
+                    GUI.matrix = previousMatrix;
+                    GUI.skin = previousSkin;
+                    return;
+                }
+
+                showLauncher = settings.showLauncherButton;
+            }
+
+            if (!_visible && showLauncher)
+            {
+                if (DrawLauncherButton(UIUXController.LinkedMenu.PlayerStats, "STAT", ref _launcherRect))
                 {
                     _visible = true;
                     TryResolvePlayer(false);
@@ -134,14 +179,22 @@ namespace UI
             }
 
             if (!_visible)
+            {
+                GUI.matrix = previousMatrix;
+                GUI.skin = previousSkin;
                 return;
+            }
 
-            if (_windowRect.xMax > Screen.width)
-                _windowRect.x = Mathf.Max(0f, Screen.width - _windowRect.width - 8f);
-            if (_windowRect.yMax > Screen.height)
-                _windowRect.y = Mathf.Max(0f, Screen.height - _windowRect.height - 8f);
+            float scaledScreenWidth = GuiScaleUtility.GetScaledScreenWidth(guiScale);
+            float scaledScreenHeight = GuiScaleUtility.GetScaledScreenHeight(guiScale);
+            if (_windowRect.xMax > scaledScreenWidth)
+                _windowRect.x = Mathf.Max(0f, scaledScreenWidth - _windowRect.width - 8f);
+            if (_windowRect.yMax > scaledScreenHeight)
+                _windowRect.y = Mathf.Max(0f, scaledScreenHeight - _windowRect.height - 8f);
 
             _windowRect = GUI.Window(WindowId, _windowRect, DrawWindow, "Player Stat Debug (T)");
+            GUI.matrix = previousMatrix;
+            GUI.skin = previousSkin;
         }
 
         private void DrawWindow(int _)
@@ -158,7 +211,7 @@ namespace UI
                 return;
             }
 
-            _leftScroll = GUILayout.BeginScrollView(_leftScroll, GUILayout.ExpandHeight(true));
+            _leftScroll = GUILayout.BeginScrollView(_leftScroll, false, true, GUILayout.ExpandHeight(true));
             GUILayout.BeginHorizontal();
 
             float leftWidth = Mathf.Max(270f, _windowRect.width * 0.57f);
@@ -265,7 +318,7 @@ namespace UI
             GUILayout.Label("Mastery Stat (Flat)");
             _editable.masteryDefenseFlat = FloatFieldWithStep("Guard Bonus Pts", _editable.masteryDefenseFlat, 1f, 0f);
             _editable.masteryLuck = FloatFieldWithStep("Luck Pts", _editable.masteryLuck, 1f, 0f);
-            _editable.masteryVitalityRegenPerSecond = FloatFieldWithStep("Vitality Regen / Sec", _editable.masteryVitalityRegenPerSecond, 0.5f, 0f);
+            _editable.masteryVitalityRegenPerSecond = FloatFieldWithStep("Stamina Regen / Sec", _editable.masteryVitalityRegenPerSecond, 0.5f, 0f);
         }
 
         private void DrawAppliedColumn()
@@ -334,9 +387,9 @@ namespace UI
         private void DrawApplyToolbar()
         {
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button("Reload Default", GUILayout.Height(26f), GUILayout.Width(140f)))
+            if (GUILayout.Button("Reload Default", GUILayout.Height(36f), GUILayout.Width(180f)))
                 ReloadDefaultAndPull();
-            if (GUILayout.Button("Heal Full", GUILayout.Height(26f), GUILayout.Width(120f)))
+            if (GUILayout.Button("Heal Full", GUILayout.Height(36f), GUILayout.Width(150f)))
                 HealToFull();
             GUILayout.EndHorizontal();
         }
@@ -415,6 +468,7 @@ namespace UI
             _playerLevelSystem = _player.GetComponent<PlayerLevelSystem>();
             _health = _player.GetComponent<Health>();
             _stamina = _player.GetComponent<Stamina>();
+            _uiuxController = _player.GetComponent<UIUXController>();
 
             if (forcePull || !_hasEditable)
                 PullFromCurrentStats();
@@ -519,6 +573,74 @@ namespace UI
             _statusUntil = Time.time + 2.5f;
         }
 
+        private void ApplyUiSettings()
+        {
+            if (_uiuxController == null)
+                return;
+
+            if (!_uiuxController.TryGetMenuButtonSettings(UIUXController.LinkedMenu.PlayerStats, out UIUXController.MenuButtonSettings settings) ||
+                settings == null)
+            {
+                return;
+            }
+
+            _launcherRect = new Rect(
+                settings.screenPosition.x,
+                settings.screenPosition.y,
+                Mathf.Max(24f, settings.buttonSize.x),
+                Mathf.Max(24f, settings.buttonSize.y));
+
+            float maxWidth = Screen.width > 0 ? Mathf.Min(640f, Screen.width * 0.5f) : 640f;
+            float maxHeight = Screen.height > 0 ? Mathf.Min(420f, Screen.height * 0.56f) : 420f;
+            float width = Mathf.Clamp(settings.menuSize.x, 500f, Mathf.Max(500f, maxWidth));
+            float height = Mathf.Clamp(settings.menuSize.y, 320f, Mathf.Max(320f, maxHeight));
+            _windowRect.width = width;
+            _windowRect.height = height;
+            _windowRect.x = settings.menuPosition.x;
+            _windowRect.y = settings.menuPosition.y;
+        }
+
+        private float PrepareGuiScale()
+        {
+            float guiScale = GuiScaleUtility.GetScale();
+            float fontScale = GuiScaleUtility.GetFontScale();
+            if (_scaledSkin == null || Mathf.Abs(_appliedGuiScale - fontScale) > 0.01f)
+            {
+                _scaledSkin = GuiScaleUtility.CreateScaledSkin(GUI.skin, fontScale);
+                _appliedGuiScale = fontScale;
+            }
+
+            return guiScale;
+        }
+
+        private bool DrawLauncherButton(UIUXController.LinkedMenu linkedMenu, string fallbackLabel, ref Rect fallbackRect)
+        {
+            if (!showLauncherButton)
+                return false;
+
+            Rect rect = fallbackRect;
+            GUIContent content = new GUIContent(fallbackLabel);
+
+            if (_uiuxController != null && _uiuxController.TryGetMenuButtonSettings(linkedMenu, out UIUXController.MenuButtonSettings settings))
+            {
+                if (!settings.enabled)
+                    return false;
+                if (!settings.showLauncherButton)
+                    return false;
+
+                rect = new Rect(
+                    settings.screenPosition.x,
+                    settings.screenPosition.y,
+                    Mathf.Max(24f, settings.buttonSize.x),
+                    Mathf.Max(24f, settings.buttonSize.y));
+                string label = string.IsNullOrWhiteSpace(settings.label) ? fallbackLabel : settings.label.Trim();
+                content = settings.image != null ? new GUIContent(label, settings.image) : new GUIContent(label);
+            }
+
+            fallbackRect = rect;
+            return GUI.Button(rect, content);
+        }
+
         private void ClearCachedTarget()
         {
             _player = null;
@@ -527,6 +649,7 @@ namespace UI
             _playerLevelSystem = null;
             _health = null;
             _stamina = null;
+            _uiuxController = null;
             _hasEditable = false;
         }
     }

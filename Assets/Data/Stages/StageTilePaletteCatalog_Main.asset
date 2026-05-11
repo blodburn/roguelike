@@ -16,6 +16,11 @@ MonoBehaviour:
   - tileId: road_basic
     mode: 1
     previewSprite: {fileID: 0}
+    material: {fileID: 2100000, guid: 8222f9dc61bf844ab81adb4ade152e3f, type: 2}
+    footstepSfx: {fileID: 0}
+  - tileId: road_tile_light
+    mode: 1
+    previewSprite: {fileID: 0}
     material: {fileID: 2100000, guid: 844795d15ffde412ea45ab5386357c70, type: 2}
     footstepSfx: {fileID: 0}
   - tileId: wall_basic

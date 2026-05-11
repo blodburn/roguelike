@@ -21,6 +21,7 @@ namespace UI
         [SerializeField] private Color playerColor = new Color(1f, 0.25f, 0.25f, 1f);
         [SerializeField] private Color entryColor = new Color(0.35f, 0.95f, 1f, 1f);
         [SerializeField] private Color exitColor = new Color(1f, 0.85f, 0.25f, 1f);
+        [SerializeField] private Color storageColor = new Color(0.95f, 0.58f, 0.22f, 1f);
 
         private AdaptiveMapGenerator _generator;
         private Transform _player;
@@ -29,9 +30,9 @@ namespace UI
         private Texture2D _pixel;
         private RectInt _mapBounds;
         private float _nextRefreshTime;
+        private UIUXController _uiuxController;
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void Bootstrap()
+        public static void EnsureExists()
         {
             if (FindFirstObjectByType<StageMiniMap>() != null)
                 return;
@@ -39,6 +40,12 @@ namespace UI
             GameObject go = new GameObject("StageMiniMap");
             go.AddComponent<StageMiniMap>();
             DontDestroyOnLoad(go);
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void Bootstrap()
+        {
+            EnsureExists();
         }
 
         private void Awake()
@@ -76,6 +83,9 @@ namespace UI
 
         private void OnGUI()
         {
+            if (InventoryUI.IsAnyOpen)
+                return;
+
             if (_generator == null)
                 return;
 
@@ -94,21 +104,41 @@ namespace UI
             }
 
             float scale = Mathf.Clamp(Screen.height / 1080f, 0.65f, 1.25f);
-            float size = mapPixelSize * scale;
-            float pad = margin * scale;
-            Rect mapRect = new Rect(Screen.width - size - pad, pad, size, size);
+            UIUXController.MiniMapSettings settings = _uiuxController != null ? _uiuxController.GetMiniMapSettings() : null;
+            if (settings != null && !settings.enabled)
+                return;
 
-            DrawSolidRect(new Rect(mapRect.x - 3f, mapRect.y - 3f, mapRect.width + 6f, mapRect.height + 6f), borderColor);
-            DrawSolidRect(mapRect, panelColor);
+            float configuredSize = settings != null ? Mathf.Max(120f, settings.size) : mapPixelSize;
+            Vector2 configuredPosition = settings != null ? settings.screenPosition : new Vector2(-mapPixelSize - margin, margin);
+            float configuredOpacity = settings != null ? Mathf.Clamp01(settings.opacity) : 1f;
+
+            float size = configuredSize * scale;
+            float x = configuredPosition.x >= 0f ? configuredPosition.x * scale : Screen.width + (configuredPosition.x * scale);
+            float y = configuredPosition.y >= 0f ? configuredPosition.y * scale : Screen.height + (configuredPosition.y * scale);
+            Rect mapRect = new Rect(x, y, size, size);
+
+            DrawSolidRect(new Rect(mapRect.x - 3f, mapRect.y - 3f, mapRect.width + 6f, mapRect.height + 6f), WithAlpha(borderColor, configuredOpacity));
+            DrawSolidRect(mapRect, WithAlpha(panelColor, configuredOpacity));
+            Color prev = GUI.color;
+            GUI.color = WithAlpha(Color.white, configuredOpacity);
             GUI.DrawTexture(mapRect, _mapTexture, ScaleMode.StretchToFill, false);
+            GUI.color = prev;
 
-            DrawCellMarker(stage.EntranceCell, mapRect, entryColor, 4f * scale);
-            DrawCellMarker(stage.ExitCell, mapRect, exitColor, 4f * scale);
+            Vector2Int entranceCell = stage.EntranceCell;
+            Vector2Int exitCell = stage.ExitCell;
+            if (_generator.TryGetEntranceCell(out Vector2Int runtimeEntranceCell))
+                entranceCell = runtimeEntranceCell;
+            if (_generator.TryGetExitCell(out Vector2Int runtimeExitCell))
+                exitCell = runtimeExitCell;
+
+            DrawCellMarker(entranceCell, mapRect, WithAlpha(entryColor, configuredOpacity), 4f * scale);
+            DrawCellMarker(exitCell, mapRect, WithAlpha(exitColor, configuredOpacity), 4f * scale);
+            DrawStorageMarkers(stage, mapRect, WithAlpha(storageColor, configuredOpacity), 5f * scale);
 
             if (_player != null)
             {
                 Vector2Int playerCell = _generator.GetCellFromWorldPosition(_player.position);
-                DrawCellMarker(playerCell, mapRect, playerColor, 6f * scale);
+                DrawCellMarker(playerCell, mapRect, WithAlpha(playerColor, configuredOpacity), 6f * scale);
             }
         }
 
@@ -117,12 +147,24 @@ namespace UI
             if (_generator == null)
                 _generator = FindFirstObjectByType<AdaptiveMapGenerator>();
 
+            if (_player != null && _uiuxController == null)
+                _uiuxController = _player.GetComponent<UIUXController>();
+
             if (_player == null)
             {
                 GameObject playerGo = GameObject.FindGameObjectWithTag("Player");
                 if (playerGo != null)
+                {
                     _player = playerGo.transform;
+                    _uiuxController = playerGo.GetComponent<UIUXController>();
+                }
             }
+        }
+
+        private static Color WithAlpha(Color color, float alpha)
+        {
+            color.a *= alpha;
+            return color;
         }
 
         private void RebuildMapTexture()
@@ -151,7 +193,7 @@ namespace UI
                 for (int x = 0; x < width; x++)
                 {
                     Vector2Int cell = new Vector2Int(bounds.xMin + x, bounds.yMin + y);
-                    bool road = _generator.IsRoadCell(cell);
+                    bool road = _generator.IsMiniMapRoadCell(cell);
                     pixels[y * width + x] = road ? roadColor : wallColor;
                 }
             }
@@ -159,6 +201,22 @@ namespace UI
             _mapTexture.SetPixels(pixels);
             _mapTexture.Apply(false, false);
             _mapBounds = bounds;
+        }
+
+        private void DrawStorageMarkers(StageDefinition stage, Rect mapRect, Color color, float markerSize)
+        {
+            if (stage == null)
+                return;
+
+            var points = stage.ObjectPoints;
+            for (int i = 0; i < points.Count; i++)
+            {
+                StageObjectPoint point = points[i];
+                if (point.type != StageObjectPointType.Storage)
+                    continue;
+
+                DrawCellMarker(point.cell, mapRect, color, markerSize);
+            }
         }
 
         private void DrawCellMarker(Vector2Int cell, Rect mapRect, Color color, float markerSize)

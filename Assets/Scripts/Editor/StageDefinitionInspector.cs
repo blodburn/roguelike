@@ -1,18 +1,35 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using Enemy;
 using UnityEditor;
 using UnityEngine;
 using World;
+using Object = UnityEngine.Object;
 
 [CustomEditor(typeof(StageDefinition))]
 public class StageDefinitionInspector : Editor
 {
+    private bool _compactView = true;
+    private bool _showOverview = true;
+    private bool _showIdentity = true;
+    private bool _showCatalogs;
+    private bool _showMapCanvas;
+    private bool _showHeight;
+    private bool _showGeneration = true;
+    private bool _showRoute = true;
+    private bool _showPoints = true;
+    private bool _showMonsters = true;
+    private bool _showAutoObjects;
     private bool _showAdvanced;
+    private bool _showNavMesh;
+    private bool _showTerrain;
     private bool _showRuntimeTuning;
     private bool _showLoadedObjects = true;
     private Vector2 _stageMonsterListScroll;
     private Vector2 _catalogMonsterListScroll;
+    private string _stageMonsterFilter = string.Empty;
+    private string _catalogMonsterFilter = string.Empty;
     private int _catalogMonsterSelection;
     private int _selectedStageMonsterIndex = -1;
     private Vector2 _loadedObjectsScroll;
@@ -23,6 +40,7 @@ public class StageDefinitionInspector : Editor
     private GameObject _singlePrefabToAdd;
     private readonly Dictionary<string, bool> _prefabTreeFoldouts = new Dictionary<string, bool>();
     private readonly Dictionary<string, bool> _prefabFolderFoldouts = new Dictionary<string, bool>();
+    private readonly List<string> _tileIdOptions = new List<string>();
 
     public override void OnInspectorGUI()
     {
@@ -32,71 +50,20 @@ public class StageDefinitionInspector : Editor
 
         EditorGUILayout.Space(4);
         EditorGUILayout.LabelField("Stage Definition", EditorStyles.boldLabel);
-
-        DrawSectionIdentity(so);
-        DrawSectionCatalogs(so);
-        DrawSectionMapCanvas(so);
-        DrawSectionHeight(so, stage);
-
-        EditorGUILayout.Space(6);
-        EditorGUILayout.LabelField("Generation (Core)", EditorStyles.boldLabel);
-        DrawProp(so, "mapArchetype", "Map Archetype");
-        DrawProp(so, "seed", "Seed (0=random per run)");
-        DrawProp(so, "mapWidth", "Map Width");
-        DrawProp(so, "mapHeight", "Map Height");
-        DrawProp(so, "editorCenterCell", "Map Center Cell");
-
-        EditorGUILayout.Space(6);
-        EditorGUILayout.LabelField("Route (Core)", EditorStyles.boldLabel);
-        DrawProp(so, "routeWidth", "Route Width");
-        DrawProp(so, "routePaddingCells", "Route Padding");
-
-        if (stage.MapArchetype == StageMapArchetype.Dungeon)
-        {
-            DrawProp(so, "dungeonExtraCorridors", "Extra Corridors (complexity)");
-            DrawProp(so, "overlapJunctionCount", "Cross/Detour Count");
-        }
-        else
-        {
-            DrawProp(so, "fieldArenaCount", "Arena Count");
-            DrawProp(so, "fieldArenaSize", "Arena Size (W,H)");
-            DrawProp(so, "fieldArenaSpacing", "Arena Spacing");
-            DrawProp(so, "fieldExtraConnections", "Extra Connections (loops)");
-        }
-
-        DrawProp(so, "routeRandomness", "Route Randomness");
-
-        EditorGUILayout.Space(6);
-        EditorGUILayout.LabelField("Points (Core)", EditorStyles.boldLabel);
-        DrawProp(so, "savePointCount", "Save Point Count");
-        DrawProp(so, "sideEntranceCount", "Dungeon Point Count");
-        DrawProp(so, "minSpecialPointSpacing", "Special Point Spacing");
-
-        DrawSectionMonsters(so);
-
-        EditorGUILayout.Space(6);
-        EditorGUILayout.LabelField("Auto Objects", EditorStyles.boldLabel);
-        DrawProp(so, "useAutoTreePlacements", "Use Auto Objects");
-        DrawAutoObjectRules(so);
-
-        EditorGUILayout.Space(6);
-        _showAdvanced = EditorGUILayout.Foldout(_showAdvanced, "Advanced (rarely tweak)", true);
-        if (_showAdvanced)
-        {
-            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            DrawProp(so, "activeRadius", "Active Radius");
-            DrawProp(so, "keepRadius", "Keep Radius");
-            DrawProp(so, "tileSize", "Tile Size");
-            DrawProp(so, "floorY", "Floor Y (offset)");
-            DrawProp(so, "floorThickness", "Floor Thickness");
-            DrawProp(so, "wallHeight", "Wall Height");
-            DrawProp(so, "playerSafeRadiusCells", "Player Safe Radius (cells)");
-            DrawProp(so, "entranceCell", "Entrance Cell");
-            DrawProp(so, "exitCell", "Exit Cell");
-            DrawProp(so, "minRespawnPointSpacing", "Respawn Spacing");
-            DrawProp(so, "minItemChestSpacing", "Chest Spacing");
-            EditorGUILayout.EndVertical();
-        }
+        DrawLayoutToolbar();
+        DrawFoldoutSection("개요", ref _showOverview, () => DrawOverview(stage), "현재 스테이지의 핵심 상태만 먼저 확인합니다.");
+        DrawFoldoutSection("기본 정보", ref _showIdentity, () => DrawSectionIdentity(so), "스테이지 ID, 표시 이름, 배경을 설정합니다.");
+        DrawFoldoutSection("생성 (핵심)", ref _showGeneration, () => DrawSectionGenerationCore(so), "맵 타입, Seed, 맵 크기처럼 가장 중요한 생성 기준입니다.");
+        DrawFoldoutSection("경로 (핵심)", ref _showRoute, () => DrawSectionRouteCore(so, stage), "길 폭, 랜덤성, Arena/던전 연결 구조를 조정합니다.");
+        DrawFoldoutSection("특수 지점 (핵심)", ref _showPoints, () => DrawSectionPointsCore(so), "세이브 포인트와 던전 입구 같은 특수 지점 개수입니다.");
+        DrawFoldoutSection("몬스터", ref _showMonsters, () => DrawSectionMonsters(so), "스테이지에 등장할 몬스터와 사전배치/리스폰 규칙을 설정합니다.");
+        DrawFoldoutSection("지형 높이 (언덕)", ref _showHeight, () => DrawSectionHeight(so, stage), "평지인지 언덕이 섞인 맵인지 설정합니다.");
+        DrawFoldoutSection("단일 메시 지형", ref _showTerrain, () => DrawSectionTerrain(so), "맵 전체를 하나의 연속 메시로 생성하는 설정입니다.");
+        DrawFoldoutSection("자동 오브젝트", ref _showAutoObjects, () => DrawSectionAutoObjects(so), "나무, 바위 같은 자동 배치 오브젝트 규칙입니다.");
+        DrawFoldoutSection("카탈로그", ref _showCatalogs, () => DrawSectionCatalogs(so, stage), "타일/오브젝트 카탈로그 연결은 보통 처음 한 번만 만집니다.");
+        DrawFoldoutSection("맵 캔버스", ref _showMapCanvas, () => DrawSectionMapCanvas(so), "에디터 미리보기 중심/반경 같은 보조 옵션입니다.");
+        DrawFoldoutSection("고급 설정", ref _showAdvanced, () => DrawSectionAdvanced(so), "평소에는 건드리지 않는 내부 튜닝 값입니다.");
+        DrawFoldoutSection("NavMesh 굽기", ref _showNavMesh, () => DrawSectionNavMesh(so), "타일 메시(Surface Relief 포함)로 런타임 NavMesh를 빌드하는 설정입니다.");
 
         EditorGUILayout.Space(8f);
         EditorGUILayout.BeginHorizontal();
@@ -115,37 +82,161 @@ public class StageDefinitionInspector : Editor
         so.ApplyModifiedProperties();
     }
 
-    private void DrawSectionIdentity(SerializedObject so)
+    private void DrawLayoutToolbar()
     {
-        EditorGUILayout.Space(6);
-        EditorGUILayout.LabelField("Identity", EditorStyles.boldLabel);
-        DrawProp(so, "stageId", "Stage Id");
-        DrawProp(so, "displayName", "Display Name");
-        DrawProp(so, "backgroundTexture", "Background");
+        EditorGUILayout.BeginHorizontal(EditorStyles.toolbar);
+        _compactView = GUILayout.Toggle(_compactView, "Compact View", EditorStyles.toolbarButton, GUILayout.Width(100f));
+        GUILayout.FlexibleSpace();
+        if (GUILayout.Button("Expand All", EditorStyles.toolbarButton, GUILayout.Width(90f)))
+            SetAllSectionStates(true);
+        if (GUILayout.Button("Collapse All", EditorStyles.toolbarButton, GUILayout.Width(90f)))
+            SetAllSectionStates(false);
+        EditorGUILayout.EndHorizontal();
     }
 
-    private void DrawSectionCatalogs(SerializedObject so)
+    private void DrawOverview(StageDefinition stage)
     {
-        EditorGUILayout.Space(6);
-        EditorGUILayout.LabelField("Catalogs", EditorStyles.boldLabel);
-        DrawProp(so, "tilePaletteCatalog", "Tile Palette Catalog");
-        DrawProp(so, "objectPrefabCatalog", "Object Prefab Catalog");
+        if (stage == null)
+            return;
+
+        EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+        EditorGUILayout.LabelField($"Stage ID: {stage.StageId}", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField($"Display Name: {stage.DisplayName}");
+        EditorGUILayout.Space(2f);
+        EditorGUILayout.LabelField(
+            $"Map: {stage.MapWidth} x {stage.MapHeight} | Archetype: {stage.MapArchetype} | Seed: {(stage.Seed == 0 ? "Random per run" : stage.Seed.ToString())}");
+        EditorGUILayout.LabelField(
+            $"Route Width: {stage.RouteWidth} | Save Points: {stage.SavePointCount} | Dungeon Points: {stage.SideEntranceCount}");
+        EditorGUILayout.LabelField(
+            $"Stage Monsters: {stage.StageMonsters.Count} | Auto Object Groups: {stage.AutoObjectRules.Count} | Height: {(stage.HasHeightVariation ? $"{stage.HeightMinValue}~{stage.HeightMaxValue}" : "Flat")}");
+        EditorGUILayout.EndVertical();
+    }
+
+    private void DrawFoldoutSection(string title, ref bool state, Action drawContents, string subtitle = null)
+    {
+        EditorGUILayout.Space(4f);
+        EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+        state = EditorGUILayout.Foldout(state, title, true);
+        if (state)
+        {
+            if (!string.IsNullOrWhiteSpace(subtitle))
+                EditorGUILayout.LabelField(subtitle, EditorStyles.miniLabel);
+            EditorGUILayout.Space(2f);
+            drawContents?.Invoke();
+        }
+        EditorGUILayout.EndVertical();
+    }
+
+    private void SetAllSectionStates(bool visible)
+    {
+        _showOverview = visible;
+        _showIdentity = visible;
+        _showCatalogs = visible;
+        _showMapCanvas = visible;
+        _showHeight = visible;
+        _showGeneration = visible;
+        _showRoute = visible;
+        _showPoints = visible;
+        _showMonsters = visible;
+        _showAutoObjects = visible;
+        _showAdvanced = visible;
+        _showNavMesh = visible;
+        _showTerrain = visible;
+    }
+
+    private void DrawSectionGenerationCore(SerializedObject so)
+    {
+        DrawProp(so, "mapArchetype", "맵 유형");
+        DrawProp(so, "seed", "시드 (0=매 플레이마다 랜덤)");
+        DrawProp(so, "mapWidth", "맵 가로 크기");
+        DrawProp(so, "mapHeight", "맵 세로 크기");
+        DrawProp(so, "editorCenterCell", "맵 중심 좌표");
+    }
+
+    private void DrawSectionRouteCore(SerializedObject so, StageDefinition stage)
+    {
+        DrawProp(so, "routeWidth", "경로 폭");
+        DrawProp(so, "routePaddingCells", "경로 여백");
+        DrawTileIdSelector(so, stage, "mainRouteTileId", "메인 경로 타일", StageTileMode.Road);
+        DrawProp(so, "mainRouteMaterialOverride", "메인 경로 머티리얼");
+        EditorGUILayout.HelpBox("메인 경로 타일은 입구→출구 핵심 길에만 적용됩니다. 여백 영역은 기본 바닥 타일을 사용합니다.", MessageType.None);
+
+        if (stage.MapArchetype == StageMapArchetype.Dungeon)
+        {
+            DrawProp(so, "dungeonExtraCorridors", "추가 복도 수 (복잡도)");
+            DrawProp(so, "overlapJunctionCount", "교차/우회로 수");
+        }
+        else if (stage.MapArchetype == StageMapArchetype.Field || stage.MapArchetype == StageMapArchetype.Village)
+        {
+            DrawProp(so, "fieldArenaCount", "아레나 수");
+            DrawProp(so, "fieldArenaSize", "아레나 크기 (가로, 세로)");
+            DrawProp(so, "fieldArenaSpacing", "아레나 간격");
+            DrawProp(so, "fieldExtraConnections", "추가 연결 수 (루프)");
+        }
+
+        DrawProp(so, "routeRandomness", "경로 불규칙성");
+    }
+
+    private void DrawSectionPointsCore(SerializedObject so)
+    {
+        DrawProp(so, "savePointCount", "세이브 포인트 수");
+        DrawProp(so, "sideEntranceCount", "던전 입구 수");
+        DrawProp(so, "minSpecialPointSpacing", "특수 지점 최소 간격");
+    }
+
+    private void DrawSectionAutoObjects(SerializedObject so)
+    {
+        DrawProp(so, "useAutoTreePlacements", "자동 오브젝트 배치 사용");
+        DrawProp(so, "hideBlockedTileVisuals", "막힌 타일 숨기기");
+        if (!_compactView)
+        {
+            EditorGUILayout.HelpBox("오브젝트 그룹이 많으면 이 섹션이 가장 복잡해집니다. 보통은 필요한 그룹만 열어서 수정하는 편이 낫습니다.", MessageType.None);
+        }
+        DrawAutoObjectRules(so);
+    }
+
+    private void DrawSectionAdvanced(SerializedObject so)
+    {
+        DrawProp(so, "activeRadius", "활성 반경 (타일)");
+        DrawProp(so, "keepRadius", "유지 반경 (타일)");
+        DrawProp(so, "tileSize", "타일 크기");
+        DrawProp(so, "floorY", "바닥 Y 오프셋");
+        DrawProp(so, "floorThickness", "바닥 두께");
+        DrawProp(so, "wallHeight", "벽 높이");
+        DrawProp(so, "playerSafeRadiusCells", "플레이어 안전 반경 (타일)");
+        DrawProp(so, "entranceCell", "입구 좌표");
+        DrawProp(so, "exitCell", "출구 좌표");
+        DrawProp(so, "minRespawnPointSpacing", "리스폰 최소 간격");
+        DrawProp(so, "minItemChestSpacing", "상자 최소 간격");
+    }
+
+    private void DrawSectionIdentity(SerializedObject so)
+    {
+        DrawProp(so, "stageId", "스테이지 ID");
+        DrawProp(so, "displayName", "표시 이름");
+        DrawProp(so, "backgroundTexture", "배경 텍스처");
+    }
+
+    private void DrawSectionCatalogs(SerializedObject so, StageDefinition stage)
+    {
+        DrawProp(so, "tilePaletteCatalog", "타일 팔레트 카탈로그");
+        EditorGUILayout.HelpBox("가장 쉬운 방법은 아래 머티리얼 칸에 .mat 파일을 직접 넣는 것입니다. Tile ID는 발소리/팔레트 매핑이 필요할 때만 쓰면 됩니다.", MessageType.None);
+        DrawTileIdSelector(so, stage, "defaultRoadTileId", "기본 바닥 타일", StageTileMode.Road);
+        DrawProp(so, "defaultGroundMaterialOverride", "기본 바닥 머티리얼");
+        DrawTileIdSelector(so, stage, "defaultWallTileId", "기본 벽 타일", StageTileMode.Wall);
+        DrawProp(so, "defaultWallMaterialOverride", "기본 벽 머티리얼");
+        DrawProp(so, "objectPrefabCatalog", "오브젝트 프리팹 카탈로그");
     }
 
     private void DrawSectionMapCanvas(SerializedObject so)
     {
-        EditorGUILayout.Space(6);
-        EditorGUILayout.LabelField("Map Canvas", EditorStyles.boldLabel);
-        DrawProp(so, "editorPreviewRadius", "Editor Preview Radius");
+        DrawProp(so, "editorPreviewRadius", "에디터 미리보기 반경");
     }
 
     private void DrawSectionHeight(SerializedObject so, StageDefinition stage)
     {
-        EditorGUILayout.Space(6);
-        EditorGUILayout.LabelField("Height (Hills)", EditorStyles.boldLabel);
-
-        DrawProp(so, "heightMinValue", "Height Min");
-        DrawProp(so, "heightMaxValue", "Height Max");
+        DrawProp(so, "heightMinValue", "최소 높이");
+        DrawProp(so, "heightMaxValue", "최대 높이");
 
         if (stage != null)
         {
@@ -155,26 +246,68 @@ public class StageDefinitionInspector : Editor
                 EditorGUILayout.HelpBox("HeightMax == HeightMin: 평지로 생성됩니다.", MessageType.None);
         }
 
-        _showRuntimeTuning = EditorGUILayout.Foldout(_showRuntimeTuning, "Height Tuning (Advanced)", true);
+        _showRuntimeTuning = EditorGUILayout.Foldout(_showRuntimeTuning, "세부 조정 (고급)", true);
         if (_showRuntimeTuning)
         {
             EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-            DrawProp(so, "heightStep", "Height Step");
-            DrawProp(so, "defaultHeightValue", "Default Height");
-            DrawProp(so, "heightChangeChance", "Height Change Chance");
+            DrawProp(so, "heightStep", "높이 단계 (m)");
+            DrawProp(so, "defaultHeightValue", "기본 높이값");
+            DrawProp(so, "heightChangeChance", "높이 변화 확률");
+            DrawProp(so, "useSurfaceRelief", "표면 굴곡 사용");
+            if (so.FindProperty("useSurfaceRelief")?.boolValue == true)
+            {
+                DrawProp(so, "surfaceReliefAmplitude", "굴곡 강도");
+                DrawProp(so, "surfaceReliefNoiseScale", "굴곡 밀도");
+            }
+            EditorGUILayout.EndVertical();
+        }
+    }
+
+    private void DrawSectionTerrain(SerializedObject so)
+    {
+        DrawProp(so, "useSingleChunkTerrain", "단일 메시 지형 사용");
+
+        if (so.FindProperty("useSingleChunkTerrain")?.boolValue == true)
+        {
+            EditorGUILayout.HelpBox(
+                "맵 전체를 하나의 연속 메시로 생성합니다.\n" +
+                "지형 높이 설정의 높낮이가 bilinear 보간으로 부드럽게 이어지며, 표면 굴곡 설정이 울퉁불퉁한 범프를 추가합니다.\n" +
+                "벽/장애물 타일은 비활성화되고 자동 오브젝트(나무 등)가 접근 불가 구역을 채웁니다.",
+                MessageType.Info);
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            DrawProp(so, "terrainSubdivisionsPerCell", "셀당 세분화 수");
+            DrawProp(so, "terrainMaterial", "지형 머티리얼");
+            DrawProp(so, "blockedAreaMaterial", "접근 불가 구역 머티리얼 (투명 등)");
+            EditorGUILayout.EndVertical();
+        }
+    }
+
+    private void DrawSectionNavMesh(SerializedObject so)
+    {
+        DrawProp(so, "bakeNavMesh", "NavMesh 자동 굽기");
+
+        if (so.FindProperty("bakeNavMesh")?.boolValue == true)
+        {
+            EditorGUILayout.HelpBox(
+                "생성된 지형 메시(표면 굴곡 포함)로 런타임 NavMesh를 빌드합니다.\n" +
+                "NavMesh Agent가 울퉁불퉁한 바닥 위를 정확히 걷게 됩니다.",
+                MessageType.Info);
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            DrawProp(so, "navMeshAgentRadius", "에이전트 반경");
+            DrawProp(so, "navMeshAgentHeight", "에이전트 높이");
+            DrawProp(so, "navMeshMaxSlope", "최대 경사각 (도)");
+            DrawProp(so, "navMeshStepHeight", "계단 높이");
             EditorGUILayout.EndVertical();
         }
     }
 
     private void DrawSectionMonsters(SerializedObject so)
     {
-        EditorGUILayout.Space(6);
-        EditorGUILayout.LabelField("Monsters (Stage Spawn)", EditorStyles.boldLabel);
-
         SerializedProperty catalogProp = so.FindProperty("monsterCatalog");
         SerializedProperty rosterProp = so.FindProperty("stageMonsters");
         SerializedProperty defaultRespawnMaxAliveProp = so.FindProperty("defaultRespawnMaxAlivePerPoint");
         SerializedProperty defaultRespawnSpawnRadiusProp = so.FindProperty("defaultRespawnSpawnRadius");
+        SerializedProperty defaultRespawnEnemyIdProp = so.FindProperty("defaultRespawnEnemyId");
         SerializedProperty manualRespawnSettingsProp = so.FindProperty("manualRespawnPointSettings");
         SerializedProperty manualRespawnCellsProp = so.FindProperty("manualRespawnPointCells");
         if (catalogProp == null ||
@@ -186,6 +319,8 @@ public class StageDefinitionInspector : Editor
             return;
         }
 
+        DrawMonsterSectionSummary(rosterProp);
+
         EditorGUILayout.PropertyField(catalogProp, new GUIContent("Monster Catalog", GetPropertyTooltip("monsterCatalog")));
         MonsterCatalog catalog = catalogProp.objectReferenceValue as MonsterCatalog;
         if (catalog == null && TryFindDefaultMonsterCatalog(out MonsterCatalog autoCatalog))
@@ -193,10 +328,11 @@ public class StageDefinitionInspector : Editor
             catalogProp.objectReferenceValue = autoCatalog;
             catalog = autoCatalog;
         }
-
         EditorGUILayout.BeginHorizontal();
         if (GUILayout.Button("Use MonsterCatalog_Main.asset"))
             TryAssignDefaultMonsterCatalog(catalogProp);
+        if (GUILayout.Button("Open Monster Creator"))
+            EditorApplication.ExecuteMenuItem("Tools/SAMSARA/Monster Creator");
         using (new EditorGUI.DisabledScope(catalog == null))
         {
             if (GUILayout.Button("Sync From Catalog"))
@@ -209,6 +345,7 @@ public class StageDefinitionInspector : Editor
         DrawProp(so, "useAutoRespawnPoints", "Use Auto Respawn");
         DrawProp(so, "autoRespawnPointCount", "Respawn Point Count");
         DrawProp(so, "minRespawnPointSpacing", "Respawn Spacing");
+        DrawDefaultRespawnEnemyPicker(defaultRespawnEnemyIdProp, rosterProp);
         DrawProp(so, "defaultRespawnMaxAlivePerPoint", "Respawn Max Alive");
         DrawProp(so, "defaultRespawnSpawnRadius", "Respawn Radius");
         if (manualRespawnSettingsProp != null && manualRespawnCellsProp != null)
@@ -226,10 +363,18 @@ public class StageDefinitionInspector : Editor
 
         EditorGUILayout.Space(4f);
         EditorGUILayout.BeginHorizontal();
-        DrawStageMonsterAddedList(rosterProp, defaultMaxAlive, defaultRespawnRadius);
+        EditorGUILayout.BeginVertical();
+        EditorGUILayout.LabelField("1. Added To This Stage", EditorStyles.miniBoldLabel);
+        DrawStageMonsterAddedList(rosterProp);
+        EditorGUILayout.EndVertical();
+        EditorGUILayout.BeginVertical();
+        EditorGUILayout.LabelField("2. Add From Monster Creator", EditorStyles.miniBoldLabel);
         DrawMonsterCreatorCatalogList(rosterProp, catalog, defaultMaxAlive, defaultRespawnRadius);
+        EditorGUILayout.EndVertical();
         EditorGUILayout.EndHorizontal();
 
+        EditorGUILayout.Space(2f);
+        EditorGUILayout.LabelField("3. Selected Monster Settings", EditorStyles.miniBoldLabel);
         DrawSelectedStageMonsterDefinition(rosterProp, catalog, defaultMaxAlive, defaultRespawnRadius);
 
         if (catalog == null)
@@ -256,10 +401,44 @@ public class StageDefinitionInspector : Editor
         }
     }
 
-    private void DrawStageMonsterAddedList(SerializedProperty rosterProp, int defaultMaxAlive, float defaultRespawnRadius)
+    private void DrawMonsterSectionSummary(SerializedProperty rosterProp)
+    {
+        int activeCount = 0;
+        int preplacedTotal = 0;
+        int respawnPointTotal = 0;
+
+        for (int i = 0; i < rosterProp.arraySize; i++)
+        {
+            SerializedProperty entry = rosterProp.GetArrayElementAtIndex(i);
+            if (entry == null)
+                continue;
+
+            SerializedProperty enabledProp = entry.FindPropertyRelative("enabled");
+            if (enabledProp != null && !enabledProp.boolValue)
+                continue;
+
+            activeCount++;
+            SerializedProperty preplacedCountProp = entry.FindPropertyRelative("preplacedCount");
+            SerializedProperty autoRespawnPointCountProp = entry.FindPropertyRelative("autoRespawnPointCount");
+            if (preplacedCountProp != null)
+                preplacedTotal += Mathf.Max(0, preplacedCountProp.intValue);
+            if (autoRespawnPointCountProp != null)
+                respawnPointTotal += Mathf.Max(0, autoRespawnPointCountProp.intValue);
+        }
+
+        EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+        EditorGUILayout.LabelField(
+            $"Active Monsters: {activeCount} | Pre-placed Total: {preplacedTotal} | Respawn Points: {respawnPointTotal}",
+            EditorStyles.miniBoldLabel);
+        EditorGUILayout.LabelField("왼쪽에서 스테이지 등록 몬스터를 고르고, 오른쪽에서 Monster Creator 저장 몬스터를 추가합니다.", EditorStyles.miniLabel);
+        EditorGUILayout.EndVertical();
+    }
+
+    private void DrawStageMonsterAddedList(SerializedProperty rosterProp)
     {
         EditorGUILayout.BeginVertical(EditorStyles.helpBox, GUILayout.MinHeight(220f));
         EditorGUILayout.LabelField($"Added Monsters ({rosterProp.arraySize})", EditorStyles.miniBoldLabel);
+        _stageMonsterFilter = EditorGUILayout.TextField("Filter", _stageMonsterFilter);
 
         if (rosterProp.arraySize <= 0)
         {
@@ -278,9 +457,19 @@ public class StageDefinitionInspector : Editor
 
                 SerializedProperty idProp = entry.FindPropertyRelative("enemyId");
                 SerializedProperty enabledProp = entry.FindPropertyRelative("enabled");
+                SerializedProperty preplacedCountProp = entry.FindPropertyRelative("preplacedCount");
+                SerializedProperty autoRespawnPointCountProp = entry.FindPropertyRelative("autoRespawnPointCount");
                 string id = idProp == null || string.IsNullOrWhiteSpace(idProp.stringValue) ? $"enemy_{i + 1:00}" : idProp.stringValue.Trim();
+                if (!string.IsNullOrWhiteSpace(_stageMonsterFilter) &&
+                    id.IndexOf(_stageMonsterFilter, StringComparison.OrdinalIgnoreCase) < 0)
+                    continue;
+
                 bool enabled = enabledProp == null || enabledProp.boolValue;
-                string label = enabled ? $"{i + 1}. {id}" : $"{i + 1}. {id} (Disabled)";
+                int preplaced = preplacedCountProp != null ? Mathf.Max(0, preplacedCountProp.intValue) : 0;
+                int respawnPoints = autoRespawnPointCountProp != null ? Mathf.Max(0, autoRespawnPointCountProp.intValue) : 0;
+                string label = enabled
+                    ? $"{i + 1}. {id}   P:{preplaced} / R:{respawnPoints}"
+                    : $"{i + 1}. {id}   (Disabled)";
                 bool selected = i == _selectedStageMonsterIndex;
                 bool clicked = GUILayout.Toggle(selected, label, "Button");
                 if (clicked && !selected)
@@ -309,6 +498,8 @@ public class StageDefinitionInspector : Editor
     {
         EditorGUILayout.BeginVertical(EditorStyles.helpBox, GUILayout.MinHeight(220f));
         EditorGUILayout.LabelField("Monster Creator List", EditorStyles.miniBoldLabel);
+        _catalogMonsterFilter = EditorGUILayout.TextField("Filter", _catalogMonsterFilter);
+        EditorGUILayout.LabelField($"Ready Monsters: {CountStageReadyCatalogEntries(catalog, _catalogMonsterFilter)}", EditorStyles.miniLabel);
 
         if (catalog == null || catalog.Count <= 0)
         {
@@ -316,7 +507,15 @@ public class StageDefinitionInspector : Editor
         }
         else
         {
-            string[] labels = BuildCatalogMonsterLabels(catalog);
+            int[] visibleIndices;
+            string[] labels = BuildCatalogMonsterLabels(catalog, _catalogMonsterFilter, out visibleIndices);
+            if (labels.Length <= 0)
+            {
+                EditorGUILayout.HelpBox("Stage에 추가할 수 있는 몬스터가 없습니다.\nMonster Creator에서 모델/공격 클립을 넣고 Ready To Use를 체크한 몬스터만 여기 표시됩니다.", MessageType.None);
+                EditorGUILayout.EndVertical();
+                return;
+            }
+
             _catalogMonsterSelection = Mathf.Clamp(_catalogMonsterSelection, 0, labels.Length - 1);
 
             _catalogMonsterListScroll = EditorGUILayout.BeginScrollView(_catalogMonsterListScroll, GUILayout.Height(160f));
@@ -329,8 +528,8 @@ public class StageDefinitionInspector : Editor
             }
             EditorGUILayout.EndScrollView();
 
-            if (GUILayout.Button("Add / Update Selected In Stage"))
-                _selectedStageMonsterIndex = AddMonsterFromCatalog(rosterProp, catalog, _catalogMonsterSelection, defaultMaxAlive, defaultRespawnRadius);
+            if (GUILayout.Button("Add Selected -> Stage"))
+                _selectedStageMonsterIndex = AddMonsterFromCatalog(rosterProp, catalog, visibleIndices[_catalogMonsterSelection], defaultMaxAlive, defaultRespawnRadius);
         }
 
         EditorGUILayout.EndVertical();
@@ -339,8 +538,6 @@ public class StageDefinitionInspector : Editor
     private void DrawSelectedStageMonsterDefinition(SerializedProperty rosterProp, MonsterCatalog catalog, int defaultMaxAlive, float defaultRespawnRadius)
     {
         EditorGUILayout.Space(4f);
-        EditorGUILayout.LabelField("Selected Monster Definition", EditorStyles.miniBoldLabel);
-
         if (rosterProp.arraySize <= 0 || _selectedStageMonsterIndex < 0 || _selectedStageMonsterIndex >= rosterProp.arraySize)
         {
             EditorGUILayout.HelpBox("왼쪽 Added Monsters 리스트에서 몬스터를 선택하세요.", MessageType.None);
@@ -367,29 +564,44 @@ public class StageDefinitionInspector : Editor
 
         enabledProp.boolValue = EditorGUILayout.Toggle("Enabled", enabledProp.boolValue);
         idProp.stringValue = EditorGUILayout.TextField("Monster ID", idProp.stringValue);
-        prefabProp.objectReferenceValue = EditorGUILayout.ObjectField("Monster Prefab", prefabProp.objectReferenceValue, typeof(GameObject), false);
+        if (!_compactView)
+        {
+            using (new EditorGUI.DisabledScope(true))
+            {
+                EditorGUILayout.ObjectField("Monster Prefab (Legacy Cache)", prefabProp.objectReferenceValue, typeof(GameObject), false);
+            }
+            EditorGUILayout.HelpBox("런타임 스폰은 Monster Creator의 Monster Catalog 바인딩을 사용합니다. 이 필드는 이전 데이터 호환용 캐시이며 직접 수정해도 스폰 기준은 바뀌지 않습니다.", MessageType.None);
+        }
         Vector3 effectiveScale = Vector3.one;
         if (TryFindCatalogEntryById(catalog, idProp.stringValue, out MonsterCatalogEntry catalogEntry))
             effectiveScale = ResolveCatalogDefaultSpawnScale(catalogEntry);
+        if (catalogEntry != null && !IsStageReadyCatalogEntry(catalogEntry))
+            EditorGUILayout.HelpBox("이 몬스터는 Monster Creator에서 Ready To Use가 꺼져 있거나 설정이 불완전해서 현재 스폰되지 않습니다.", MessageType.Warning);
         using (new EditorGUI.DisabledScope(true))
         {
             EditorGUILayout.Vector3Field("Spawn Scale (Monster Creator)", effectiveScale);
         }
-        EditorGUILayout.Space(2f);
-        EditorGUILayout.LabelField("Pre-placed Enemies", EditorStyles.miniBoldLabel);
-        if (preplacedCountProp != null)
-            preplacedCountProp.intValue = Mathf.Max(0, EditorGUILayout.IntField("Pre-placed Count", preplacedCountProp.intValue));
-        if (preplacedPatrolRadiusProp != null)
-            preplacedPatrolRadiusProp.floatValue = Mathf.Max(0f, EditorGUILayout.FloatField("Ambient Patrol Radius", preplacedPatrolRadiusProp.floatValue <= 0f ? 3.5f : preplacedPatrolRadiusProp.floatValue));
 
         EditorGUILayout.Space(2f);
-        EditorGUILayout.LabelField("Respawn / Generation", EditorStyles.miniBoldLabel);
+        EditorGUILayout.BeginHorizontal();
+        EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+        EditorGUILayout.LabelField("Pre-placed", EditorStyles.miniBoldLabel);
+        if (preplacedCountProp != null)
+            preplacedCountProp.intValue = Mathf.Max(0, EditorGUILayout.IntField("Count", preplacedCountProp.intValue));
+        if (preplacedPatrolRadiusProp != null)
+            preplacedPatrolRadiusProp.floatValue = Mathf.Max(0f, EditorGUILayout.FloatField("Patrol Radius", preplacedPatrolRadiusProp.floatValue <= 0f ? 3.5f : preplacedPatrolRadiusProp.floatValue));
+        EditorGUILayout.EndVertical();
+
+        EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+        EditorGUILayout.LabelField("Respawn", EditorStyles.miniBoldLabel);
         if (autoRespawnPointCountProp != null)
-            autoRespawnPointCountProp.intValue = Mathf.Max(0, EditorGUILayout.IntField("Generation Count (Auto Points)", autoRespawnPointCountProp.intValue));
+            autoRespawnPointCountProp.intValue = Mathf.Max(0, EditorGUILayout.IntField("Point Count", autoRespawnPointCountProp.intValue));
         if (respawnMaxAliveProp != null)
-            respawnMaxAliveProp.intValue = Mathf.Max(1, EditorGUILayout.IntField("Respawn Max Alive", respawnMaxAliveProp.intValue <= 0 ? defaultMaxAlive : respawnMaxAliveProp.intValue));
+            respawnMaxAliveProp.intValue = Mathf.Max(1, EditorGUILayout.IntField("Max Alive", respawnMaxAliveProp.intValue <= 0 ? defaultMaxAlive : respawnMaxAliveProp.intValue));
         if (respawnRadiusProp != null)
-            respawnRadiusProp.floatValue = Mathf.Max(0f, EditorGUILayout.FloatField("Respawn Radius", respawnRadiusProp.floatValue < 0f ? defaultRespawnRadius : respawnRadiusProp.floatValue));
+            respawnRadiusProp.floatValue = Mathf.Max(0f, EditorGUILayout.FloatField("Spawn Radius", respawnRadiusProp.floatValue < 0f ? defaultRespawnRadius : respawnRadiusProp.floatValue));
+        EditorGUILayout.EndVertical();
+        EditorGUILayout.EndHorizontal();
 
         EditorGUILayout.EndVertical();
     }
@@ -467,95 +679,88 @@ public class StageDefinitionInspector : Editor
                 ids.Add(id);
         }
 
-        if (ids.Count == 0)
-        {
-            defaultRespawnEnemyIdProp.stringValue = EditorGUILayout.TextField(
-                new GUIContent("Default Respawn Enemy", GetPropertyTooltip("defaultRespawnEnemyId")),
-                defaultRespawnEnemyIdProp.stringValue);
-            return;
-        }
+        List<string> options = new List<string> { "(None)" };
+        options.AddRange(ids);
 
-        string current = string.IsNullOrWhiteSpace(defaultRespawnEnemyIdProp.stringValue) ? ids[0] : defaultRespawnEnemyIdProp.stringValue.Trim();
+        string current = string.IsNullOrWhiteSpace(defaultRespawnEnemyIdProp.stringValue) ? string.Empty : defaultRespawnEnemyIdProp.stringValue.Trim();
         int selected = 0;
         for (int i = 0; i < ids.Count; i++)
         {
             if (!string.Equals(ids[i], current, System.StringComparison.OrdinalIgnoreCase))
                 continue;
-            selected = i;
+            selected = i + 1;
             break;
         }
 
-        int next = EditorGUILayout.Popup(new GUIContent("Default Respawn Enemy", GetPropertyTooltip("defaultRespawnEnemyId")), selected, ids.ToArray());
-        defaultRespawnEnemyIdProp.stringValue = ids[Mathf.Clamp(next, 0, ids.Count - 1)];
+        int next = EditorGUILayout.Popup(new GUIContent("Default Respawn Enemy", GetPropertyTooltip("defaultRespawnEnemyId")), selected, options.ToArray());
+        defaultRespawnEnemyIdProp.stringValue = next <= 0 ? string.Empty : ids[Mathf.Clamp(next - 1, 0, ids.Count - 1)];
     }
 
-    private static string EnsureAndGetFallbackRespawnEnemyId(SerializedProperty defaultRespawnEnemyIdProp, SerializedProperty rosterProp)
+    private static string[] BuildCatalogMonsterLabels(MonsterCatalog catalog, string filter, out int[] visibleIndices)
     {
-        if (defaultRespawnEnemyIdProp == null || rosterProp == null)
-            return string.Empty;
-
-        List<string> ids = new List<string>();
-        for (int i = 0; i < rosterProp.arraySize; i++)
-        {
-            SerializedProperty entry = rosterProp.GetArrayElementAtIndex(i);
-            if (entry == null)
-                continue;
-
-            SerializedProperty idProp = entry.FindPropertyRelative("enemyId");
-            SerializedProperty enabledProp = entry.FindPropertyRelative("enabled");
-            if (idProp == null || enabledProp == null || !enabledProp.boolValue)
-                continue;
-            if (string.IsNullOrWhiteSpace(idProp.stringValue))
-                continue;
-
-            string id = idProp.stringValue.Trim();
-            if (!ids.Contains(id))
-                ids.Add(id);
-        }
-
-        if (ids.Count <= 0)
-            return defaultRespawnEnemyIdProp.stringValue;
-
-        string current = string.IsNullOrWhiteSpace(defaultRespawnEnemyIdProp.stringValue)
-            ? string.Empty
-            : defaultRespawnEnemyIdProp.stringValue.Trim();
-
-        bool currentExists = false;
-        for (int i = 0; i < ids.Count; i++)
-        {
-            if (!string.Equals(ids[i], current, System.StringComparison.OrdinalIgnoreCase))
-                continue;
-            currentExists = true;
-            break;
-        }
-
-        if (!currentExists)
-            defaultRespawnEnemyIdProp.stringValue = ids[0];
-
-        return defaultRespawnEnemyIdProp.stringValue;
-    }
-
-    private static string[] BuildCatalogMonsterLabels(MonsterCatalog catalog)
-    {
+        visibleIndices = Array.Empty<int>();
         if (catalog == null || catalog.Count <= 0)
-            return System.Array.Empty<string>();
+            return Array.Empty<string>();
 
         List<string> labels = new List<string>(catalog.Count);
+        List<int> indices = new List<int>(catalog.Count);
         for (int i = 0; i < catalog.Count; i++)
         {
             MonsterCatalogEntry entry = catalog.GetAt(i);
             if (entry == null)
-            {
-                labels.Add($"#{i + 1} <null>");
                 continue;
-            }
+            if (!IsStageReadyCatalogEntry(entry))
+                continue;
 
             string id = string.IsNullOrWhiteSpace(entry.monsterId) ? $"monster_{i + 1:00}" : entry.monsterId.Trim();
             string name = string.IsNullOrWhiteSpace(entry.displayName) ? "<no name>" : entry.displayName.Trim();
+            string combined = $"{id} {name}";
+            if (!string.IsNullOrWhiteSpace(filter) &&
+                combined.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0)
+                continue;
+
             labels.Add($"{id} / {name}");
+            indices.Add(i);
         }
 
+        visibleIndices = indices.ToArray();
         return labels.ToArray();
+    }
+
+    private static int CountStageReadyCatalogEntries(MonsterCatalog catalog, string filter)
+    {
+        if (catalog == null || catalog.Count <= 0)
+            return 0;
+
+        int count = 0;
+        for (int i = 0; i < catalog.Count; i++)
+        {
+            MonsterCatalogEntry entry = catalog.GetAt(i);
+            if (!IsStageReadyCatalogEntry(entry))
+                continue;
+
+            string id = string.IsNullOrWhiteSpace(entry.monsterId) ? string.Empty : entry.monsterId.Trim();
+            string name = string.IsNullOrWhiteSpace(entry.displayName) ? string.Empty : entry.displayName.Trim();
+            if (!string.IsNullOrWhiteSpace(filter))
+            {
+                string combined = $"{id} {name}";
+                if (combined.IndexOf(filter, StringComparison.OrdinalIgnoreCase) < 0)
+                    continue;
+            }
+
+            count++;
+        }
+
+        return count;
+    }
+
+    private static bool IsStageReadyCatalogEntry(MonsterCatalogEntry entry)
+    {
+        if (entry == null || !entry.readyToUse || string.IsNullOrWhiteSpace(entry.monsterId))
+            return false;
+        if (entry.monsterAsset == null)
+            return false;
+        return entry.HasConfiguredAttackClips();
     }
 
     private static int AddEmptyMonsterRosterEntry(SerializedProperty rosterProp, int defaultMaxAlive, float defaultRespawnRadius)
@@ -664,6 +869,8 @@ public class StageDefinitionInspector : Editor
             MonsterCatalogEntry entry = catalog.GetAt(i);
             if (entry == null)
                 continue;
+            if (!IsStageReadyCatalogEntry(entry))
+                continue;
 
             string id = string.IsNullOrWhiteSpace(entry.monsterId) ? string.Empty : entry.monsterId.Trim();
             if (string.IsNullOrWhiteSpace(id))
@@ -757,6 +964,8 @@ public class StageDefinitionInspector : Editor
         {
             MonsterCatalogEntry entry = catalog.GetAt(i);
             if (entry == null || string.IsNullOrWhiteSpace(entry.monsterId))
+                continue;
+            if (!entry.readyToUse)
                 continue;
 
             if (ResolveSpawnPrefabFromCatalogEntry(entry) == null)
@@ -1090,6 +1299,7 @@ public class StageDefinitionInspector : Editor
             }
 
             DrawRuleField(ruleProp, "objectCount", "Object Count");
+            DrawRuleField(ruleProp, "coverageRatio", "Coverage Ratio");
             DrawRuleField(ruleProp, "minSpacing", "Object Spacing");
             DrawRuleField(ruleProp, "edgePadding", "Edge Padding");
             DrawRuleField(ruleProp, "allowOnRoad", "Allow On Road");
@@ -1422,6 +1632,7 @@ public class StageDefinitionInspector : Editor
         SerializedProperty folderProp = ruleProp.FindPropertyRelative("prefabFolder");
         SerializedProperty prefabsProp = ruleProp.FindPropertyRelative("prefabs");
         SerializedProperty countProp = ruleProp.FindPropertyRelative("objectCount");
+        SerializedProperty coverageRatioProp = ruleProp.FindPropertyRelative("coverageRatio");
         SerializedProperty spacingProp = ruleProp.FindPropertyRelative("minSpacing");
         SerializedProperty edgePaddingProp = ruleProp.FindPropertyRelative("edgePadding");
         SerializedProperty allowOnRoadProp = ruleProp.FindPropertyRelative("allowOnRoad");
@@ -1437,6 +1648,8 @@ public class StageDefinitionInspector : Editor
             prefabsProp.ClearArray();
         if (countProp != null)
             countProp.intValue = 10;
+        if (coverageRatioProp != null)
+            coverageRatioProp.floatValue = 0f;
         if (spacingProp != null)
             spacingProp.intValue = 5;
         if (edgePaddingProp != null)
@@ -1479,6 +1692,7 @@ public class StageDefinitionInspector : Editor
         string baseName = GetRuleName(sourceRule, ruleIndex);
         string folder = sourceRule.FindPropertyRelative("prefabFolder")?.stringValue ?? string.Empty;
         int objectCount = sourceRule.FindPropertyRelative("objectCount")?.intValue ?? 10;
+        float coverageRatio = sourceRule.FindPropertyRelative("coverageRatio")?.floatValue ?? 0f;
         int minSpacing = sourceRule.FindPropertyRelative("minSpacing")?.intValue ?? 5;
         int edgePadding = sourceRule.FindPropertyRelative("edgePadding")?.intValue ?? 3;
         bool allowOnRoad = sourceRule.FindPropertyRelative("allowOnRoad")?.boolValue ?? false;
@@ -1489,7 +1703,7 @@ public class StageDefinitionInspector : Editor
         sourcePrefabsProp.ClearArray();
         sourcePrefabsProp.InsertArrayElementAtIndex(0);
         sourcePrefabsProp.GetArrayElementAtIndex(0).objectReferenceValue = prefabs[0];
-        SetRuleCoreValues(sourceRule, $"{baseName}_{prefabs[0].name}", folder, objectCount, minSpacing, edgePadding, allowOnRoad, yOffset, randomYaw, scaleRange);
+        SetRuleCoreValues(sourceRule, $"{baseName}_{prefabs[0].name}", folder, objectCount, coverageRatio, minSpacing, edgePadding, allowOnRoad, yOffset, randomYaw, scaleRange);
 
         int created = 0;
         for (int i = 1; i < prefabs.Count; i++)
@@ -1500,7 +1714,7 @@ public class StageDefinitionInspector : Editor
             if (newRule == null)
                 continue;
 
-            SetRuleCoreValues(newRule, $"{baseName}_{prefabs[i].name}", folder, objectCount, minSpacing, edgePadding, allowOnRoad, yOffset, randomYaw, scaleRange);
+            SetRuleCoreValues(newRule, $"{baseName}_{prefabs[i].name}", folder, objectCount, coverageRatio, minSpacing, edgePadding, allowOnRoad, yOffset, randomYaw, scaleRange);
             SerializedProperty prefabsProp = newRule.FindPropertyRelative("prefabs");
             if (prefabsProp != null)
             {
@@ -1521,6 +1735,7 @@ public class StageDefinitionInspector : Editor
         string name,
         string folder,
         int objectCount,
+        float coverageRatio,
         int minSpacing,
         int edgePadding,
         bool allowOnRoad,
@@ -1534,6 +1749,7 @@ public class StageDefinitionInspector : Editor
         SerializedProperty nameProp = ruleProp.FindPropertyRelative("ruleName");
         SerializedProperty folderProp = ruleProp.FindPropertyRelative("prefabFolder");
         SerializedProperty objectCountProp = ruleProp.FindPropertyRelative("objectCount");
+        SerializedProperty coverageRatioProp = ruleProp.FindPropertyRelative("coverageRatio");
         SerializedProperty minSpacingProp = ruleProp.FindPropertyRelative("minSpacing");
         SerializedProperty edgePaddingProp = ruleProp.FindPropertyRelative("edgePadding");
         SerializedProperty allowOnRoadProp = ruleProp.FindPropertyRelative("allowOnRoad");
@@ -1547,6 +1763,8 @@ public class StageDefinitionInspector : Editor
             folderProp.stringValue = folder;
         if (objectCountProp != null)
             objectCountProp.intValue = objectCount;
+        if (coverageRatioProp != null)
+            coverageRatioProp.floatValue = Mathf.Clamp01(coverageRatio);
         if (minSpacingProp != null)
             minSpacingProp.intValue = minSpacing;
         if (edgePaddingProp != null)
@@ -1705,7 +1923,7 @@ public class StageDefinitionInspector : Editor
                     continue;
 
                 string groupName = folder == rootPath ? $"{GetFolderName(rootPath)}_Root" : GetFolderName(folder);
-                SetRuleCoreValues(existingRule, groupName, folder, 10, 5, 3, false, 0f, true, new Vector2(0.9f, 1.3f));
+                SetRuleCoreValues(existingRule, groupName, folder, 10, 0f, 5, 3, false, 0f, true, new Vector2(0.9f, 1.3f));
                 created++;
             }
 
@@ -2124,7 +2342,7 @@ public class StageDefinitionInspector : Editor
                 return;
 
             string groupName = GetGroupNameFromFolderPath(folderPath);
-            SetRuleCoreValues(ruleProp, groupName, folderPath, 10, 5, 3, false, 0f, true, new Vector2(0.9f, 1.3f));
+            SetRuleCoreValues(ruleProp, groupName, folderPath, 10, 0f, 5, 3, false, 0f, true, new Vector2(0.9f, 1.3f));
         }
 
         SerializedProperty prefabsProp = ruleProp.FindPropertyRelative("prefabs");
@@ -2179,7 +2397,7 @@ public class StageDefinitionInspector : Editor
             return;
 
         string folderPath = GetParentFolderPath(assetPath);
-        SetRuleCoreValues(ruleProp, go.name, folderPath, 1, 5, 3, false, 0f, true, new Vector2(1f, 1f));
+        SetRuleCoreValues(ruleProp, go.name, folderPath, 1, 0f, 5, 3, false, 0f, true, new Vector2(1f, 1f));
 
         SerializedProperty prefabsProp = ruleProp.FindPropertyRelative("prefabs");
         if (prefabsProp != null)
@@ -2698,6 +2916,61 @@ public class StageDefinitionInspector : Editor
         EditorGUILayout.PropertyField(p, new GUIContent(label, tooltip), true);
     }
 
+    private void DrawTileIdSelector(SerializedObject so, StageDefinition stage, string propertyName, string label, StageTileMode mode)
+    {
+        SerializedProperty property = so.FindProperty(propertyName);
+        if (property == null)
+        {
+            EditorGUILayout.HelpBox($"Missing property: {propertyName}", MessageType.Warning);
+            return;
+        }
+
+        string tooltip = GetPropertyTooltip(propertyName);
+        StageTilePaletteCatalog catalog = stage != null ? stage.TilePaletteCatalog : null;
+        if (catalog == null)
+        {
+            EditorGUILayout.PropertyField(property, new GUIContent(label, tooltip));
+            return;
+        }
+
+        catalog.GetTileIds(mode, _tileIdOptions);
+        if (_tileIdOptions.Count <= 0)
+        {
+            EditorGUILayout.PropertyField(property, new GUIContent(label, tooltip));
+            return;
+        }
+
+        string currentValue = property.stringValue;
+        if (!string.IsNullOrWhiteSpace(currentValue))
+        {
+            bool found = false;
+            for (int i = 0; i < _tileIdOptions.Count; i++)
+            {
+                if (!string.Equals(_tileIdOptions[i], currentValue, StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                found = true;
+                break;
+            }
+
+            if (!found)
+                _tileIdOptions.Insert(0, currentValue.Trim());
+        }
+
+        int selected = 0;
+        for (int i = 0; i < _tileIdOptions.Count; i++)
+        {
+            if (!string.Equals(_tileIdOptions[i], currentValue, StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            selected = i;
+            break;
+        }
+
+        int next = EditorGUILayout.Popup(new GUIContent(label, tooltip), selected, _tileIdOptions.ToArray());
+        property.stringValue = _tileIdOptions[Mathf.Clamp(next, 0, _tileIdOptions.Count - 1)];
+    }
+
     private static string GetPropertyTooltip(string propertyName)
     {
         switch (propertyName)
@@ -2714,6 +2987,10 @@ public class StageDefinitionInspector : Editor
                 return "맵 중심 좌표입니다. Width/Height 기준 맵 영역이 이 좌표를 중심으로 생성됩니다.";
             case "routeWidth":
                 return "입구에서 출구로 가는 주 경로의 두께(타일 폭)입니다.";
+            case "mainRouteTileId":
+                return "entry에서 exit까지 이어지는 메인 길(core route)에 적용할 길 타일 ID입니다.";
+            case "mainRouteMaterialOverride":
+                return "메인 길에 바로 적용할 머티리얼입니다. 설정하면 Tile Palette보다 우선해서 사용합니다.";
             case "routePaddingCells":
                 return "주 경로 주변에 추가로 길을 확장하는 여유 폭입니다.";
             case "dungeonExtraCorridors":
@@ -2730,6 +3007,14 @@ public class StageDefinitionInspector : Editor
                 return "아레나 간 추가 연결 수입니다. 높이면 루프(우회 경로)가 늘어납니다.";
             case "routeRandomness":
                 return "경로의 굴곡/변형 강도입니다. 높을수록 더 불규칙한 길이 생성됩니다.";
+            case "defaultRoadTileId":
+                return "맵의 기본 바닥(road/floor) 타일 ID입니다. 메인 길 타일을 따로 지정하지 않으면 이 값을 사용합니다.";
+            case "defaultGroundMaterialOverride":
+                return "맵 전체 기본 바닥에 바로 적용할 머티리얼입니다. 설정하면 Tile Palette보다 우선해서 사용합니다.";
+            case "defaultWallTileId":
+                return "막힌 지역/벽에 적용할 기본 타일 ID입니다.";
+            case "defaultWallMaterialOverride":
+                return "막힌 지역/벽에 바로 적용할 머티리얼입니다. 설정하면 Tile Palette보다 우선해서 사용합니다.";
             case "savePointCount":
                 return "자동으로 배치할 세이브 포인트 개수입니다.";
             case "sideEntranceCount":
@@ -2782,6 +3067,12 @@ public class StageDefinitionInspector : Editor
                 return "오버라이드가 없는 셀의 기본 높이값입니다.";
             case "heightChangeChance":
                 return "경로를 따라 높이 단계가 바뀔 확률입니다.";
+            case "useSurfaceRelief":
+                return "이 스테이지에만 미세한 바닥 굴곡을 적용합니다. 실제 이동 표면 높이에도 반영됩니다.";
+            case "surfaceReliefAmplitude":
+                return "바닥 미세 굴곡의 높이 강도입니다.";
+            case "surfaceReliefNoiseScale":
+                return "바닥 미세 굴곡의 패턴 크기입니다. 낮을수록 큰 덩어리, 높을수록 촘촘한 질감이 됩니다.";
             default:
                 return string.Empty;
         }

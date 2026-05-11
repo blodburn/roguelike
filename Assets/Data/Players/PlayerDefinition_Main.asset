@@ -20,7 +20,7 @@ MonoBehaviour:
     description: Default player definition for the main scene test character.
     health: 120
     mana: 40
-    stamina: 100
+    stamina: 10
     moveSpeed: 4
     attack: 18
     defense: 8
@@ -43,24 +43,489 @@ MonoBehaviour:
     masteryCooldownReductionPercent: 0
     masteryMoveSpeedPercent: 0
     masteryLuck: 0
-    masteryVitalityRegenPerSecond: 0
+    masteryVitalityRegenPerSecond: 20
     element:
       elementKey: 
       value: 0
+  sightRange: 18
+  activeModelId: yacha
+  playerModels:
+  - modelId: yacha
+    displayName: Yacha
+    sourceModel: {fileID: 919132149155446097, guid: 347852f74c64b4c579f8d8eded7dc265, type: 3}
+    isDefault: 1
+    animationOverrides: []
+  - modelId: bunhnam
+    displayName: Bunhnam
+    sourceModel: {fileID: 919132149155446097, guid: 7f0cf156c80a64ab18c0d5baee610ad1, type: 3}
+    isDefault: 0
+    animationOverrides: []
+  - modelId: jaya
+    displayName: Jaya
+    sourceModel: {fileID: 919132149155446097, guid: 5b06310fc17bc47439dcec4c80056a18, type: 3}
+    isDefault: 0
+    animationOverrides: []
+  - modelId: kham
+    displayName: Kham
+    sourceModel: {fileID: 919132149155446097, guid: 12df788a4f8924e88b65fd896211f31e, type: 3}
+    isDefault: 0
+    animationOverrides: []
+  - modelId: tida
+    displayName: Tida
+    sourceModel: {fileID: 919132149155446097, guid: 1c79fe17c35c444998ded46fb40d7711, type: 3}
+    isDefault: 0
+    animationOverrides: []
+  animationLibrary:
+  - animationId: idle
+    displayName: Idle
+    role: 1
+    clip: {fileID: 7400000, guid: 657b9ce7a427c4ccdb020bc310831785, type: 2}
+    loop: 1
+  - animationId: walk
+    displayName: Walk
+    role: 2
+    clip: {fileID: 7400000, guid: f05aed77e54d24c8b887df90a38a1c0f, type: 2}
+    loop: 1
+  - animationId: unarmed_walk
+    displayName: Unarmed Walk
+    role: 3
+    clip: {fileID: 7400000, guid: 16bec51b971fe42a9ab9e1acdfd81b25, type: 2}
+    loop: 1
+  - animationId: run
+    displayName: Run
+    role: 4
+    clip: {fileID: 7400000, guid: a569c2d2fc65a49a28c892fbd603d4df, type: 2}
+    loop: 1
+  - animationId: jump
+    displayName: Jump
+    role: 5
+    clip: {fileID: 7400000, guid: 3d1c80acdbba649f9a537629ff97f589, type: 2}
+    loop: 0
+  - animationId: h_slash
+    displayName: Horizontal Slash
+    role: 6
+    clip: {fileID: 7400000, guid: 3580fedae1909413ead3247e8a1311fa, type: 2}
+    loop: 0
+  - animationId: v_slash
+    displayName: Vertical Slash
+    role: 7
+    clip: {fileID: 7400000, guid: 7dde626e7bc28459b873d456551d281b, type: 2}
+    loop: 0
+  - animationId: spin
+    displayName: Spin
+    role: 8
+    clip: {fileID: 7400000, guid: 234cf8e1ad7f343c8b4d79c9c6d7d9f0, type: 2}
+    loop: 0
+  - animationId: throw
+    displayName: Throw
+    role: 9
+    clip: {fileID: 7400000, guid: 8ac244b57bbd24e48b7c2490798c4adf, type: 2}
+    loop: 0
+  - animationId: dead
+    displayName: Death
+    role: 10
+    clip: {fileID: 7400000, guid: beae5ba04a68b40a6add04784021262f, type: 2}
+    loop: 0
+  - animationId: pray
+    displayName: Pray
+    role: 11
+    clip: {fileID: -203655887218126122, guid: e8c8ebb60a4f946928ac1aef13766122, type: 3}
+    loop: 0
+  sourceModel: {fileID: 919132149155446097, guid: 347852f74c64b4c579f8d8eded7dc265, type: 3}
+  idleClip: {fileID: 7400000, guid: 657b9ce7a427c4ccdb020bc310831785, type: 2}
+  idleSoundAsset: {fileID: 0}
+  walkClip: {fileID: 7400000, guid: f05aed77e54d24c8b887df90a38a1c0f, type: 2}
+  unarmedWalkClip: {fileID: 7400000, guid: 16bec51b971fe42a9ab9e1acdfd81b25, type: 2}
+  walkSoundAsset: {fileID: 0}
+  runClip: {fileID: 7400000, guid: a569c2d2fc65a49a28c892fbd603d4df, type: 2}
+  runSoundAsset: {fileID: 0}
+  baseActions:
+  - kind: 0
+    enabled: 1
+    actionId: action_horizontal_slash
+    attackType: 4
+    displayName: "\uD6A1 \uD718\uB450\uB974\uAE30"
+    animationClip: {fileID: 7400000, guid: 3580fedae1909413ead3247e8a1311fa, type: 2}
+    soundAsset: {fileID: 8300000, guid: 2830d8f5b0a0340beb041106f487497a, type: 3}
+    attackEffect:
+      enabled: 1
+      prefab: {fileID: 4959090082388467429, guid: a80683557c10f45808e83ab394cf7096, type: 3}
+      localPosition: {x: 0, y: 1.05, z: 1.18}
+      localEuler: {x: -90, y: 0, z: -18}
+      localScale: {x: 1.1, y: 1.1, z: 1.1}
+      lifetimeSeconds: 0.72
+      parentToAttacker: 0
+    range: 2
+    damageMultiplier: 0.9
+    staminaCost: 1
+    cooldownSeconds: 0.45
+    areaRadius: 2.25
+    verticalBonusMultiplier: 1
+    criticalDamageMultiplier: 1
+    travelDistance: 0
+    chargeDistance: 3.5
+    jumpHeight: 2
+    landingDistance: 4
+    dashDistance: 5
+  - kind: 1
+    enabled: 1
+    actionId: action_vertical_slash
+    attackType: 4
+    displayName: "\uC885 \uD718\uB450\uB974\uAE30"
+    animationClip: {fileID: 7400000, guid: 7dde626e7bc28459b873d456551d281b, type: 2}
+    soundAsset: {fileID: 8300000, guid: 2830d8f5b0a0340beb041106f487497a, type: 3}
+    attackEffect:
+      enabled: 1
+      prefab: {fileID: 4959090082388467429, guid: a80683557c10f45808e83ab394cf7096, type: 3}
+      localPosition: {x: 0, y: 1.12, z: 1.12}
+      localEuler: {x: -90, y: 0, z: 72}
+      localScale: {x: 1.15, y: 1.15, z: 1.15}
+      lifetimeSeconds: 0.76
+      parentToAttacker: 0
+    range: 2
+    damageMultiplier: 1.5
+    staminaCost: 2
+    cooldownSeconds: 0.55
+    areaRadius: 0
+    verticalBonusMultiplier: 1.35
+    criticalDamageMultiplier: 1
+    travelDistance: 0
+    chargeDistance: 0
+    jumpHeight: 0
+    landingDistance: 0
+    dashDistance: 0
+  - kind: 6
+    enabled: 1
+    actionId: action_throw
+    attackType: 1
+    displayName: "\uCC0C\uB974\uAE30"
+    animationClip: {fileID: 7400000, guid: 8ac244b57bbd24e48b7c2490798c4adf, type: 2}
+    soundAsset: {fileID: 0}
+    attackEffect:
+      enabled: 1
+      prefab: {fileID: 0}
+      localPosition: {x: 0, y: 1.05, z: 1.15}
+      localEuler: {x: -90, y: 0, z: 0}
+      localScale: {x: 1, y: 1, z: 1}
+      lifetimeSeconds: 0.85
+      parentToAttacker: 0
+    range: 2.4
+    damageMultiplier: 0.95
+    staminaCost: 1
+    cooldownSeconds: 0.35
+    areaRadius: 0
+    verticalBonusMultiplier: 1
+    criticalDamageMultiplier: 2.5
+    travelDistance: 0
+    chargeDistance: 3.5
+    jumpHeight: 2
+    landingDistance: 4
+    dashDistance: 5
+  - kind: 3
+    enabled: 1
+    actionId: action_jump
+    attackType: 2
+    displayName: "\uC810\uD504"
+    animationClip: {fileID: 7400000, guid: 3d1c80acdbba649f9a537629ff97f589, type: 2}
+    soundAsset: {fileID: 0}
+    attackEffect:
+      enabled: 1
+      prefab: {fileID: 0}
+      localPosition: {x: 0, y: 1.05, z: 1.15}
+      localEuler: {x: -90, y: 0, z: 0}
+      localScale: {x: 1, y: 1, z: 1}
+      lifetimeSeconds: 0.85
+      parentToAttacker: 0
+    range: 2.6
+    damageMultiplier: 1.1
+    staminaCost: 2
+    cooldownSeconds: 0.9
+    areaRadius: 0
+    verticalBonusMultiplier: 1
+    criticalDamageMultiplier: 1
+    travelDistance: 4
+    chargeDistance: 3.5
+    jumpHeight: 4
+    landingDistance: 2
+    dashDistance: 5
+  - kind: 4
+    enabled: 1
+    actionId: action_dash
+    attackType: 3
+    displayName: "\uB300\uC26C"
+    animationClip: {fileID: 0}
+    soundAsset: {fileID: 0}
+    attackEffect:
+      enabled: 1
+      prefab: {fileID: 0}
+      localPosition: {x: 0, y: 1.05, z: 1.15}
+      localEuler: {x: -90, y: 0, z: 0}
+      localScale: {x: 1, y: 1, z: 1}
+      lifetimeSeconds: 0.85
+      parentToAttacker: 0
+    range: 2.2
+    damageMultiplier: 1
+    staminaCost: 2
+    cooldownSeconds: 0.7
+    areaRadius: 0
+    verticalBonusMultiplier: 1
+    criticalDamageMultiplier: 1
+    travelDistance: 5
+    chargeDistance: 3.5
+    jumpHeight: 2
+    landingDistance: 4
+    dashDistance: 5
+  - kind: 5
+    enabled: 1
+    actionId: action_spin
+    attackType: 5
+    displayName: "\uD68C\uC804 \uBCA0\uAE30"
+    animationClip: {fileID: 7400000, guid: 234cf8e1ad7f343c8b4d79c9c6d7d9f0, type: 2}
+    soundAsset: {fileID: 0}
+    attackEffect:
+      enabled: 1
+      prefab: {fileID: 4959090082388467429, guid: a80683557c10f45808e83ab394cf7096, type: 3}
+      localPosition: {x: 0, y: 1.02, z: 0.2}
+      localEuler: {x: -90, y: 0, z: 0}
+      localScale: {x: 1.55, y: 1.55, z: 1.55}
+      lifetimeSeconds: 0.85
+      parentToAttacker: 0
+    range: 2.4
+    damageMultiplier: 0.8
+    staminaCost: 4
+    cooldownSeconds: 0.7
+    areaRadius: 10
+    verticalBonusMultiplier: 1
+    criticalDamageMultiplier: 1
+    travelDistance: 0
+    chargeDistance: 3.5
+    jumpHeight: 2
+    landingDistance: 4
+    dashDistance: 5
+  skills:
+  - skillId: skill_form_clone
+    displayName: "\uBD84\uC2E0"
+    enabledByDefault: 1
+    skillCategory: 1
+    attackType: 0
+    animationClip: {fileID: 0}
+    soundAsset: {fileID: 0}
+    attackEffect:
+      enabled: 1
+      prefab: {fileID: 0}
+      localPosition: {x: 0, y: 1.05, z: 1.15}
+      localEuler: {x: -90, y: 0, z: 0}
+      localScale: {x: 1, y: 1, z: 1}
+      lifetimeSeconds: 0.85
+      parentToAttacker: 0
+    activationCondition: 
+    combinationEffectDescription: "\uBD84\uC2E0 2\uAC1C\uAC00 \uB3D9\uC2DC\uC5D0
+      \uACF5\uACA9\uD569\uB2C8\uB2E4."
+    applicableActions: 127
+    bonusDamageMultiplier: 1
+    bonusRange: 0
+    bonusCriticalDamageMultiplier: 0
+    jumpHeight: 0
+    landingDistance: 0
+    dashDistance: 0
+  - skillId: skill_form_heavy
+    displayName: "\uAC15\uD0C0"
+    enabledByDefault: 1
+    skillCategory: 1
+    attackType: 1
+    animationClip: {fileID: 0}
+    soundAsset: {fileID: 0}
+    attackEffect:
+      enabled: 1
+      prefab: {fileID: 0}
+      localPosition: {x: 0, y: 1.05, z: 1.15}
+      localEuler: {x: -90, y: 0, z: 0}
+      localScale: {x: 1, y: 1, z: 1}
+      lifetimeSeconds: 0.85
+      parentToAttacker: 0
+    activationCondition: 
+    combinationEffectDescription: "\uCC28\uC9C0 \uD6C4 \uAC15\uD558\uAC8C \uC801\uC911\uD558\uBA70
+      \uB109\uBC31\uC744 \uC720\uBC1C\uD569\uB2C8\uB2E4."
+    applicableActions: 127
+    bonusDamageMultiplier: 3
+    bonusRange: 2.5
+    bonusCriticalDamageMultiplier: 0
+    jumpHeight: 0
+    landingDistance: 0
+    dashDistance: 0
+  - skillId: skill_form_expand
+    displayName: "\uD655\uC7A5"
+    enabledByDefault: 1
+    skillCategory: 1
+    attackType: 0
+    animationClip: {fileID: 0}
+    soundAsset: {fileID: 0}
+    attackEffect:
+      enabled: 1
+      prefab: {fileID: 0}
+      localPosition: {x: 0, y: 1.05, z: 1.15}
+      localEuler: {x: -90, y: 0, z: 0}
+      localScale: {x: 1, y: 1, z: 1}
+      lifetimeSeconds: 0.85
+      parentToAttacker: 0
+    activationCondition: 
+    combinationEffectDescription: "\uAE30\uBCF8 \uACF5\uACA9 \uBC94\uC704\uB97C \uD655\uC7A5\uD569\uB2C8\uB2E4."
+    applicableActions: 127
+    bonusDamageMultiplier: 1
+    bonusRange: 2
+    bonusCriticalDamageMultiplier: 0
+    jumpHeight: 0
+    landingDistance: 0
+    dashDistance: 0
+  - skillId: skill_form_pierce
+    displayName: "\uAD00\uD1B5"
+    enabledByDefault: 1
+    skillCategory: 1
+    attackType: 5
+    animationClip: {fileID: 0}
+    soundAsset: {fileID: 0}
+    attackEffect:
+      enabled: 1
+      prefab: {fileID: 0}
+      localPosition: {x: 0, y: 1.05, z: 1.15}
+      localEuler: {x: -90, y: 0, z: 0}
+      localScale: {x: 1, y: 1, z: 1}
+      lifetimeSeconds: 0.85
+      parentToAttacker: 0
+    activationCondition: 
+    combinationEffectDescription: "\uC801\uC744 \uAD00\uD1B5\uD558\uBA70 \uC55E\uC73C\uB85C
+      \uD30C\uACE0\uB4ED\uB2C8\uB2E4."
+    applicableActions: 127
+    bonusDamageMultiplier: 1.15
+    bonusRange: 1
+    bonusCriticalDamageMultiplier: 0
+    jumpHeight: 0
+    landingDistance: 0
+    dashDistance: 4.5
+  - skillId: skill_bonus_lightning
+    displayName: "\uBC88\uAC1C"
+    enabledByDefault: 1
+    skillCategory: 2
+    attackType: 0
+    animationClip: {fileID: 0}
+    soundAsset: {fileID: 0}
+    attackEffect:
+      enabled: 1
+      prefab: {fileID: 0}
+      localPosition: {x: 0, y: 1.05, z: 1.15}
+      localEuler: {x: -90, y: 0, z: 0}
+      localScale: {x: 1, y: 1, z: 1}
+      lifetimeSeconds: 0.85
+      parentToAttacker: 0
+    activationCondition: 
+    combinationEffectDescription: "\uD0C0\uACA9 \uC21C\uAC04 \uC8FC\uBCC0 \uC801\uC5D0\uAC8C
+      \uC989\uBC1C \uBC94\uC704 \uD53C\uD574\uB97C \uCD94\uAC00\uD569\uB2C8\uB2E4."
+    applicableActions: 127
+    bonusDamageMultiplier: 1.2
+    bonusRange: 0
+    bonusCriticalDamageMultiplier: 0.25
+    jumpHeight: 0
+    landingDistance: 0
+    dashDistance: 0
+  - skillId: skill_bonus_bleed
+    displayName: "\uCD9C\uD608"
+    enabledByDefault: 1
+    skillCategory: 2
+    attackType: 0
+    animationClip: {fileID: 0}
+    soundAsset: {fileID: 0}
+    attackEffect:
+      enabled: 1
+      prefab: {fileID: 0}
+      localPosition: {x: 0, y: 1.05, z: 1.15}
+      localEuler: {x: -90, y: 0, z: 0}
+      localScale: {x: 1, y: 1, z: 1}
+      lifetimeSeconds: 0.85
+      parentToAttacker: 0
+    activationCondition: 
+    combinationEffectDescription: "\uD53C\uACA9 \uC801\uC5D0\uAC8C \uCD9C\uD608 \uC911\uCCA9\uC744
+      \uBD80\uC5EC\uD569\uB2C8\uB2E4."
+    applicableActions: 127
+    bonusDamageMultiplier: 1.1
+    bonusRange: 0
+    bonusCriticalDamageMultiplier: 0.15
+    jumpHeight: 0
+    landingDistance: 0
+    dashDistance: 0
+  - skillId: skill_bonus_tenacity
+    displayName: "\uAC15\uC778\uD568"
+    enabledByDefault: 1
+    skillCategory: 2
+    attackType: 0
+    animationClip: {fileID: 0}
+    soundAsset: {fileID: 0}
+    attackEffect:
+      enabled: 1
+      prefab: {fileID: 0}
+      localPosition: {x: 0, y: 1.05, z: 1.15}
+      localEuler: {x: -90, y: 0, z: 0}
+      localScale: {x: 1, y: 1, z: 1}
+      lifetimeSeconds: 0.85
+      parentToAttacker: 0
+    activationCondition: 
+    combinationEffectDescription: "\uBC29\uC5B4\uB825 \uBB34\uC2DC \uACE0\uC815 \uD53C\uD574\uB97C
+      \uCD94\uAC00\uD569\uB2C8\uB2E4."
+    applicableActions: 127
+    bonusDamageMultiplier: 1.3
+    bonusRange: 0
+    bonusCriticalDamageMultiplier: 0.5
+    jumpHeight: 0
+    landingDistance: 0
+    dashDistance: 0
+  - skillId: skill_bonus_blaze
+    displayName: "\uC5C5\uD654"
+    enabledByDefault: 1
+    skillCategory: 2
+    attackType: 0
+    animationClip: {fileID: 0}
+    soundAsset: {fileID: 0}
+    attackEffect:
+      enabled: 1
+      prefab: {fileID: 0}
+      localPosition: {x: 0, y: 1.05, z: 1.15}
+      localEuler: {x: -90, y: 0, z: 0}
+      localScale: {x: 1, y: 1, z: 1}
+      lifetimeSeconds: 0.85
+      parentToAttacker: 0
+    activationCondition: 
+    combinationEffectDescription: "\uD0C0\uACA9 \uC9C0\uC810\uC5D0 \uBD88\uAF43 \uC7A5\uD310\uC744
+      \uB0A8\uAE41\uB2C8\uB2E4."
+    applicableActions: 127
+    bonusDamageMultiplier: 1.25
+    bonusRange: 0
+    bonusCriticalDamageMultiplier: 0.3
+    jumpHeight: 0
+    landingDistance: 0
+    dashDistance: 0
+  skillCombinations: []
+  staminaWalkCostPerSecond: 2
+  staminaRunCostPerSecond: 4
   levelProgressionConfig: {fileID: 11400000, guid: 91b3a8d90e1a41a4bb3083647796e7cc, type: 2}
   itemCatalog: {fileID: 11400000, guid: 4b8a335c36e34545b6e0caa2c1d05d21, type: 2}
   starterEquipment:
   - slot: 0
-    itemId: starter_yacha_weapon
+    itemId: 
+    itemKey: 
   - slot: 1
     itemId: 
+    itemKey: 
   - slot: 2
     itemId: 
+    itemKey: 
   - slot: 3
     itemId: 
+    itemKey: 
   - slot: 4
     itemId: 
+    itemKey: 
   - slot: 5
     itemId: 
+    itemKey: 
   - slot: 6
     itemId: 
+    itemKey: 

@@ -1,0 +1,151 @@
+code,category,ko_name,en_name
+SWD-01,sword,훈련용 목검,Training Wooden Sword
+SWD-02,sword,대나무 검,Bamboo Blade
+SWD-03,sword,흑요석 파편검,Obsidian Shard
+SWD-04,sword,녹슨 답,Rusted Dah
+SWD-05,sword,이 빠진 낫검,Chipped Sickle Sword
+SWD-06,sword,정글 마체테,Jungle Machete
+SWD-07,sword,어부의 생선칼,Fisherman's Knife
+SWD-08,sword,현무암 클리버,Basalt Cleaver
+SWD-09,sword,란쌍 보병검,Lan Xang Infantry Sword
+SWD-10,sword,코끼리 기병 대검,Elephant Rider's GS
+SWD-11,sword,왕실 호위검,Royal Guard Saber
+SWD-12,sword,강철 샴쉬르,Steel Shamshir
+SWD-13,sword,처형인의 참수도,Executioner's Decapitator
+SWD-14,sword,톱날 답,Sawtooth Dah
+SWD-15,sword,승려의 지팡이칼,Monk's Cane Sword
+SWD-16,sword,용병의 양손검,Mercenary's Zweihander
+SWD-17,sword,청동 의식검,Bronze Ritual Sword
+SWD-18,sword,상아 단검,Ivory Dagger
+SWD-19,sword,나가 뼈검,Naga Bone Sword
+SWD-20,sword,비취(옥) 검,Jade Sword
+SWD-21,sword,뱀 혓바닥 단검,Serpent Tongue
+SWD-22,sword,운석철 검,Meteorite Iron Sword
+SWD-23,sword,부적 검,Talisman Blade
+SWD-24,sword,크리스,Kris
+SWD-25,sword,아수라의 뿔검,Asura's Horn Blade
+SWD-26,sword,연꽃잎 곡도,Lotus Petal Curve
+SWD-27,sword,뇌전의 금강저,Thunder Vajra
+SWD-28,sword,수정 파편검,Crystal Shard Sword
+SWD-29,sword,탑 파괴자,Stupa Breaker
+SWD-30,sword,공허의 형상,Shape of Void
+BOW-01,bow,대나무 숏보우,Bamboo Shortbow
+BOW-02,bow,사냥꾼의 목재 쇠뇌,Hunter's Wooden Crossbow
+BOW-03,bow,등나무 활,Rattan Bow
+BOW-04,bow,진흙 탄궁,Clay Pellet Bow
+BOW-05,bow,낡은 병사의 활,Old Soldier's Bow
+BOW-06,bow,강가마우지 활,Cormorant Bow
+BOW-07,bow,독개구리 쇠뇌,Poison Frog Crossbow
+BOW-08,bow,짐승 뼈 활,Beast Bone Bow
+BOW-09,bow,란쌍 장궁,Lan Xang Longbow
+BOW-10,bow,물소뿔 각궁,Buffalo Horn Composite
+BOW-11,bow,왕실 저격 쇠뇌,Royal Sniper Crossbow
+BOW-12,bow,코끼리 상아 활,Ivory Bow
+BOW-13,bow,강철 쇠뇌,Steel Arbalest
+BOW-14,bow,연발 쇠뇌,Repeating Crossbow
+BOW-15,bow,가시나무 활,Thornwood Bow
+BOW-16,bow,붉은 옻칠 활,Red Lacquer Bow
+BOW-17,bow,나가 비늘 활,Naga Scale Bow
+BOW-18,bow,비취(옥) 쇠뇌,Jade Crossbow
+BOW-19,bow,거미줄 활,Spider Silk Bow
+BOW-20,bow,유령 버드나무 활,Ghost Willow Bow
+BOW-21,bow,바람의 노래,Wind Song
+BOW-22,bow,타오르는 숯 활,Burning Charcoal Bow
+BOW-23,bow,황금 깃털 활,Golden Feather Bow
+BOW-24,bow,가루다의 발톱,Garuda's Talon
+BOW-25,bow,태양 관통자,Sun Piercer
+BOW-26,bow,달의 눈물,Moon Weeper
+BOW-27,bow,아수라의 척추,Asura's Spine
+BOW-28,bow,천 개의 손,Thousand Hands
+BOW-29,bow,공허의 현(String),Void String
+BOW-30,bow,윤회의 수레바퀴,Wheel of Samsara
+DAG-01,dagger,부러진 쇠칼,Broken Iron Knife
+DAG-02,dagger,흑요석 조각칼,Obsidian Shard Knife
+DAG-03,dagger,과일 깍는 칼,Fruit Paring Knife
+DAG-04,dagger,대나무 꼬챙이,Bamboo Spike
+DAG-05,dagger,쥐의 이빨,Rat's Tooth
+DAG-06,dagger,녹슨 정글 단검,Rusted Jungle Shiv
+DAG-07,dagger,돌조각 칼,Stone Flake Knife
+DAG-08,dagger,요리사의 식칼,Chef's Cleaver
+DAG-09,dagger,정찰병의 단검,Scout's Dagger
+DAG-10,dagger,구리 발톱 (카람빗),Copper Claw (Karambit)
+DAG-11,dagger,쌍날 비수,Double-Edged Dirk
+DAG-12,dagger,암살자의 독칼,Assassin's Poison Blade
+DAG-13,dagger,투척용 나이프,Throwing Knife
+DAG-14,dagger,톱니 단검,Serrated Dagger
+DAG-15,dagger,사슬 단검,Chain Dagger
+DAG-16,dagger,장식용 은장도,Ornamental Silver Knife
+DAG-17,dagger,밋 머 (퇴마칼),Mit Mor (Exorcism Knife)
+DAG-18,dagger,나가 송곳니,Naga Fang
+DAG-19,dagger,뼈 조각칼,Ritual Bone Knife
+DAG-20,dagger,비취(옥) 단검,Jade Dagger
+DAG-21,dagger,향 피우는 칼,Incense Blade
+DAG-22,dagger,붉은 실 단검,Red Thread Dagger
+DAG-23,dagger,그림자 가시,Shadow Spike
+DAG-24,dagger,황금 크리스,Golden Kris
+DAG-25,dagger,아수라의 손톱,Asura's Claw
+DAG-26,dagger,유령의 비명,Phantom Scream
+DAG-27,dagger,번개 조각,Thunderbolt Shard
+DAG-28,dagger,피의 계약,Blood Pact
+DAG-29,dagger,연꽃 봉오리,Lotus Bud
+DAG-30,dagger,공허의 송곳,Void Drill
+STF-01,staff,마른 나무 지팡이,Dried Wood Staff
+STF-02,staff,대나무 장대,Bamboo Pole
+STF-03,staff,수련승의 막대,Novice Monk's Rod
+STF-04,staff,짐꾼의 멜대,Porter's Carrying Pole
+STF-05,staff,철사(Iron) 지팡이,Iron-shod Staff
+STF-06,staff,횃불 막대,Torch Rod
+STF-07,staff,돌 장식 지팡이,Stone-topped Staff
+STF-08,staff,구부러진 뿌리,Twisted Root
+STF-09,staff,청동 석장,Bronze Khakkhara
+STF-10,staff,사원 수호자의 봉,Temple Guard's Baton
+STF-11,staff,은 장식 지팡이,Silver Inlay Staff
+STF-12,staff,뱀 가죽 로드,Snake Skin Rod
+STF-13,staff,향로 지팡이,Censer Staff
+STF-14,staff,퇴마사의 육척봉,Exorcist's Bo Staff
+STF-15,staff,해골 주술봉,Skull Hex Rod
+STF-16,staff,랜턴 스태프,Lantern Staff
+STF-17,staff,나가 비늘 지팡이,Naga Scale Staff
+STF-18,staff,비취(옥) 홀,Jade Scepter
+STF-19,staff,떠다니는 수정,Floating Crystal Staff
+STF-20,staff,불타는 숯 막대,Ember Rod
+STF-21,staff,바람의 종소리,Wind Chime Staff
+STF-22,staff,거미 백합 지팡이,Spider Lily Staff
+STF-23,staff,번개나무 가지,Lightning Branch
+STF-24,staff,인드라의 금강저,Indra's Vajra Staff
+STF-25,staff,브라흐마의 기둥,Brahma's Pillar
+STF-26,staff,아수라의 눈,Eye of Asura
+STF-27,staff,공허의 지팡이,Void Scepter
+STF-28,staff,윤회의 수레바퀴,Wheel of Dharma
+STF-29,staff,천상의 연꽃,Celestial Lotus
+STF-30,staff,용의 여의주,Dragon's Pearl
+HVY-01,heavy,돌 절구공이,Stone Pestle
+HVY-02,heavy,나무꾼의 도끼,Woodcutter's Axe
+HVY-03,heavy,타작용 도리깨,Grain Flail
+HVY-04,heavy,철거용 오함마,Sledgehammer
+HVY-05,heavy,녹슨 쇠지렛대(빠루),Rusted Crowbar
+HVY-06,heavy,벽돌 몽둥이,Brick Club
+HVY-07,heavy,고기 다짐육 망치,Meat Tenderizer
+HVY-08,heavy,채굴용 곡괭이,Mining Pickaxe
+HVY-09,heavy,강철 전투 도끼,Steel Battleaxe
+HVY-10,heavy,철퇴 (모닝스타),Morningstar
+HVY-11,heavy,쌍과 (멜론 망치),Melon Hammer
+HVY-12,heavy,월아산 (승려의 삽),Monk's Spade
+HVY-13,heavy,코끼리 몰이 낫(앙쿠스),Heavy Ankus
+HVY-14,heavy,쇠사슬 철퇴,Chain Mace
+HVY-15,heavy,청동 도끼,Bronze Great Axe
+HVY-16,heavy,가시 방망이 (낭아봉),Wolf Tooth Club
+HVY-17,heavy,비취(옥) 도끼,Jade Axe
+HVY-18,heavy,사원 종 망치,Temple Bell Hammer
+HVY-19,heavy,나가 꼬리 도리깨,Naga Tail Flail
+HVY-20,heavy,해골 분쇄자,Skull Crusher
+HVY-21,heavy,용암 돌덩이,Magma Rock Mace
+HVY-22,heavy,뇌전의 북 (동고),Thunder Drum
+HVY-23,heavy,얼음 결정 도끼,Frost Crystal Axe
+HVY-24,heavy,피 묻은 기요틴,Bloody Guillotine
+HVY-25,heavy,반고의 도끼,Pangu's Axe
+HVY-26,heavy,황금 탑(스투파),Golden Stupa
+HVY-27,heavy,아수라의 철구,Asura's Iron Ball
+HVY-28,heavy,대지 진동자,Earth Shaker
+HVY-29,heavy,역린의 도리깨,Dragon's Wrath Flail
+HVY-30,heavy,공허의 망치,Void Hammer

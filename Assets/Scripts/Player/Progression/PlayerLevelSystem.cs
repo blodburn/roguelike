@@ -278,6 +278,27 @@ namespace Player.Progression
             OnExperienceChanged?.Invoke(currentExperienceInLevel, RequiredExperienceForNextLevel);
         }
 
+        public void ApplyProgressSnapshot(int level, int experienceInLevel, int totalExperienceValue, int unspentPhysicalPoints, int unspentMasteryPointValue)
+        {
+            ClampFallbackValues();
+
+            currentLevel = Mathf.Clamp(level, ResolveStartingLevel(), ResolveMaxLevel());
+            totalExperience = Mathf.Max(0, totalExperienceValue);
+            unspentPhysicalStatPoints = Mathf.Max(0, unspentPhysicalPoints);
+            unspentMasteryPoints = Mathf.Max(0, unspentMasteryPointValue);
+            currentExperienceInLevel = Mathf.Max(0, experienceInLevel);
+
+            int required = GetRequiredExperienceForLevel(currentLevel);
+            if (required > 0 && required < int.MaxValue)
+                currentExperienceInLevel = Mathf.Min(currentExperienceInLevel, required - 1);
+            else
+                currentExperienceInLevel = 0;
+
+            OnLevelChanged?.Invoke(currentLevel);
+            OnExperienceChanged?.Invoke(currentExperienceInLevel, RequiredExperienceForNextLevel);
+            OnPointPoolChanged?.Invoke(unspentPhysicalStatPoints, unspentMasteryPoints);
+        }
+
         private void LevelUp()
         {
             int before = currentLevel;

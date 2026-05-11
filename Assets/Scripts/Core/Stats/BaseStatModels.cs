@@ -65,7 +65,7 @@ namespace Core.Stats
         public float masteryCooldownReductionPercent = 0f;   // 재사용시간 감소
         public float masteryMoveSpeedPercent = 0f;           // 이동속도
         public float masteryLuck = 0f;                       // 행운 포인트 (1pt=0.05%p)
-        public float masteryVitalityRegenPerSecond = 0f;     // 활력회복
+        public float masteryVitalityRegenPerSecond = 0f;     // 스태미너 회복/초
 
         public ElementStatSlot element = new ElementStatSlot();
 

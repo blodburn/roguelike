@@ -1,0 +1,206 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum SessionStatus {
+  ACTIVE
+  ENDED
+}
+
+enum ChannelStatus {
+  OPEN
+  IN_GAME
+  CLOSED
+}
+
+enum MembershipStatus {
+  CONNECTED
+  DISCONNECTED
+  LEFT
+}
+
+enum ItemAuditEventType {
+  PICKUP
+  SHOP_SALE
+  DESTROY
+  DROP
+  TRANSFER_IN
+  TRANSFER_OUT
+  TRADE_IN
+  TRADE_OUT
+  EQUIP
+  UNEQUIP
+  REWARD
+  RESTORE
+  ADMIN_SYNC
+}
+
+enum CurrencyFlowDirection {
+  CREDIT
+  DEBIT
+}
+
+enum CurrencyEventType {
+  MONSTER_DROP
+  BOSS_DROP
+  SHOP_SALE
+  QUEST_REWARD
+  PLAYER_TRANSFER_IN
+  PLAYER_TRANSFER_OUT
+  PURCHASE
+  DESTROY_PENALTY
+  CLIENT_STATE_SYNC
+  ADJUSTMENT
+  RESTORE
+}
+
+model User {
+  id             String              @id @default(cuid())
+  deviceId       String?             @unique
+  displayName    String
+  level          Int                 @default(1)
+  experience     Int                 @default(0)
+  gold           Int                 @default(0)
+  lastStageId    String?
+  lastStageCellX Int?
+  lastStageCellZ Int?
+  inventory      Json?
+  equipment      Json?
+  metadata       Json?
+  lastLoginAt    DateTime?
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  sessions       GameSession[]
+  memberships    ChannelMembership[]
+  itemAuditEvents ItemAuditEvent[]
+  currencyLedgerEntries CurrencyLedgerEntry[]
+  currencyBalanceLots CurrencyBalanceLot[]
+}
+
+model GameSession {
+  id            String        @id @default(cuid())
+  userId        String
+  channelId     String?
+  clientVersion String?
+  status        SessionStatus @default(ACTIVE)
+  startedAt     DateTime      @default(now())
+  endedAt       DateTime?
+  metadata      Json?
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  channel       Channel?      @relation(fields: [channelId], references: [id], onDelete: SetNull)
+
+  @@index([userId, status])
+  @@index([channelId, status])
+}
+
+model Channel {
+  id           String              @id @default(cuid())
+  code         String              @unique
+  name         String
+  status       ChannelStatus       @default(OPEN)
+  maxPlayers   Int
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+  participants ChannelMembership[]
+  sessions     GameSession[]
+}
+
+model ChannelMembership {
+  id         String           @id @default(cuid())
+  channelId  String
+  userId     String
+  socketId   String?
+  isHost     Boolean          @default(false)
+  readyState Boolean          @default(false)
+  status     MembershipStatus @default(DISCONNECTED)
+  joinedAt   DateTime         @default(now())
+  leftAt     DateTime?
+  channel    Channel          @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  user       User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([channelId, userId])
+  @@index([channelId, status])
+  @@index([socketId])
+}
+
+model ItemAuditEvent {
+  id             String             @id @default(cuid())
+  userId         String
+  itemInstanceId String
+  templateId     String
+  quantity       Int                @default(1)
+  eventType      ItemAuditEventType
+  sourceState    String?
+  targetState    String?
+  sourceLabel    String?
+  actorUserId    String?
+  otherUserId    String?
+  requestId      String?
+  metadata       Json?
+  createdAt      DateTime           @default(now())
+  user           User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([itemInstanceId, createdAt])
+  @@index([eventType, createdAt])
+}
+
+model CurrencyLedgerEntry {
+  id             String                @id @default(cuid())
+  userId         String
+  direction      CurrencyFlowDirection
+  eventType      CurrencyEventType
+  amount         Int
+  balanceAfter   Int
+  sourceLabel    String?
+  actorUserId    String?
+  otherUserId    String?
+  requestId      String?
+  metadata       Json?
+  createdAt      DateTime              @default(now())
+  user           User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdLots    CurrencyBalanceLot[]  @relation("CreatedLots")
+  consumedLots   CurrencyLotAllocation[] @relation("ConsumedEntry")
+
+  @@index([userId, createdAt])
+  @@index([eventType, createdAt])
+}
+
+model CurrencyBalanceLot {
+  id              String                 @id @default(cuid())
+  userId          String
+  createdByEntryId String
+  sourceEventType CurrencyEventType
+  sourceLabel     String?
+  actorUserId     String?
+  otherUserId     String?
+  amountCreated   Int
+  amountRemaining Int
+  metadata        Json?
+  createdAt       DateTime               @default(now())
+  updatedAt       DateTime               @updatedAt
+  user            User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdByEntry  CurrencyLedgerEntry    @relation("CreatedLots", fields: [createdByEntryId], references: [id], onDelete: Cascade)
+  allocations     CurrencyLotAllocation[]
+
+  @@index([userId, createdAt])
+  @@index([userId, amountRemaining])
+}
+
+model CurrencyLotAllocation {
+  id                String              @id @default(cuid())
+  lotId             String
+  consumedByEntryId String
+  amount            Int
+  createdAt         DateTime            @default(now())
+  lot               CurrencyBalanceLot  @relation(fields: [lotId], references: [id], onDelete: Cascade)
+  consumedByEntry   CurrencyLedgerEntry @relation("ConsumedEntry", fields: [consumedByEntryId], references: [id], onDelete: Cascade)
+
+  @@index([lotId, createdAt])
+  @@index([consumedByEntryId, createdAt])
+}

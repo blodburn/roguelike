@@ -1,8 +1,11 @@
 using System;
 using System.Collections.Generic;
 using Enemy;
+using Items;
 using Managers;
+using Player;
 using UnityEngine;
+using UnityEngine.AI;
 
 namespace World
 {
@@ -12,6 +15,7 @@ namespace World
         [Header("Stage Data")]
         [SerializeField] private StageDefinition stageDefinition;
         [SerializeField] private StageCatalog stageCatalog;
+        private StageSingleChunkTerrainGenerator _terrainGenerator;
 
         [Header("References")]
         [SerializeField] private Transform player;
@@ -45,6 +49,19 @@ namespace World
         [SerializeField] private int seed = 1337;
         private int? _seedOverride;
 
+        [Header("Surface Relief")]
+        [SerializeField] private bool useSurfaceRelief = true;
+        [SerializeField, Range(0f, 0.25f)] private float surfaceReliefAmplitude = 0.08f;
+        [SerializeField, Min(0.05f)] private float surfaceReliefNoiseScale = 0.6f;
+
+        [Header("NavMesh")]
+        [SerializeField] private bool bakeNavMeshOnGenerate = true;
+        [SerializeField, Range(0.05f, 1f)] private float navMeshAgentRadius = 0.35f;
+        [SerializeField, Range(0.5f, 4f)] private float navMeshAgentHeight = 2f;
+        [SerializeField, Range(0f, 60f)] private float navMeshMaxSlope = 45f;
+        [SerializeField, Range(0f, 1f)] private float navMeshStepHeight = 0.4f;
+        [SerializeField, Min(0f)] private float navMeshRebuildDelay = 0.05f;
+
         [Header("Adaptive Rules")]
         [SerializeField] private bool lockTerrainPerRun = true;
         [SerializeField, Range(0f, 0.95f)] private float baseWallChance = 0.24f;
@@ -71,12 +88,20 @@ namespace World
         [SerializeField] private float currentAverageSpeed;
         [SerializeField, Range(0f, 1f)] private float currentEnemyPressure;
 
+        private const int GeneratedFloorChunkSizeCells = 16;
+        private const int GeneratedFloorMeshSubdivisions = 6;
+        private const float FloorTextureRepeatTiles = 4f;
+
         private readonly Dictionary<Vector2Int, GameObject> _tiles = new Dictionary<Vector2Int, GameObject>();
         private readonly Dictionary<Vector2Int, StageTileMode> _cellOverrides = new Dictionary<Vector2Int, StageTileMode>();
         private readonly Dictionary<Vector2Int, string> _cellTileIds = new Dictionary<Vector2Int, string>();
         private readonly Dictionary<Vector2Int, float> _heightOverrides = new Dictionary<Vector2Int, float>();
         private readonly Dictionary<Vector2Int, string> _sideEntranceTargets = new Dictionary<Vector2Int, string>();
         private readonly HashSet<Vector2Int> _routeFloorCells = new HashSet<Vector2Int>();
+        private readonly HashSet<Vector2Int> _mainRouteTileCells = new HashSet<Vector2Int>();
+        private readonly HashSet<Vector2Int> _miniMapBlockedCells = new HashSet<Vector2Int>();
+        private readonly HashSet<Vector2Int> _blockedTileCells = new HashSet<Vector2Int>();
+        private readonly HashSet<Vector2Int> _blockingPlacementCells = new HashSet<Vector2Int>();
         private readonly Queue<SpeedSample> _speedSamples = new Queue<SpeedSample>();
         private readonly List<Vector2Int> _mainPath = new List<Vector2Int>();
         private readonly List<Vector2Int> _savePointCells = new List<Vector2Int>();
@@ -84,6 +109,7 @@ namespace World
         private readonly List<RespawnPointRuntimeData> _respawnPoints = new List<RespawnPointRuntimeData>();
         private readonly List<PreplacedEnemyRuntimeData> _preplacedEnemySpawns = new List<PreplacedEnemyRuntimeData>();
         private readonly List<ItemChestRuntimeData> _itemChests = new List<ItemChestRuntimeData>();
+        private readonly List<ItemPickupRuntimeData> _itemPickups = new List<ItemPickupRuntimeData>();
         private readonly List<StageObjectPoint> _placedObjectPoints = new List<StageObjectPoint>();
         private readonly List<StageBuildingPlacement> _buildingPlacements = new List<StageBuildingPlacement>();
         private readonly List<GameObject> _markers = new List<GameObject>();
@@ -100,6 +126,7 @@ namespace World
         private Vector2Int _terrainSafeCenterCellForRun;
         private RectInt _stageMapBounds;
         private bool _hasStageMapBounds;
+        private bool _usesAuthoredFixedLayout;
         private Vector2Int _stageEntranceCell;
         private Vector2Int _stageExitCell;
         private Transform _markerRoot;
@@ -107,7 +134,15 @@ namespace World
         private int _lastStageConfigHash;
         private float _nextStageConfigCheckTime;
         private bool _keepSessionSeedForSeedZeroStage;
+        private string _sessionSeedStageId = string.Empty;
         private float _cachedSlowReliefForRun;
+        private readonly Dictionary<Vector2Int, GameObject> _generatedFloorChunkObjects = new Dictionary<Vector2Int, GameObject>();
+        private Transform _generatedFloorChunkRoot;
+        private NavMeshData _navMeshData;
+        private NavMeshDataInstance _navMeshInstance;
+        private bool _navMeshDirty;
+        private float _scheduledNavMeshRebuildTime;
+        private AsyncOperation _navMeshAsyncOp;
 
         private static readonly Vector2Int[] CardinalDirections =
         {
@@ -144,6 +179,53 @@ namespace World
         {
             public Vector2Int cell;
             public string chestId;
+        }
+
+        private struct ItemPickupRuntimeData
+        {
+            public Vector2Int cell;
+            public string pickupId;
+            public string itemId;
+            public int quantity;
+            public string displayName;
+            public bool persistPickupState;
+        }
+
+        private struct VertexKey : IEquatable<VertexKey>
+        {
+            private const float Precision = 10000f;
+
+            private readonly int _x;
+            private readonly int _y;
+            private readonly int _z;
+
+            public VertexKey(Vector3 position)
+            {
+                _x = Mathf.RoundToInt(position.x * Precision);
+                _y = Mathf.RoundToInt(position.y * Precision);
+                _z = Mathf.RoundToInt(position.z * Precision);
+            }
+
+            public bool Equals(VertexKey other)
+            {
+                return _x == other._x && _y == other._y && _z == other._z;
+            }
+
+            public override bool Equals(object obj)
+            {
+                return obj is VertexKey other && Equals(other);
+            }
+
+            public override int GetHashCode()
+            {
+                unchecked
+                {
+                    int hash = _x;
+                    hash = (hash * 397) ^ _y;
+                    hash = (hash * 397) ^ _z;
+                    return hash;
+                }
+            }
         }
 
         public StageDefinition CurrentStage => stageDefinition;
@@ -184,8 +266,16 @@ namespace World
 
             EnsureTilesAroundCenter();
             TrimFarTiles();
+            RefreshGeneratedFloorChunks();
             RebuildSpecialMarkers();
             ApplyRespawnPointsToEnemySpawner();
+            RequestNavMeshRebuild(true);
+            TryProcessPendingNavMeshRebuild();
+        }
+
+        private void OnDestroy()
+        {
+            ClearNavMeshData();
         }
 
         private void Update()
@@ -199,10 +289,14 @@ namespace World
                 _lastPlayerPosition = player.position;
                 _centerCell = WorldToCell(player.position);
                 _isReady = true;
-                EnsureTilesAroundCenter();
-                TrimFarTiles();
+                bool tilesChanged = EnsureTilesAroundCenter();
+                tilesChanged |= TrimFarTiles();
+                if (tilesChanged)
+                    RefreshGeneratedFloorChunks();
                 RebuildSpecialMarkers();
                 ApplyRespawnPointsToEnemySpawner();
+                if (tilesChanged)
+                    RequestNavMeshRebuild(true);
             }
 
             TryRebuildWhenStageConfigChanged();
@@ -221,13 +315,24 @@ namespace World
             }
 
             Vector2Int newCenter = WorldToCell(player.position);
-            if (newCenter == _centerCell)
-                return;
+            if (newCenter != _centerCell)
+            {
+                _centerCell = newCenter;
 
-            _centerCell = newCenter;
-            EnsureTilesAroundCenter();
-            TrimFarTiles();
-            SyncSpawnedObjectsAroundCenter();
+                // 단일 메시 지형: 타일/오브젝트 스트리밍 불필요 — 초기 생성 시 이미 전부 활성화
+                if (stageDefinition != null && stageDefinition.UseSingleChunkTerrain)
+                    return;
+
+                bool tilesChanged = EnsureTilesAroundCenter();
+                tilesChanged |= TrimFarTiles();
+                if (tilesChanged)
+                    RefreshGeneratedFloorChunks();
+                SyncSpawnedObjectsAroundCenter();
+                if (tilesChanged)
+                    RequestNavMeshRebuild();
+            }
+
+            TryProcessPendingNavMeshRebuild();
         }
 
         public bool TryGetEntranceWorldPosition(out Vector3 worldPosition)
@@ -243,9 +348,43 @@ namespace World
             return false;
         }
 
+        public bool TryGetEntranceCell(out Vector2Int cell)
+        {
+            if (_hasRouteData)
+            {
+                cell = _stageEntranceCell;
+                return true;
+            }
+
+            cell = default;
+            return false;
+        }
+
+        public bool TryGetExitCell(out Vector2Int cell)
+        {
+            if (_hasRouteData)
+            {
+                cell = _stageExitCell;
+                return true;
+            }
+
+            cell = default;
+            return false;
+        }
+
         public bool IsRoadCell(Vector2Int cell)
         {
             return !ShouldPlaceWall(cell);
+        }
+
+        public bool IsMiniMapRoadCell(Vector2Int cell)
+        {
+            if (_hasStageMapBounds && !ContainsCell(_stageMapBounds, cell))
+                return false;
+            if (_miniMapBlockedCells.Contains(cell))
+                return false;
+
+            return !_blockedTileCells.Contains(cell);
         }
 
         public bool IsWallCell(Vector2Int cell)
@@ -256,6 +395,65 @@ namespace World
         public bool IsWalkableWorldPosition(Vector3 worldPosition)
         {
             return IsRoadCell(WorldToCell(worldPosition));
+        }
+
+        public bool TryGetWalkableSurfacePosition(Vector3 worldPosition, out Vector3 surfacePosition)
+        {
+            return TryGetWalkableSurfacePosition(worldPosition, 0f, out surfacePosition);
+        }
+
+        public bool TryGetWalkableSurfacePosition(Vector3 worldPosition, float sampleRadius, out Vector3 surfacePosition)
+        {
+            return TryGetSurfacePositionInternal(worldPosition, sampleRadius, includeSurfaceRelief: true, out surfacePosition);
+        }
+
+        public bool TryGetGameplaySurfacePosition(Vector3 worldPosition, out Vector3 surfacePosition)
+        {
+            return TryGetGameplaySurfacePosition(worldPosition, 0f, out surfacePosition);
+        }
+
+        public bool TryGetGameplaySurfacePosition(Vector2Int cell, out Vector3 surfacePosition)
+        {
+            Vector3 cellWorld = CellToWorld(cell);
+            cellWorld.y = GetCellTopY(cell);
+            return TryGetGameplaySurfacePosition(cellWorld, out surfacePosition);
+        }
+
+        public bool TryGetGameplaySurfacePosition(Vector3 worldPosition, float sampleRadius, out Vector3 surfacePosition)
+        {
+            return TryGetSurfacePositionInternal(worldPosition, sampleRadius, includeSurfaceRelief: false, out surfacePosition);
+        }
+
+        private bool TryGetSurfacePositionInternal(Vector3 worldPosition, float sampleRadius, bool includeSurfaceRelief, out Vector3 surfacePosition)
+        {
+            surfacePosition = worldPosition;
+
+            Vector2Int cell = WorldToCell(worldPosition);
+            if (!IsRoadCell(cell))
+                return false;
+
+            // 단일 메시 지형: 타일 없이 terrain generator에서 직접 높이 샘플링
+            if (stageDefinition != null && stageDefinition.UseSingleChunkTerrain)
+            {
+                if (_terrainGenerator == null)
+                    return false;
+                if (includeSurfaceRelief)
+                {
+                    surfacePosition.y = sampleRadius > 0.0001f
+                        ? _terrainGenerator.GetSurfaceHeight(worldPosition.x, worldPosition.z, sampleRadius)
+                        : _terrainGenerator.GetSurfaceHeight(worldPosition.x, worldPosition.z);
+                }
+                else
+                {
+                    surfacePosition.y = sampleRadius > 0.0001f
+                        ? _terrainGenerator.GetGameplaySurfaceHeight(worldPosition.x, worldPosition.z, sampleRadius)
+                        : _terrainGenerator.GetGameplaySurfaceHeight(worldPosition.x, worldPosition.z);
+                }
+                return true;
+            }
+
+            surfacePosition.y = GetWalkableSurfaceY(cell, worldPosition, sampleRadius, includeSurfaceRelief);
+            return true;
         }
 
         public Vector2Int GetCellFromWorldPosition(Vector3 worldPosition)
@@ -270,6 +468,8 @@ namespace World
             _keepSessionSeedForSeedZeroStage = nextStage != null && nextStage.Seed == 0 && seedOverride.HasValue;
             ApplyStageDefinitionSettings();
             BuildStageRouteData();
+            if (nextStage != null && nextStage.UseSingleChunkTerrain)
+                EnsureTerrainGenerator(nextStage);
             _lastStageConfigHash = ComputeRuntimeConfigHash();
             _nextStageConfigCheckTime = 0f;
             _seedOverride = null; // prevent accidental reuse
@@ -313,10 +513,31 @@ namespace World
                 return;
 
             _centerCell = WorldToCell(player.position);
-            EnsureTilesAroundCenter();
-            TrimFarTiles();
+            bool tilesChanged = EnsureTilesAroundCenter();
+            tilesChanged |= TrimFarTiles();
+            if (tilesChanged)
+                RefreshGeneratedFloorChunks();
             RebuildSpecialMarkers();
             ApplyRespawnPointsToEnemySpawner();
+            if (tilesChanged)
+                RequestNavMeshRebuild();
+        }
+
+        private void EnsureTerrainGenerator(StageDefinition def)
+        {
+            if (_terrainGenerator == null)
+            {
+                GameObject go = new GameObject("SingleChunkTerrain");
+                go.transform.SetParent(transform);
+                go.transform.localPosition = Vector3.zero;
+                _terrainGenerator = go.AddComponent<StageSingleChunkTerrainGenerator>();
+            }
+
+            Material mat = floorMaterialA != null ? floorMaterialA : floorMaterialB;
+            _terrainGenerator.Generate(def, _heightOverrides, _blockedTileCells, mat);
+            RequestNavMeshRebuild(immediate: true);
+            // 단일 메시 지형은 타일 스트리밍 없이 맵 전체가 즉시 활성화되므로 오브젝트도 전부 스폰
+            RebuildPlacedObjects();
         }
 
         [ContextMenu("Clear Generated Tiles")]
@@ -334,6 +555,8 @@ namespace World
             }
 
             _tiles.Clear();
+            ClearGeneratedFloorChunks();
+            RequestNavMeshRebuild();
         }
 
         private void ApplyStageDefinitionSettings()
@@ -348,15 +571,27 @@ namespace World
             if (_seedOverride.HasValue)
             {
                 seed = _seedOverride.Value;
+                _sessionSeedStageId = stageDefinition.StageId;
             }
             else if (stageDefinition.Seed != 0)
             {
                 seed = stageDefinition.Seed;
                 _keepSessionSeedForSeedZeroStage = false;
+                _sessionSeedStageId = string.Empty;
             }
-            else if (!_keepSessionSeedForSeedZeroStage || seed == 0)
+            else
             {
-                seed = 0;
+                string stageKey = string.IsNullOrWhiteSpace(stageDefinition.StageId)
+                    ? stageDefinition.name
+                    : stageDefinition.StageId.Trim();
+                if (!_keepSessionSeedForSeedZeroStage ||
+                    seed == 0 ||
+                    !string.Equals(_sessionSeedStageId, stageKey, StringComparison.OrdinalIgnoreCase))
+                {
+                    seed = BuildSessionSeed(stageKey);
+                    _keepSessionSeedForSeedZeroStage = true;
+                    _sessionSeedStageId = stageKey;
+                }
             }
 
             activeRadius = stageDefinition.ActiveRadius;
@@ -366,6 +601,20 @@ namespace World
             floorThickness = stageDefinition.FloorThickness;
             wallHeight = stageDefinition.WallHeight;
             playerSafeRadiusCells = stageDefinition.PlayerSafeRadiusCells;
+            useSurfaceRelief = stageDefinition.UseSurfaceRelief;
+            surfaceReliefAmplitude = stageDefinition.SurfaceReliefAmplitude;
+            surfaceReliefNoiseScale = stageDefinition.SurfaceReliefNoiseScale;
+            bakeNavMeshOnGenerate = stageDefinition.BakeNavMesh;
+            navMeshAgentRadius = stageDefinition.NavMeshAgentRadius;
+            navMeshAgentHeight = stageDefinition.NavMeshAgentHeight;
+            navMeshMaxSlope = stageDefinition.NavMeshMaxSlope;
+            navMeshStepHeight = stageDefinition.NavMeshStepHeight;
+            if (!bakeNavMeshOnGenerate)
+            {
+                _navMeshDirty = false;
+                _scheduledNavMeshRebuildTime = 0f;
+                ClearNavMeshData();
+            }
             if (stageDefinition.TilePaletteCatalog != null)
                 tilePaletteCatalog = stageDefinition.TilePaletteCatalog;
             if (stageDefinition.ObjectPrefabCatalog != null)
@@ -425,6 +674,10 @@ namespace World
         private void BuildStageRouteData()
         {
             _routeFloorCells.Clear();
+            _mainRouteTileCells.Clear();
+            _miniMapBlockedCells.Clear();
+            _blockedTileCells.Clear();
+            _blockingPlacementCells.Clear();
             _mainPath.Clear();
             _savePointCells.Clear();
             _sideEntranceCells.Clear();
@@ -432,10 +685,12 @@ namespace World
             _respawnPoints.Clear();
             _preplacedEnemySpawns.Clear();
             _itemChests.Clear();
+            _itemPickups.Clear();
             _placedObjectPoints.Clear();
             _buildingPlacements.Clear();
             _hasRouteData = false;
             _hasStageMapBounds = false;
+            _usesAuthoredFixedLayout = false;
             _stageMapBounds = default;
 
             if (stageDefinition == null)
@@ -447,15 +702,22 @@ namespace World
             _hasStageMapBounds = true;
             _stageEntranceCell = stageDefinition.EntranceCell;
             _stageExitCell = stageDefinition.ExitCell;
-
+            bool hasExplicitEntryPoint = false;
+            bool hasExplicitExitPoint = false;
             IReadOnlyList<StageObjectPoint> configuredObjectPoints = stageDefinition.ObjectPoints;
             for (int i = 0; i < configuredObjectPoints.Count; i++)
             {
                 StageObjectPoint point = configuredObjectPoints[i];
                 if (point.type == StageObjectPointType.Entry)
+                {
                     _stageEntranceCell = point.cell;
+                    hasExplicitEntryPoint = true;
+                }
                 else if (point.type == StageObjectPointType.Out)
+                {
                     _stageExitCell = point.cell;
+                    hasExplicitExitPoint = true;
+                }
             }
 
             _stageEntranceCell = ClampCellToBounds(_stageEntranceCell, mapBounds);
@@ -466,31 +728,110 @@ namespace World
                 _stageExitCell = ClampCellToBounds(shifted, mapBounds);
             }
 
-            System.Random rng = new System.Random(seed);
+            ResolveProceduralRouteSeedCells(mapBounds, hasExplicitEntryPoint, hasExplicitExitPoint);
+
+            // 경로 시드: 고정 시드를 10으로 나눈 나머지 → 최대 10종 변형으로 고정
+            // (seed==0이면 런타임 랜덤 시드에서 route variant도 파생)
+            int routeVariant = seed == 0 ? 0 : (Mathf.Abs(seed) % 10);
+            int routeSeed = seed == 0 ? seed : (seed - (seed % 10) + routeVariant);
+            System.Random routeRng = new System.Random(routeSeed);
+
+            // 마을은 자동 장식/상자 위치도 스테이지 단위로 고정한다.
+            // 전투 스테이지는 기존처럼 seed==0일 때 세션마다 흔들릴 수 있다.
+            int contentSeed = seed == 0 && stageDefinition.MapArchetype == StageMapArchetype.Village
+                ? BuildStableStageSeed(stageDefinition)
+                : seed == 0
+                    ? System.Environment.TickCount
+                    : (seed ^ 0x5A3C1F7B);
+            System.Random rng = new System.Random(contentSeed);
+
             _terrainDifficultyForRun = stageDefinition != null ? Mathf.Clamp01(stageDefinition.FixedDifficulty) : 0f;
             _terrainSafeCenterCellForRun = _stageEntranceCell;
             _cachedSlowReliefForRun = 0f;
 
-            // Always regenerate route by StageDefinition rules on stage start.
-            // (Manual cell overrides are still respected in tile rendering via _cellOverrides.)
-            if (stageDefinition.MapArchetype == StageMapArchetype.Field)
-                BuildFieldProceduralRoute(rng, mapBounds);
-            else
-                BuildDungeonProceduralRoute(rng, mapBounds);
+            // 경로는 routeRng(10종 고정) 사용
+            switch (stageDefinition.MapArchetype)
+            {
+                case StageMapArchetype.Field:
+                    BuildFieldProceduralRoute(routeRng, mapBounds);
+                    break;
+                case StageMapArchetype.Village:
+                    if (!TryBuildAuthoredVillageRoute(mapBounds))
+                        BuildVillageProceduralRoute(routeRng, mapBounds);
+                    break;
+                case StageMapArchetype.Premade:
+                    BuildPremadeRoute(mapBounds);
+                    break;
+                case StageMapArchetype.ChunkAssembly:
+                    BuildChunkAssemblyRoute(routeRng, mapBounds);
+                    break;
+                default:
+                    BuildDungeonProceduralRoute(routeRng, mapBounds);
+                    break;
+            }
+
+            EnsureStableRouteFallback(mapBounds);
 
             if (_mainPath.Count == 0 || _routeFloorCells.Count == 0)
                 return;
 
-            BuildRuntimeHeightOverrides(rng, mapBounds);
+            ResolveStageEndpointsFromRouteGraph(hasExplicitEntryPoint, hasExplicitExitPoint);
+            _terrainSafeCenterCellForRun = _stageEntranceCell;
+            ApplyMainRouteTileIds(mapBounds);
+            BuildRuntimeHeightOverrides(routeRng, mapBounds);
 
-            // Points/respawn/chests should always be built from StageDefinition.
+            // 몬스터/오브젝트 배치는 rng(매 실행 랜덤) 사용
             BuildSpecialPoints(rng);
             BuildRespawnPoints(rng);
             BuildItemChestPoints(rng);
+            BuildItemPickupPoints();
             BuildPreplacedEnemySpawns(rng, mapBounds);
             BuildPlacedObjectsData(rng, mapBounds);
 
             _hasRouteData = true;
+        }
+
+        private void EnsureStableRouteFallback(RectInt mapBounds)
+        {
+            _stageEntranceCell = ClampCellToBounds(_stageEntranceCell, mapBounds);
+            _stageExitCell = ClampCellToBounds(_stageExitCell, mapBounds);
+
+            if (_usesAuthoredFixedLayout && _routeFloorCells.Count > 0)
+            {
+                _stageEntranceCell = GetNearestRouteFloorCell(_stageEntranceCell);
+                _stageExitCell = GetNearestRouteFloorCell(_stageExitCell);
+                foreach (Vector2Int routeCell in _routeFloorCells)
+                    _blockedTileCells.Remove(routeCell);
+                return;
+            }
+
+            if (_mainPath.Count == 0)
+            {
+                List<Vector2Int> fallbackPath = BuildRandomPath(
+                    _stageEntranceCell,
+                    _stageExitCell,
+                    0f,
+                    seed + 313,
+                    null,
+                    mapBounds);
+
+                if (fallbackPath.Count > 0)
+                    _mainPath.AddRange(fallbackPath);
+            }
+
+            if (_mainPath.Count == 0)
+            {
+                _mainPath.Add(_stageEntranceCell);
+                if (_stageExitCell != _stageEntranceCell)
+                    _mainPath.Add(_stageExitCell);
+            }
+
+            AddPathAsRouteFloor(_mainPath, stageDefinition.RouteWidth, stageDefinition.RoutePaddingCells, mapBounds);
+            _routeFloorCells.Add(_stageEntranceCell);
+            _routeFloorCells.Add(_stageExitCell);
+
+            foreach (Vector2Int routeCell in _routeFloorCells)
+                _blockedTileCells.Remove(routeCell);
         }
 
         private struct FieldArenaRuntime
@@ -499,6 +840,349 @@ namespace World
             public bool isCircle;
             public int width;
             public int height;
+        }
+
+        private void ResolveStageEndpointsFromRouteGraph(bool keepAuthoredEntrance, bool keepAuthoredExit)
+        {
+            if (_routeFloorCells.Count == 0)
+                return;
+
+            Vector2Int snappedEntrance = GetNearestRouteFloorCell(_stageEntranceCell);
+            Vector2Int snappedExit = GetNearestRouteFloorCell(_stageExitCell);
+            int resolvedDistance = 0;
+
+            if (keepAuthoredEntrance && keepAuthoredExit)
+            {
+                _stageEntranceCell = snappedEntrance;
+                _stageExitCell = snappedExit;
+            }
+            else if (keepAuthoredEntrance)
+            {
+                _stageEntranceCell = snappedEntrance;
+                _stageExitCell = FindFarthestRouteCell(_stageEntranceCell, out resolvedDistance);
+            }
+            else if (keepAuthoredExit)
+            {
+                _stageExitCell = snappedExit;
+                _stageEntranceCell = FindFarthestRouteCell(_stageExitCell, out resolvedDistance);
+            }
+            else
+            {
+                Vector2Int seed = snappedEntrance;
+                Dictionary<Vector2Int, int> seedDistances = BuildRouteDistanceMap(seed, out Vector2Int firstEndpoint, out _);
+                Dictionary<Vector2Int, int> firstDistances = BuildRouteDistanceMap(firstEndpoint, out Vector2Int secondEndpoint, out int diameterDistance);
+
+                int firstSeedDistance = seedDistances.TryGetValue(firstEndpoint, out int firstValue) ? firstValue : int.MaxValue;
+                int secondSeedDistance = seedDistances.TryGetValue(secondEndpoint, out int secondValue) ? secondValue : int.MaxValue;
+
+                if (firstSeedDistance <= secondSeedDistance)
+                {
+                    _stageEntranceCell = firstEndpoint;
+                    _stageExitCell = secondEndpoint;
+                }
+                else
+                {
+                    _stageEntranceCell = secondEndpoint;
+                    _stageExitCell = firstEndpoint;
+                }
+
+                resolvedDistance = firstDistances.TryGetValue(_stageExitCell, out int resolvedValue)
+                    ? resolvedValue
+                    : diameterDistance;
+            }
+
+            if (_stageEntranceCell == _stageExitCell && _routeFloorCells.Count > 1)
+                _stageExitCell = FindFarthestRouteCell(_stageEntranceCell, out resolvedDistance);
+
+            if (TryBuildRouteFloorPath(_stageEntranceCell, _stageExitCell, out List<Vector2Int> resolvedMainPath) &&
+                resolvedMainPath.Count > 0)
+            {
+                _mainPath.Clear();
+                _mainPath.AddRange(resolvedMainPath);
+                resolvedDistance = Mathf.Max(0, resolvedMainPath.Count - 1);
+            }
+
+            Debug.Log($"[AdaptiveMapGenerator] Route endpoints resolved: entry={_stageEntranceCell}, exit={_stageExitCell}, pathDistance={resolvedDistance}, explicitEntry={keepAuthoredEntrance}, explicitExit={keepAuthoredExit}");
+        }
+
+        private void ResolveProceduralRouteSeedCells(RectInt mapBounds, bool keepAuthoredEntrance, bool keepAuthoredExit)
+        {
+            if (keepAuthoredEntrance && keepAuthoredExit)
+                return;
+
+            List<Vector2Int> candidates = BuildProceduralEndpointSeedCandidates(mapBounds);
+            if (candidates.Count == 0)
+                return;
+
+            if (!keepAuthoredEntrance && !keepAuthoredExit)
+            {
+                FindFarthestCandidatePair(candidates, out Vector2Int first, out Vector2Int second);
+                if (IsPreferredRouteCell(second, first))
+                    (first, second) = (second, first);
+
+                _stageEntranceCell = first;
+                _stageExitCell = second;
+                return;
+            }
+
+            if (!keepAuthoredEntrance)
+                _stageEntranceCell = FindFarthestCandidateCell(_stageExitCell, candidates);
+
+            if (!keepAuthoredExit)
+                _stageExitCell = FindFarthestCandidateCell(_stageEntranceCell, candidates);
+        }
+
+        private List<Vector2Int> BuildProceduralEndpointSeedCandidates(RectInt mapBounds)
+        {
+            List<Vector2Int> candidates = new List<Vector2Int>(8);
+            HashSet<Vector2Int> seen = new HashSet<Vector2Int>();
+
+            int inset = Mathf.Max(2, (stageDefinition != null ? stageDefinition.RouteWidth + stageDefinition.RoutePaddingCells : 0) + 2);
+            int xMin = Mathf.Min(mapBounds.xMax - 1, mapBounds.xMin + inset);
+            int xMax = Mathf.Max(mapBounds.xMin, mapBounds.xMax - 1 - inset);
+            int yMin = Mathf.Min(mapBounds.yMax - 1, mapBounds.yMin + inset);
+            int yMax = Mathf.Max(mapBounds.yMin, mapBounds.yMax - 1 - inset);
+            int midX = (xMin + xMax) / 2;
+            int midY = (yMin + yMax) / 2;
+
+            AddProceduralEndpointCandidate(new Vector2Int(xMin, yMin), mapBounds, seen, candidates);
+            AddProceduralEndpointCandidate(new Vector2Int(xMin, midY), mapBounds, seen, candidates);
+            AddProceduralEndpointCandidate(new Vector2Int(xMin, yMax), mapBounds, seen, candidates);
+            AddProceduralEndpointCandidate(new Vector2Int(midX, yMin), mapBounds, seen, candidates);
+            AddProceduralEndpointCandidate(new Vector2Int(midX, yMax), mapBounds, seen, candidates);
+            AddProceduralEndpointCandidate(new Vector2Int(xMax, yMin), mapBounds, seen, candidates);
+            AddProceduralEndpointCandidate(new Vector2Int(xMax, midY), mapBounds, seen, candidates);
+            AddProceduralEndpointCandidate(new Vector2Int(xMax, yMax), mapBounds, seen, candidates);
+            return candidates;
+        }
+
+        private void AddProceduralEndpointCandidate(Vector2Int cell, RectInt mapBounds, HashSet<Vector2Int> seen, List<Vector2Int> candidates)
+        {
+            Vector2Int clamped = ClampCellToBounds(cell, mapBounds);
+            if (!seen.Add(clamped))
+                return;
+
+            candidates.Add(clamped);
+        }
+
+        private void FindFarthestCandidatePair(IReadOnlyList<Vector2Int> candidates, out Vector2Int first, out Vector2Int second)
+        {
+            first = candidates[0];
+            second = candidates[0];
+            int bestDistance = -1;
+
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                for (int j = i + 1; j < candidates.Count; j++)
+                {
+                    int distance = Manhattan(candidates[i], candidates[j]);
+                    if (distance > bestDistance)
+                    {
+                        bestDistance = distance;
+                        first = candidates[i];
+                        second = candidates[j];
+                        continue;
+                    }
+
+                    if (distance == bestDistance && IsPreferredRouteCell(candidates[i], first))
+                    {
+                        first = candidates[i];
+                        second = candidates[j];
+                    }
+                }
+            }
+        }
+
+        private Vector2Int FindFarthestCandidateCell(Vector2Int origin, IReadOnlyList<Vector2Int> candidates)
+        {
+            Vector2Int best = candidates[0];
+            int bestDistance = Manhattan(origin, best);
+
+            for (int i = 1; i < candidates.Count; i++)
+            {
+                Vector2Int candidate = candidates[i];
+                int distance = Manhattan(origin, candidate);
+                if (distance > bestDistance ||
+                    (distance == bestDistance && IsPreferredRouteCell(candidate, best)))
+                {
+                    best = candidate;
+                    bestDistance = distance;
+                }
+            }
+
+            return best;
+        }
+
+        private void ApplyMainRouteTileIds(RectInt mapBounds)
+        {
+            if (stageDefinition == null || _mainPath.Count == 0)
+                return;
+
+            string routeTileId = stageDefinition.MainRouteTileId;
+            if (string.IsNullOrWhiteSpace(routeTileId))
+                return;
+
+            int radius = Mathf.Max(0, stageDefinition.RouteWidth - 1);
+            for (int i = 0; i < _mainPath.Count; i++)
+            {
+                Vector2Int center = _mainPath[i];
+                for (int dz = -radius; dz <= radius; dz++)
+                {
+                    for (int dx = -radius; dx <= radius; dx++)
+                    {
+                        if (!ShouldIncludeRouteBrushOffset(center, dx, dz, radius, 0, false))
+                            continue;
+
+                        Vector2Int cell = new Vector2Int(center.x + dx, center.y + dz);
+                        if (!ContainsCell(mapBounds, cell))
+                            continue;
+                        if (!_routeFloorCells.Contains(cell))
+                            continue;
+                        if (_cellOverrides.ContainsKey(cell))
+                            continue;
+
+                        _mainRouteTileCells.Add(cell);
+                        _cellTileIds[cell] = routeTileId;
+                    }
+                }
+            }
+        }
+
+        private Vector2Int FindFarthestRouteCell(Vector2Int start, out int distance)
+        {
+            BuildRouteDistanceMap(start, out Vector2Int farthestCell, out distance);
+            return farthestCell;
+        }
+
+        private Dictionary<Vector2Int, int> BuildRouteDistanceMap(Vector2Int start, out Vector2Int farthestCell, out int farthestDistance)
+        {
+            Dictionary<Vector2Int, int> distances = new Dictionary<Vector2Int, int>();
+            farthestCell = GetNearestRouteFloorCell(start);
+            farthestDistance = 0;
+
+            if (_routeFloorCells.Count == 0)
+                return distances;
+
+            Queue<Vector2Int> queue = new Queue<Vector2Int>();
+            distances[farthestCell] = 0;
+            queue.Enqueue(farthestCell);
+
+            while (queue.Count > 0)
+            {
+                Vector2Int current = queue.Dequeue();
+                int currentDistance = distances[current];
+                if (currentDistance > farthestDistance ||
+                    (currentDistance == farthestDistance && IsPreferredRouteCell(current, farthestCell)))
+                {
+                    farthestCell = current;
+                    farthestDistance = currentDistance;
+                }
+
+                for (int i = 0; i < CardinalDirections.Length; i++)
+                {
+                    Vector2Int neighbor = current + CardinalDirections[i];
+                    if (!_routeFloorCells.Contains(neighbor) || distances.ContainsKey(neighbor))
+                        continue;
+
+                    distances[neighbor] = currentDistance + 1;
+                    queue.Enqueue(neighbor);
+                }
+            }
+
+            return distances;
+        }
+
+        private bool TryBuildRouteFloorPath(Vector2Int start, Vector2Int end, out List<Vector2Int> path)
+        {
+            path = new List<Vector2Int>();
+            if (_routeFloorCells.Count == 0)
+                return false;
+
+            Vector2Int startCell = GetNearestRouteFloorCell(start);
+            Vector2Int endCell = GetNearestRouteFloorCell(end);
+            Dictionary<Vector2Int, Vector2Int> parents = new Dictionary<Vector2Int, Vector2Int>();
+            HashSet<Vector2Int> visited = new HashSet<Vector2Int> { startCell };
+            Queue<Vector2Int> queue = new Queue<Vector2Int>();
+            queue.Enqueue(startCell);
+
+            bool found = startCell == endCell;
+            while (queue.Count > 0 && !found)
+            {
+                Vector2Int current = queue.Dequeue();
+                for (int i = 0; i < CardinalDirections.Length; i++)
+                {
+                    Vector2Int neighbor = current + CardinalDirections[i];
+                    if (!_routeFloorCells.Contains(neighbor) || !visited.Add(neighbor))
+                        continue;
+
+                    parents[neighbor] = current;
+                    if (neighbor == endCell)
+                    {
+                        found = true;
+                        break;
+                    }
+
+                    queue.Enqueue(neighbor);
+                }
+            }
+
+            if (!found)
+                return false;
+
+            path.Add(endCell);
+            Vector2Int cursor = endCell;
+            while (cursor != startCell)
+            {
+                if (!parents.TryGetValue(cursor, out cursor))
+                    return false;
+
+                path.Add(cursor);
+            }
+
+            path.Reverse();
+            return true;
+        }
+
+        private Vector2Int GetNearestRouteFloorCell(Vector2Int target)
+        {
+            if (_routeFloorCells.Contains(target))
+                return target;
+
+            Vector2Int best = GetDeterministicRouteFloorCell();
+            float bestDistance = float.PositiveInfinity;
+            foreach (Vector2Int cell in _routeFloorCells)
+            {
+                float distance = (cell - target).sqrMagnitude;
+                if (distance < bestDistance ||
+                    (Mathf.Approximately(distance, bestDistance) && IsPreferredRouteCell(cell, best)))
+                {
+                    best = cell;
+                    bestDistance = distance;
+                }
+            }
+
+            return best;
+        }
+
+        private Vector2Int GetDeterministicRouteFloorCell()
+        {
+            Vector2Int best = default;
+            bool found = false;
+            foreach (Vector2Int cell in _routeFloorCells)
+            {
+                if (!found || IsPreferredRouteCell(cell, best))
+                {
+                    best = cell;
+                    found = true;
+                }
+            }
+
+            return best;
+        }
+
+        private static bool IsPreferredRouteCell(Vector2Int candidate, Vector2Int current)
+        {
+            return candidate.y < current.y || (candidate.y == current.y && candidate.x < current.x);
         }
 
         private void BuildDungeonProceduralRoute(System.Random rng, RectInt mapBounds)
@@ -608,6 +1292,683 @@ namespace World
 
             _mainPath.AddRange(mainRoute);
             AddPathAsRouteFloor(_mainPath, stageDefinition.RouteWidth, stageDefinition.RoutePaddingCells, mapBounds);
+        }
+
+        private void BuildVillageProceduralRoute(System.Random rng, RectInt mapBounds)
+        {
+            int arenaCount = Mathf.Max(2, stageDefinition.FieldArenaCount);
+            Vector2Int arenaSize = stageDefinition.FieldArenaSize;
+            int spacing = Mathf.Max(1, stageDefinition.FieldArenaSpacing);
+            int extraConnections = Mathf.Max(0, stageDefinition.FieldExtraConnections);
+            float streetRandomness = Mathf.Min(0.2f, Mathf.Max(0.05f, stageDefinition.RouteRandomness * 0.35f));
+
+            List<FieldArenaRuntime> arenas = new List<FieldArenaRuntime>(arenaCount);
+            int bandCenterY = mapBounds.yMin + (mapBounds.height / 2);
+            int bandHalfHeight = Mathf.Max(3, mapBounds.height / 6);
+            int attempts = 0;
+            int maxAttempts = Mathf.Max(60, arenaCount * 80);
+
+            while (arenas.Count < arenaCount && attempts < maxAttempts)
+            {
+                attempts++;
+
+                float widthJitter = 0.9f + (float)rng.NextDouble() * 0.25f;
+                float heightJitter = 0.8f + (float)rng.NextDouble() * 0.2f;
+                int width = Mathf.Max(5, Mathf.RoundToInt(arenaSize.x * widthJitter));
+                int height = Mathf.Max(5, Mathf.RoundToInt(arenaSize.y * heightJitter));
+
+                int marginX = (width / 2) + 2;
+                int marginY = (height / 2) + 2;
+                int minX = mapBounds.xMin + marginX;
+                int maxX = mapBounds.xMax - marginX;
+                int minY = Mathf.Max(mapBounds.yMin + marginY, bandCenterY - bandHalfHeight);
+                int maxY = Mathf.Min(mapBounds.yMax - marginY, bandCenterY + bandHalfHeight);
+                if (maxX <= minX)
+                    break;
+
+                if (maxY <= minY)
+                {
+                    minY = mapBounds.yMin + marginY;
+                    maxY = mapBounds.yMax - marginY;
+                }
+
+                FieldArenaRuntime candidate = new FieldArenaRuntime
+                {
+                    isCircle = false,
+                    width = width,
+                    height = height,
+                    center = new Vector2Int(rng.Next(minX, maxX), rng.Next(minY, Mathf.Max(minY + 1, maxY)))
+                };
+
+                if (!IsFieldArenaPlacementValid(candidate, arenas, spacing))
+                    continue;
+
+                arenas.Add(candidate);
+            }
+
+            if (arenas.Count < 2)
+            {
+                BuildFieldProceduralRoute(rng, mapBounds);
+                return;
+            }
+
+            for (int i = 0; i < arenas.Count; i++)
+                CarveFieldArena(arenas[i], mapBounds);
+
+            List<int> orderedArenaIndices = new List<int>(arenas.Count);
+            for (int i = 0; i < arenas.Count; i++)
+                orderedArenaIndices.Add(i);
+
+            orderedArenaIndices.Sort((a, b) =>
+            {
+                int compareX = arenas[a].center.x.CompareTo(arenas[b].center.x);
+                if (compareX != 0)
+                    return compareX;
+
+                return arenas[a].center.y.CompareTo(arenas[b].center.y);
+            });
+
+            List<(int a, int b)> edges = new List<(int a, int b)>();
+            for (int i = 0; i < orderedArenaIndices.Count - 1; i++)
+                TryAddVillageEdge(edges, orderedArenaIndices[i], orderedArenaIndices[i + 1]);
+
+            int extraAttempts = 0;
+            while (extraConnections > 0 && extraAttempts < 200)
+            {
+                extraAttempts++;
+                int a = orderedArenaIndices[rng.Next(orderedArenaIndices.Count)];
+                int b = orderedArenaIndices[rng.Next(orderedArenaIndices.Count)];
+                if (a == b)
+                    continue;
+
+                if (Mathf.Abs(orderedArenaIndices.IndexOf(a) - orderedArenaIndices.IndexOf(b)) <= 1)
+                    continue;
+
+                if (!TryAddVillageEdge(edges, a, b))
+                    continue;
+
+                extraConnections--;
+            }
+
+            for (int i = 0; i < edges.Count; i++)
+            {
+                Vector2Int from = arenas[edges[i].a].center;
+                Vector2Int to = arenas[edges[i].b].center;
+                List<Vector2Int> path = BuildRandomPath(
+                    from,
+                    to,
+                    streetRandomness,
+                    seed + 701 + i * 43,
+                    null,
+                    mapBounds);
+
+                if (path.Count == 0)
+                    continue;
+
+                AddPathAsRouteFloor(path, stageDefinition.RouteWidth, stageDefinition.RoutePaddingCells, mapBounds);
+            }
+
+            _stageEntranceCell = PickFieldArenaEdgeCell(arenas[orderedArenaIndices[0]], mapBounds, true);
+            _stageExitCell = PickFieldArenaEdgeCell(arenas[orderedArenaIndices[orderedArenaIndices.Count - 1]], mapBounds, false);
+
+            List<Vector2Int> mainRoute = BuildVillageMainStreetPath(arenas, orderedArenaIndices, streetRandomness, mapBounds);
+            if (mainRoute.Count == 0)
+            {
+                mainRoute = BuildRandomPath(
+                    _stageEntranceCell,
+                    _stageExitCell,
+                    streetRandomness,
+                    seed + 13,
+                    null,
+                    mapBounds);
+            }
+
+            _mainPath.AddRange(mainRoute);
+            AddPathAsRouteFloor(_mainPath, stageDefinition.RouteWidth, stageDefinition.RoutePaddingCells, mapBounds);
+        }
+
+        private bool TryBuildAuthoredVillageRoute(RectInt mapBounds)
+        {
+            IReadOnlyList<StageCellOverride> overrides = stageDefinition.CellOverrides;
+            if (overrides == null || overrides.Count == 0)
+                return false;
+
+            bool hasRoad = false;
+            for (int i = 0; i < overrides.Count; i++)
+            {
+                StageCellOverride entry = overrides[i];
+                if (!ContainsCell(mapBounds, entry.cell))
+                    continue;
+
+                if (entry.mode == StageTileMode.Road)
+                {
+                    _routeFloorCells.Add(entry.cell);
+                    hasRoad = true;
+                }
+                else if (entry.mode == StageTileMode.Wall)
+                {
+                    _blockedTileCells.Add(entry.cell);
+                }
+            }
+
+            if (!hasRoad)
+                return false;
+
+            _usesAuthoredFixedLayout = true;
+            _stageEntranceCell = FindNearestAuthoredRoadCell(_stageEntranceCell, mapBounds);
+            _stageExitCell = FindNearestAuthoredRoadCell(_stageExitCell, mapBounds);
+
+            if (TryBuildAuthoredRoadPath(_stageEntranceCell, _stageExitCell, out List<Vector2Int> path))
+            {
+                _mainPath.AddRange(path);
+                return true;
+            }
+
+            List<Vector2Int> orderedRoads = new List<Vector2Int>(_routeFloorCells);
+            orderedRoads.Sort((a, b) =>
+            {
+                int d = Manhattan(a, _stageEntranceCell).CompareTo(Manhattan(b, _stageEntranceCell));
+                if (d != 0)
+                    return d;
+
+                int x = a.x.CompareTo(b.x);
+                return x != 0 ? x : a.y.CompareTo(b.y);
+            });
+            _mainPath.AddRange(orderedRoads);
+            return _mainPath.Count > 0;
+        }
+
+        private Vector2Int FindNearestAuthoredRoadCell(Vector2Int preferredCell, RectInt mapBounds)
+        {
+            preferredCell = ClampCellToBounds(preferredCell, mapBounds);
+            if (_routeFloorCells.Contains(preferredCell))
+                return preferredCell;
+
+            Vector2Int best = preferredCell;
+            int bestDistance = int.MaxValue;
+            foreach (Vector2Int roadCell in _routeFloorCells)
+            {
+                int distance = Manhattan(preferredCell, roadCell);
+                if (distance >= bestDistance)
+                    continue;
+
+                best = roadCell;
+                bestDistance = distance;
+            }
+
+            return best;
+        }
+
+        private bool TryBuildAuthoredRoadPath(Vector2Int start, Vector2Int goal, out List<Vector2Int> path)
+        {
+            path = new List<Vector2Int>();
+            if (!_routeFloorCells.Contains(start) || !_routeFloorCells.Contains(goal))
+                return false;
+
+            Queue<Vector2Int> queue = new Queue<Vector2Int>();
+            Dictionary<Vector2Int, Vector2Int> parent = new Dictionary<Vector2Int, Vector2Int>();
+            HashSet<Vector2Int> visited = new HashSet<Vector2Int>();
+            queue.Enqueue(start);
+            visited.Add(start);
+
+            while (queue.Count > 0)
+            {
+                Vector2Int current = queue.Dequeue();
+                if (current == goal)
+                {
+                    Vector2Int cursor = goal;
+                    path.Add(cursor);
+                    while (cursor != start && parent.TryGetValue(cursor, out Vector2Int prev))
+                    {
+                        cursor = prev;
+                        path.Add(cursor);
+                    }
+
+                    path.Reverse();
+                    return path.Count > 0;
+                }
+
+                for (int i = 0; i < CardinalDirections.Length; i++)
+                {
+                    Vector2Int next = current + CardinalDirections[i];
+                    if (visited.Contains(next) || !_routeFloorCells.Contains(next))
+                        continue;
+
+                    visited.Add(next);
+                    parent[next] = current;
+                    queue.Enqueue(next);
+                }
+            }
+
+            return false;
+        }
+
+        // ──────────────────────────────────────────────────────────────────
+        // Premade Route: cellOverrides를 전체 맵 레이아웃으로 사용
+        // ──────────────────────────────────────────────────────────────────
+
+        private void BuildPremadeRoute(RectInt mapBounds)
+        {
+            IReadOnlyList<StageCellOverride> overrides = stageDefinition.CellOverrides;
+            if (overrides.Count == 0)
+            {
+                Debug.LogWarning("[AdaptiveMapGenerator] Premade: cellOverrides가 비어 있습니다. 전체 맵을 Road로 채웁니다.");
+                for (int y = mapBounds.yMin; y < mapBounds.yMax; y++)
+                    for (int x = mapBounds.xMin; x < mapBounds.xMax; x++)
+                        _routeFloorCells.Add(new Vector2Int(x, y));
+            }
+            else
+            {
+                for (int i = 0; i < overrides.Count; i++)
+                {
+                    StageCellOverride cell = overrides[i];
+                    if (cell.mode == StageTileMode.Road)
+                        _routeFloorCells.Add(cell.cell);
+                    else if (cell.mode == StageTileMode.Wall)
+                        _blockedTileCells.Add(cell.cell);
+                }
+
+                if (!stageDefinition.PremadeSkipWallGeneration)
+                {
+                    for (int y = mapBounds.yMin; y < mapBounds.yMax; y++)
+                    {
+                        for (int x = mapBounds.xMin; x < mapBounds.xMax; x++)
+                        {
+                            Vector2Int cell = new Vector2Int(x, y);
+                            if (!_routeFloorCells.Contains(cell) && !_blockedTileCells.Contains(cell))
+                                _blockedTileCells.Add(cell);
+                        }
+                    }
+                }
+            }
+
+            _routeFloorCells.Add(_stageEntranceCell);
+            _routeFloorCells.Add(_stageExitCell);
+            _blockedTileCells.Remove(_stageEntranceCell);
+            _blockedTileCells.Remove(_stageExitCell);
+
+            List<Vector2Int> mainRoute = BuildRandomPath(
+                _stageEntranceCell,
+                _stageExitCell,
+                0f,
+                seed + 13,
+                _blockedTileCells,
+                mapBounds);
+
+            if (mainRoute.Count == 0)
+            {
+                _mainPath.Add(_stageEntranceCell);
+                _mainPath.Add(_stageExitCell);
+            }
+            else
+            {
+                _mainPath.AddRange(mainRoute);
+            }
+        }
+
+        // ──────────────────────────────────────────────────────────────────
+        // Chunk Assembly Route: 디아블로 스타일 프리메이드 청크 조립
+        // ──────────────────────────────────────────────────────────────────
+
+        private struct PlacedChunk
+        {
+            public StageMapChunk chunk;
+            public Vector2Int origin; // 월드 좌표계에서 청크 (0,0)이 놓이는 셀
+            public int connectionIndexUsed; // 이 청크가 부모에 연결된 커넥션 인덱스 (-1 = root)
+            public int parentIndex; // 부모 PlacedChunk 인덱스 (-1 = root)
+        }
+
+        private void BuildChunkAssemblyRoute(System.Random rng, RectInt mapBounds)
+        {
+            StageMapChunkCatalog catalog = stageDefinition.ChunkCatalog;
+            if (catalog == null || catalog.Count == 0)
+            {
+                Debug.LogWarning("[AdaptiveMapGenerator] ChunkAssembly: 청크 카탈로그가 비어 있습니다. Dungeon 폴백.");
+                BuildDungeonProceduralRoute(rng, mapBounds);
+                return;
+            }
+
+            int targetCount = rng.Next(
+                Mathf.Max(3, stageDefinition.ChunkCountMin),
+                Mathf.Max(3, stageDefinition.ChunkCountMax) + 1);
+            int corridorWidth = Mathf.Max(1, stageDefinition.ChunkCorridorWidth);
+            int spacing = Mathf.Max(0, stageDefinition.ChunkSpacing);
+
+            List<PlacedChunk> placed = new List<PlacedChunk>(targetCount);
+            Dictionary<string, int> usageCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            HashSet<Vector2Int> occupiedCells = new HashSet<Vector2Int>();
+
+            // --- 1단계: 입구 청크 배치 ---
+            List<StageMapChunk> entranceCandidates = new List<StageMapChunk>();
+            catalog.GetByType(StageMapChunkType.Entrance, entranceCandidates);
+            if (entranceCandidates.Count == 0)
+                catalog.GetByType(StageMapChunkType.Normal, entranceCandidates);
+            if (entranceCandidates.Count == 0)
+            {
+                for (int i = 0; i < catalog.Chunks.Count; i++)
+                    entranceCandidates.Add(catalog.Chunks[i]);
+            }
+
+            StageMapChunk entranceChunk = catalog.PickWeightedRandom(entranceCandidates, rng, usageCounts);
+            if (entranceChunk == null)
+            {
+                Debug.LogWarning("[AdaptiveMapGenerator] ChunkAssembly: 사용 가능한 입구 청크가 없습니다. Dungeon 폴백.");
+                BuildDungeonProceduralRoute(rng, mapBounds);
+                return;
+            }
+
+            Vector2Int entranceOrigin = new Vector2Int(
+                _stageEntranceCell.x - entranceChunk.Width / 2,
+                _stageEntranceCell.y - entranceChunk.Height / 2);
+
+            PlacedChunk rootPlacement = new PlacedChunk
+            {
+                chunk = entranceChunk,
+                origin = entranceOrigin,
+                connectionIndexUsed = -1,
+                parentIndex = -1
+            };
+            placed.Add(rootPlacement);
+            IncrementUsage(usageCounts, entranceChunk.ChunkId);
+            StampChunkCells(rootPlacement, mapBounds, occupiedCells);
+
+            // --- 2단계: 청크 성장 (BFS 스타일) ---
+            List<int> frontier = new List<int> { 0 };
+            List<StageMapChunk> candidateBuffer = new List<StageMapChunk>();
+            List<ChunkConnection> connBuffer = new List<ChunkConnection>();
+            int maxAttempts = targetCount * 20;
+            int totalAttempts = 0;
+
+            while (placed.Count < targetCount && frontier.Count > 0 && totalAttempts < maxAttempts)
+            {
+                totalAttempts++;
+                int parentIdx = frontier[rng.Next(frontier.Count)];
+                PlacedChunk parent = placed[parentIdx];
+
+                IReadOnlyList<ChunkConnection> parentConns = parent.chunk.Connections;
+                if (parentConns.Count == 0)
+                {
+                    frontier.Remove(parentIdx);
+                    continue;
+                }
+
+                int connStartIdx = rng.Next(parentConns.Count);
+                bool attached = false;
+
+                for (int ci = 0; ci < parentConns.Count && !attached; ci++)
+                {
+                    int connIdx = (connStartIdx + ci) % parentConns.Count;
+                    ChunkConnection parentConn = parentConns[connIdx];
+
+                    if (IsConnectionAlreadyUsed(placed, parentIdx, parentConn.direction))
+                        continue;
+
+                    ChunkConnectionDirection requiredDir = parentConn.OppositeDirection;
+                    catalog.GetByConnectionDirection(requiredDir, candidateBuffer);
+
+                    // 마지막 청크는 Exit 타입 우선
+                    if (placed.Count == targetCount - 1)
+                    {
+                        List<StageMapChunk> exitFiltered = new List<StageMapChunk>();
+                        for (int j = 0; j < candidateBuffer.Count; j++)
+                        {
+                            if (candidateBuffer[j].ChunkType == StageMapChunkType.Exit)
+                                exitFiltered.Add(candidateBuffer[j]);
+                        }
+                        if (exitFiltered.Count > 0)
+                            candidateBuffer = exitFiltered;
+                    }
+                    else
+                    {
+                        // 입구/출구 청크는 중간에 배치하지 않음
+                        for (int j = candidateBuffer.Count - 1; j >= 0; j--)
+                        {
+                            StageMapChunkType t = candidateBuffer[j].ChunkType;
+                            if (t == StageMapChunkType.Entrance || t == StageMapChunkType.Exit)
+                                candidateBuffer.RemoveAt(j);
+                        }
+                    }
+
+                    if (candidateBuffer.Count == 0)
+                        continue;
+
+                    // 후보 셔플 후 배치 시도
+                    Shuffle(candidateBuffer, rng);
+                    for (int k = 0; k < candidateBuffer.Count && !attached; k++)
+                    {
+                        StageMapChunk candidate = candidateBuffer[k];
+                        if (usageCounts.TryGetValue(candidate.ChunkId, out int used) &&
+                            candidate.MaxPerStage > 0 && used >= candidate.MaxPerStage)
+                            continue;
+
+                        candidate.GetConnectionsByDirection(requiredDir, connBuffer);
+                        if (connBuffer.Count == 0) continue;
+
+                        ChunkConnection childConn = connBuffer[rng.Next(connBuffer.Count)];
+
+                        Vector2Int childOrigin = ComputeChildOrigin(
+                            parent.origin, parent.chunk, parentConn,
+                            candidate, childConn, spacing);
+
+                        if (!IsChunkPlacementValid(candidate, childOrigin, mapBounds, occupiedCells, spacing))
+                            continue;
+
+                        PlacedChunk childPlacement = new PlacedChunk
+                        {
+                            chunk = candidate,
+                            origin = childOrigin,
+                            connectionIndexUsed = connIdx,
+                            parentIndex = parentIdx
+                        };
+                        int childIdx = placed.Count;
+                        placed.Add(childPlacement);
+                        IncrementUsage(usageCounts, candidate.ChunkId);
+                        StampChunkCells(childPlacement, mapBounds, occupiedCells);
+                        frontier.Add(childIdx);
+
+                        // 부모-자식 간 통로 연결
+                        Vector2Int parentDoor = GetConnectionWorldCell(parent.origin, parent.chunk, parentConn);
+                        Vector2Int childDoor = GetConnectionWorldCell(childOrigin, candidate, childConn);
+                        CarveCorridorBetween(parentDoor, childDoor, corridorWidth, mapBounds);
+
+                        attached = true;
+                    }
+                }
+
+                if (!attached)
+                    frontier.Remove(parentIdx);
+            }
+
+            // --- 3단계: 추가 루프 연결 ---
+            int extraLoops = Mathf.Min(stageDefinition.ChunkExtraLoops, placed.Count - 1);
+            for (int loop = 0; loop < extraLoops; loop++)
+            {
+                int aIdx = rng.Next(placed.Count);
+                int bIdx = rng.Next(placed.Count);
+                if (aIdx == bIdx) continue;
+
+                PlacedChunk a = placed[aIdx];
+                PlacedChunk b = placed[bIdx];
+                Vector2Int aCenter = new Vector2Int(
+                    a.origin.x + a.chunk.Width / 2,
+                    a.origin.y + a.chunk.Height / 2);
+                Vector2Int bCenter = new Vector2Int(
+                    b.origin.x + b.chunk.Width / 2,
+                    b.origin.y + b.chunk.Height / 2);
+
+                CarveCorridorBetween(aCenter, bCenter, corridorWidth, mapBounds);
+            }
+
+            // --- 4단계: 입구/출구 해석 및 메인 경로 ---
+            if (placed.Count > 0)
+            {
+                PlacedChunk first = placed[0];
+                _stageEntranceCell = new Vector2Int(
+                    first.origin.x + first.chunk.Width / 2,
+                    first.origin.y + first.chunk.Height / 2);
+
+                PlacedChunk last = placed[placed.Count - 1];
+                _stageExitCell = new Vector2Int(
+                    last.origin.x + last.chunk.Width / 2,
+                    last.origin.y + last.chunk.Height / 2);
+            }
+
+            _routeFloorCells.Add(_stageEntranceCell);
+            _routeFloorCells.Add(_stageExitCell);
+
+            List<Vector2Int> mainRoute = BuildRandomPath(
+                _stageEntranceCell,
+                _stageExitCell,
+                0f,
+                seed + 13,
+                _blockedTileCells,
+                mapBounds);
+
+            if (mainRoute.Count == 0)
+            {
+                _mainPath.Add(_stageEntranceCell);
+                _mainPath.Add(_stageExitCell);
+            }
+            else
+            {
+                _mainPath.AddRange(mainRoute);
+            }
+
+            Debug.Log($"[AdaptiveMapGenerator] ChunkAssembly: {placed.Count}/{targetCount} 청크 배치 완료, floorCells={_routeFloorCells.Count}");
+        }
+
+        // --- Chunk Assembly 헬퍼 메서드 ---
+
+        private static void IncrementUsage(Dictionary<string, int> counts, string id)
+        {
+            if (counts.ContainsKey(id))
+                counts[id]++;
+            else
+                counts[id] = 1;
+        }
+
+        private bool IsConnectionAlreadyUsed(List<PlacedChunk> placed, int parentIdx, ChunkConnectionDirection dir)
+        {
+            for (int i = 0; i < placed.Count; i++)
+            {
+                if (placed[i].parentIndex != parentIdx) continue;
+                PlacedChunk parent = placed[parentIdx];
+                if (placed[i].connectionIndexUsed >= 0 &&
+                    placed[i].connectionIndexUsed < parent.chunk.Connections.Count &&
+                    parent.chunk.Connections[placed[i].connectionIndexUsed].direction == dir)
+                    return true;
+            }
+            return false;
+        }
+
+        private Vector2Int ComputeChildOrigin(
+            Vector2Int parentOrigin, StageMapChunk parentChunk, ChunkConnection parentConn,
+            StageMapChunk childChunk, ChunkConnection childConn, int spacing)
+        {
+            int gap = spacing + 1;
+
+            switch (parentConn.direction)
+            {
+                case ChunkConnectionDirection.North:
+                {
+                    int x = parentOrigin.x + parentConn.localOffset - childConn.localOffset;
+                    int y = parentOrigin.y + parentChunk.Height + gap;
+                    return new Vector2Int(x, y);
+                }
+                case ChunkConnectionDirection.South:
+                {
+                    int x = parentOrigin.x + parentConn.localOffset - childConn.localOffset;
+                    int y = parentOrigin.y - childChunk.Height - gap;
+                    return new Vector2Int(x, y);
+                }
+                case ChunkConnectionDirection.East:
+                {
+                    int x = parentOrigin.x + parentChunk.Width + gap;
+                    int y = parentOrigin.y + parentConn.localOffset - childConn.localOffset;
+                    return new Vector2Int(x, y);
+                }
+                case ChunkConnectionDirection.West:
+                {
+                    int x = parentOrigin.x - childChunk.Width - gap;
+                    int y = parentOrigin.y + parentConn.localOffset - childConn.localOffset;
+                    return new Vector2Int(x, y);
+                }
+                default:
+                    return parentOrigin;
+            }
+        }
+
+        private Vector2Int GetConnectionWorldCell(Vector2Int origin, StageMapChunk chunk, ChunkConnection conn)
+        {
+            switch (conn.direction)
+            {
+                case ChunkConnectionDirection.North:
+                    return new Vector2Int(origin.x + conn.localOffset + conn.width / 2, origin.y + chunk.Height - 1);
+                case ChunkConnectionDirection.South:
+                    return new Vector2Int(origin.x + conn.localOffset + conn.width / 2, origin.y);
+                case ChunkConnectionDirection.East:
+                    return new Vector2Int(origin.x + chunk.Width - 1, origin.y + conn.localOffset + conn.width / 2);
+                case ChunkConnectionDirection.West:
+                    return new Vector2Int(origin.x, origin.y + conn.localOffset + conn.width / 2);
+                default:
+                    return new Vector2Int(origin.x + chunk.Width / 2, origin.y + chunk.Height / 2);
+            }
+        }
+
+        private bool IsChunkPlacementValid(
+            StageMapChunk chunk, Vector2Int origin, RectInt mapBounds,
+            HashSet<Vector2Int> occupiedCells, int spacing)
+        {
+            int pad = Mathf.Max(0, spacing);
+            for (int y = -pad; y < chunk.Height + pad; y++)
+            {
+                for (int x = -pad; x < chunk.Width + pad; x++)
+                {
+                    Vector2Int cell = new Vector2Int(origin.x + x, origin.y + y);
+                    if (!ContainsCell(mapBounds, cell))
+                        return false;
+                    if (x >= 0 && x < chunk.Width && y >= 0 && y < chunk.Height)
+                    {
+                        if (occupiedCells.Contains(cell))
+                            return false;
+                    }
+                }
+            }
+            return true;
+        }
+
+        private void StampChunkCells(PlacedChunk placement, RectInt mapBounds, HashSet<Vector2Int> occupiedCells)
+        {
+            StageMapChunk chunk = placement.chunk;
+            Vector2Int origin = placement.origin;
+
+            for (int y = 0; y < chunk.Height; y++)
+            {
+                for (int x = 0; x < chunk.Width; x++)
+                {
+                    Vector2Int localCell = new Vector2Int(x, y);
+                    Vector2Int worldCell = new Vector2Int(origin.x + x, origin.y + y);
+
+                    if (!ContainsCell(mapBounds, worldCell))
+                        continue;
+
+                    occupiedCells.Add(worldCell);
+                    StageTileMode mode = chunk.GetCellMode(localCell);
+                    if (mode == StageTileMode.Wall)
+                        _blockedTileCells.Add(worldCell);
+                    else
+                        _routeFloorCells.Add(worldCell);
+                }
+            }
+        }
+
+        private void CarveCorridorBetween(Vector2Int from, Vector2Int to, int width, RectInt mapBounds)
+        {
+            List<Vector2Int> path = BuildRandomPath(from, to, 0.15f, seed + from.x * 31 + to.y * 17, null, mapBounds);
+            if (path.Count == 0) return;
+            AddPathAsRouteFloor(path, width, 0, mapBounds);
+            for (int i = 0; i < path.Count; i++)
+                _blockedTileCells.Remove(path[i]);
         }
 
         private bool IsFieldArenaPlacementValid(FieldArenaRuntime candidate, List<FieldArenaRuntime> existing, int spacing)
@@ -733,6 +2094,60 @@ namespace World
             }
 
             return edges;
+        }
+
+        private static bool TryAddVillageEdge(List<(int a, int b)> edges, int a, int b)
+        {
+            if (a == b)
+                return false;
+
+            int min = Mathf.Min(a, b);
+            int max = Mathf.Max(a, b);
+            for (int i = 0; i < edges.Count; i++)
+            {
+                int existingMin = Mathf.Min(edges[i].a, edges[i].b);
+                int existingMax = Mathf.Max(edges[i].a, edges[i].b);
+                if (existingMin == min && existingMax == max)
+                    return false;
+            }
+
+            edges.Add((a, b));
+            return true;
+        }
+
+        private Vector2Int PickFieldArenaEdgeCell(FieldArenaRuntime arena, RectInt mapBounds, bool leftEdge)
+        {
+            RectInt rect = GetFieldArenaRectBounds(arena);
+            int x = leftEdge ? rect.xMin + 1 : rect.xMax - 2;
+            int y = arena.center.y;
+            return ClampCellToBounds(new Vector2Int(x, y), mapBounds);
+        }
+
+        private List<Vector2Int> BuildVillageMainStreetPath(List<FieldArenaRuntime> arenas, List<int> orderedArenaIndices, float randomness, RectInt mapBounds)
+        {
+            List<Vector2Int> path = new List<Vector2Int>();
+            for (int i = 0; i < orderedArenaIndices.Count - 1; i++)
+            {
+                Vector2Int from = arenas[orderedArenaIndices[i]].center;
+                Vector2Int to = arenas[orderedArenaIndices[i + 1]].center;
+                List<Vector2Int> segment = BuildRandomPath(
+                    from,
+                    to,
+                    randomness,
+                    seed + 911 + i * 29,
+                    null,
+                    mapBounds);
+
+                if (segment.Count == 0)
+                    continue;
+
+                if (path.Count > 0 && path[path.Count - 1] == segment[0])
+                    segment.RemoveAt(0);
+
+                path.AddRange(segment);
+            }
+
+            return path;
         }
 
         private void BuildOverlappingDetours(System.Random rng, int overlapCount, RectInt? mapBounds = null)
@@ -982,6 +2397,8 @@ namespace World
                 string manualEnemyId = string.IsNullOrWhiteSpace(setting.enemyId) ? string.Empty : setting.enemyId.Trim();
                 if (string.IsNullOrWhiteSpace(manualEnemyId))
                     continue;
+                if (!HasRuntimeMonsterBinding(manualEnemyId))
+                    continue;
 
                 AddRespawnPoint(cell, manualEnemyId, setting.maxAlive, setting.spawnRadius);
                 reserved.Add(cell);
@@ -1012,7 +2429,7 @@ namespace World
             for (int i = 0; i < roster.Count; i++)
             {
                 StageMonsterSpawnEntry entry = roster[i];
-                if (!entry.enabled || string.IsNullOrWhiteSpace(entry.enemyId) || entry.monsterPrefab == null)
+                if (!entry.enabled || string.IsNullOrWhiteSpace(entry.enemyId) || !HasRuntimeMonsterBinding(entry.enemyId))
                     continue;
 
                 string id = entry.enemyId.Trim();
@@ -1077,6 +2494,8 @@ namespace World
             for (int i = 0; i < candidates.Count && assignmentIndex < autoEnemyAssignments.Count; i++)
             {
                 Vector2Int cell = candidates[i];
+                if (IsInsidePlayerSafeZone(cell))
+                    continue;
                 if (!IsFarEnough(cell, reserved, stageDefinition.MinRespawnPointSpacing))
                     continue;
 
@@ -1097,6 +2516,9 @@ namespace World
         private void AddRespawnPoint(Vector2Int cell, string enemyId, int maxAlive, float spawnRadius)
         {
             if (!IsWithinStageBounds(cell))
+                return;
+
+            if (IsInsidePlayerSafeZone(cell))
                 return;
 
             string resolvedEnemyId = string.IsNullOrWhiteSpace(enemyId) ? string.Empty : enemyId.Trim();
@@ -1125,7 +2547,7 @@ namespace World
             for (int i = 0; i < roster.Count; i++)
             {
                 StageMonsterSpawnEntry entry = roster[i];
-                if (!entry.enabled || string.IsNullOrWhiteSpace(entry.enemyId) || entry.monsterPrefab == null)
+                if (!entry.enabled || string.IsNullOrWhiteSpace(entry.enemyId) || !HasRuntimeMonsterBinding(entry.enemyId))
                     continue;
 
                 string id = entry.enemyId.Trim();
@@ -1147,6 +2569,8 @@ namespace World
                 reserved.Add(_respawnPoints[i].cell);
             for (int i = 0; i < _itemChests.Count; i++)
                 reserved.Add(_itemChests[i].cell);
+            for (int i = 0; i < _itemPickups.Count; i++)
+                reserved.Add(_itemPickups[i].cell);
 
             IReadOnlyList<StageObjectPoint> objectPoints = stageDefinition.ObjectPoints;
             for (int i = 0; i < objectPoints.Count; i++)
@@ -1159,6 +2583,8 @@ namespace World
 
                 string enemyId = string.IsNullOrWhiteSpace(point.enemyId) ? string.Empty : point.enemyId.Trim();
                 if (string.IsNullOrWhiteSpace(enemyId))
+                    continue;
+                if (!HasRuntimeMonsterBinding(enemyId))
                     continue;
 
                 int spawnCount = Mathf.Max(1, point.spawnCount);
@@ -1206,6 +2632,8 @@ namespace World
             for (int i = 0; i < candidates.Count && assignmentIndex < autoAssignments.Count; i++)
             {
                 Vector2Int cell = candidates[i];
+                if (IsInsidePlayerSafeZone(cell))
+                    continue;
                 if (!IsFarEnough(cell, reserved, minSpacing))
                     continue;
 
@@ -1223,6 +2651,9 @@ namespace World
             if (!IsWithinStageBounds(cell))
                 return;
 
+            if (IsInsidePlayerSafeZone(cell))
+                return;
+
             string resolvedEnemyId = string.IsNullOrWhiteSpace(enemyId) ? string.Empty : enemyId.Trim();
             if (string.IsNullOrWhiteSpace(resolvedEnemyId))
                 return;
@@ -1237,6 +2668,14 @@ namespace World
             };
             _preplacedEnemySpawns.Add(point);
             AddCellToRouteFloor(cell, Mathf.Max(0, stageDefinition.RouteWidth - 1), _hasStageMapBounds ? _stageMapBounds : null);
+        }
+
+        private bool IsInsidePlayerSafeZone(Vector2Int cell)
+        {
+            Vector2Int safeCenter = _stageEntranceCell;
+            int dx = Mathf.Abs(cell.x - safeCenter.x);
+            int dz = Mathf.Abs(cell.y - safeCenter.y);
+            return dx <= playerSafeRadiusCells && dz <= playerSafeRadiusCells;
         }
 
         private float ResolvePreplacedSpawnRadius(Dictionary<string, StageMonsterSpawnEntry> rosterById, string enemyId)
@@ -1261,6 +2700,58 @@ namespace World
             }
 
             return 3.5f;
+        }
+
+        private bool HasRuntimeMonsterBinding(string enemyId)
+        {
+            if (stageDefinition == null || stageDefinition.MonsterCatalog == null || string.IsNullOrWhiteSpace(enemyId))
+                return false;
+
+            IReadOnlyList<MonsterCatalogEntry> monsters = stageDefinition.MonsterCatalog.Monsters;
+            if (monsters == null)
+                return false;
+
+            string targetId = enemyId.Trim();
+            for (int i = 0; i < monsters.Count; i++)
+            {
+                MonsterCatalogEntry entry = monsters[i];
+                if (entry == null || string.IsNullOrWhiteSpace(entry.monsterId))
+                    continue;
+                if (!string.Equals(entry.monsterId.Trim(), targetId, StringComparison.OrdinalIgnoreCase))
+                    continue;
+                if (!entry.readyToUse)
+                    return false;
+
+                return entry.monsterAsset != null;
+            }
+
+            return false;
+        }
+
+        private static int ResolveRuntimeMonsterBindingHash(StageDefinition stage, string enemyId)
+        {
+            if (stage == null || stage.MonsterCatalog == null || string.IsNullOrWhiteSpace(enemyId))
+                return 0;
+
+            IReadOnlyList<MonsterCatalogEntry> monsters = stage.MonsterCatalog.Monsters;
+            if (monsters == null)
+                return 0;
+
+            string targetId = enemyId.Trim();
+            for (int i = 0; i < monsters.Count; i++)
+            {
+                MonsterCatalogEntry entry = monsters[i];
+                if (entry == null || string.IsNullOrWhiteSpace(entry.monsterId))
+                    continue;
+                if (!string.Equals(entry.monsterId.Trim(), targetId, StringComparison.OrdinalIgnoreCase))
+                    continue;
+                if (!entry.readyToUse)
+                    return 0;
+
+                return entry.monsterAsset != null ? entry.monsterAsset.GetInstanceID() : 0;
+            }
+
+            return 0;
         }
 
         private void BuildItemChestPoints(System.Random rng)
@@ -1291,6 +2782,21 @@ namespace World
                     continue;
 
                 AddItemChestPoint(cell, setting.chestId);
+                reserved.Add(cell);
+            }
+
+            IReadOnlyList<StageObjectPoint> objectPoints = stageDefinition.ObjectPoints;
+            for (int i = 0; i < objectPoints.Count; i++)
+            {
+                StageObjectPoint point = objectPoints[i];
+                if (point.type != StageObjectPointType.GoldBox)
+                    continue;
+
+                Vector2Int cell = point.cell;
+                if (!ContainsCell(mapBounds, cell) || reserved.Contains(cell))
+                    continue;
+
+                AddItemChestPoint(cell, point.chestId);
                 reserved.Add(cell);
             }
 
@@ -1331,6 +2837,40 @@ namespace World
             AddCellToRouteFloor(cell, Mathf.Max(0, stageDefinition.RouteWidth - 1), _hasStageMapBounds ? _stageMapBounds : null);
         }
 
+        private void BuildItemPickupPoints()
+        {
+            if (stageDefinition == null)
+                return;
+
+            RectInt mapBounds = stageDefinition.GetMapBounds();
+            IReadOnlyList<StageItemPickupSetting> manualSettings = stageDefinition.ManualItemPickupSettings;
+            for (int i = 0; i < manualSettings.Count; i++)
+            {
+                StageItemPickupSetting setting = manualSettings[i];
+                if (string.IsNullOrWhiteSpace(setting.itemId))
+                    continue;
+
+                Vector2Int cell = setting.cell;
+                if (!ContainsCell(mapBounds, cell))
+                    continue;
+
+                ItemPickupRuntimeData point = new ItemPickupRuntimeData
+                {
+                    cell = cell,
+                    pickupId = string.IsNullOrWhiteSpace(setting.pickupId)
+                        ? $"pickup_{cell.x}_{cell.y}_{setting.itemId.Trim()}"
+                        : setting.pickupId.Trim(),
+                    itemId = setting.itemId.Trim(),
+                    quantity = Mathf.Max(1, setting.quantity),
+                    displayName = string.IsNullOrWhiteSpace(setting.displayName) ? string.Empty : setting.displayName.Trim(),
+                    persistPickupState = setting.persistPickupState
+                };
+
+                _itemPickups.Add(point);
+                AddCellToRouteFloor(cell, Mathf.Max(0, stageDefinition.RouteWidth - 1), _hasStageMapBounds ? _stageMapBounds : null);
+            }
+        }
+
         private void BuildPlacedObjectsData(System.Random rng, RectInt mapBounds)
         {
             if (stageDefinition == null)
@@ -1346,6 +2886,7 @@ namespace World
                 switch (point.type)
                 {
                     case StageObjectPointType.Npc:
+                    case StageObjectPointType.Storage:
                         _placedObjectPoints.Add(point);
                         AddCellToRouteFloor(point.cell, Mathf.Max(0, stageDefinition.RouteWidth - 1), mapBounds);
                         break;
@@ -1360,11 +2901,40 @@ namespace World
                     continue;
 
                 _buildingPlacements.Add(placement);
-                AddCellToRouteFloor(placement.cell, Mathf.Max(0, stageDefinition.RouteWidth - 1), mapBounds);
+                if (placement.blocksNavigation)
+                    _blockingPlacementCells.Add(placement.cell);
+                else
+                    AddCellToRouteFloor(placement.cell, Mathf.Max(0, stageDefinition.RouteWidth - 1), mapBounds);
+            }
+
+            RebuildBlockedTileCells(mapBounds);
+            for (int i = 0; i < _buildingPlacements.Count; i++)
+            {
+                StageBuildingPlacement placement = _buildingPlacements[i];
+                if (!placement.blocksNavigation)
+                    continue;
+
+                _blockedTileCells.Add(placement.cell);
+                MarkMiniMapBlockedArea(placement.cell, ResolveMiniMapBlockedRadius(placement.prefab, placement.scale));
             }
 
             BuildAutoTreePlacements(rng, mapBounds);
-            Debug.Log($"[AdaptiveMapGenerator] Placed objects summary: authoredBuildings={buildingPlacements.Count}, runtimeBuildings={_buildingPlacements.Count}, objectPoints={_placedObjectPoints.Count}");
+            Debug.Log($"[AdaptiveMapGenerator] Placed objects summary: authoredBuildings={buildingPlacements.Count}, runtimeBuildings={_buildingPlacements.Count}, blockedTiles={_blockedTileCells.Count}, objectPoints={_placedObjectPoints.Count}");
+        }
+
+        private void RebuildBlockedTileCells(RectInt mapBounds)
+        {
+            _blockedTileCells.Clear();
+
+            for (int y = mapBounds.yMin; y < mapBounds.yMax; y++)
+            {
+                for (int x = mapBounds.xMin; x < mapBounds.xMax; x++)
+                {
+                    Vector2Int cell = new Vector2Int(x, y);
+                    if (ShouldPlaceWall(cell))
+                        _blockedTileCells.Add(cell);
+                }
+            }
         }
 
         private void BuildAutoTreePlacements(System.Random rng, RectInt mapBounds)
@@ -1387,11 +2957,6 @@ namespace World
             {
                 StageAutoObjectRule rule = rules[ruleIndex];
                 if (rule == null)
-                    continue;
-
-                int wanted = Mathf.Max(0, rule.objectCount);
-                totalWanted += wanted;
-                if (wanted <= 0)
                     continue;
 
                 IReadOnlyList<GameObject> prefabs = rule.prefabs;
@@ -1424,6 +2989,7 @@ namespace World
                 }
 
                 List<Vector2Int> candidates = new List<Vector2Int>((maxX - minX) * (maxY - minY));
+                bool useBlockedTileCandidates = !rule.allowOnRoad && _blockedTileCells.Count > 0;
                 for (int y = minY; y < maxY; y++)
                 {
                     for (int x = minX; x < maxX; x++)
@@ -1431,6 +2997,15 @@ namespace World
                         Vector2Int cell = new Vector2Int(x, y);
                         if (occupied.Contains(cell))
                             continue;
+
+                        if (useBlockedTileCandidates)
+                        {
+                            if (!_blockedTileCells.Contains(cell))
+                                continue;
+
+                            candidates.Add(cell);
+                            continue;
+                        }
 
                         bool isRoad = IsRoadLikeCell(cell);
                         if (!rule.allowOnRoad && isRoad)
@@ -1440,28 +3015,25 @@ namespace World
                     }
                 }
 
-                if (candidates.Count == 0 && !rule.allowOnRoad)
-                {
-                    for (int y = minY; y < maxY; y++)
-                    {
-                        for (int x = minX; x < maxX; x++)
-                        {
-                            Vector2Int cell = new Vector2Int(x, y);
-                            if (occupied.Contains(cell))
-                                continue;
-
-                            candidates.Add(cell);
-                        }
-                    }
-                }
-
                 if (candidates.Count == 0)
                 {
-                    Debug.LogWarning($"[AdaptiveMapGenerator] Auto object candidates are empty. Stage={stageDefinition.StageId}, rule={ruleName}, wanted={wanted}");
+                    Debug.LogWarning($"[AdaptiveMapGenerator] Auto object candidates are empty. Stage={stageDefinition.StageId}, rule={ruleName}");
                     continue;
                 }
 
-                Shuffle(candidates, rng);
+                int wanted = Mathf.Max(0, rule.objectCount);
+                float coverageRatio = Mathf.Clamp01(rule.coverageRatio);
+                if (coverageRatio > 0f)
+                    wanted = Mathf.Max(wanted, Mathf.RoundToInt(candidates.Count * coverageRatio));
+
+                totalWanted += wanted;
+                if (wanted <= 0)
+                    continue;
+
+                if (useBlockedTileCandidates)
+                    PrioritizeBlockedEdgeCandidates(candidates, rng);
+                else
+                    Shuffle(candidates, rng);
 
                 int minSpacing = Mathf.Max(1, rule.minSpacing);
                 HashSet<Vector2Int> rulePlaced = new HashSet<Vector2Int>();
@@ -1473,7 +3045,7 @@ namespace World
                     if (!IsFarEnough(cell, rulePlaced, minSpacing))
                         continue;
 
-                    if (!TryAddAutoObjectPlacement(rule, prefabs, cell, rng))
+                    if (!TryAddAutoObjectPlacement(rule, prefabs, cell, rng, ruleName))
                         continue;
 
                     occupied.Add(cell);
@@ -1487,7 +3059,7 @@ namespace World
                     if (occupied.Contains(cell))
                         continue;
 
-                    if (!TryAddAutoObjectPlacement(rule, prefabs, cell, rng))
+                    if (!TryAddAutoObjectPlacement(rule, prefabs, cell, rng, ruleName))
                         continue;
 
                     occupied.Add(cell);
@@ -1506,6 +3078,47 @@ namespace World
                 Debug.LogWarning($"[AdaptiveMapGenerator] Auto objects requested but none were placed. Stage={stageDefinition.StageId}");
         }
 
+        private void PrioritizeBlockedEdgeCandidates(List<Vector2Int> candidates, System.Random rng)
+        {
+            if (candidates == null || candidates.Count <= 1)
+                return;
+
+            List<Vector2Int> edgeCandidates = new List<Vector2Int>(candidates.Count);
+            List<Vector2Int> innerCandidates = new List<Vector2Int>(candidates.Count);
+            for (int i = 0; i < candidates.Count; i++)
+            {
+                Vector2Int cell = candidates[i];
+                if (IsBlockedEdgeCell(cell))
+                    edgeCandidates.Add(cell);
+                else
+                    innerCandidates.Add(cell);
+            }
+
+            Shuffle(edgeCandidates, rng);
+            Shuffle(innerCandidates, rng);
+            candidates.Clear();
+            candidates.AddRange(edgeCandidates);
+            candidates.AddRange(innerCandidates);
+        }
+
+        private bool IsBlockedEdgeCell(Vector2Int cell)
+        {
+            if (!_blockedTileCells.Contains(cell))
+                return false;
+
+            for (int i = 0; i < CardinalDirections.Length; i++)
+            {
+                Vector2Int neighbor = cell + CardinalDirections[i];
+                if (_hasStageMapBounds && !ContainsCell(_stageMapBounds, neighbor))
+                    return true;
+
+                if (!_blockedTileCells.Contains(neighbor) || IsRoadLikeCell(neighbor))
+                    return true;
+            }
+
+            return false;
+        }
+
         private HashSet<Vector2Int> BuildAutoObjectReservedCells()
         {
             HashSet<Vector2Int> reserved = new HashSet<Vector2Int>
@@ -1522,6 +3135,8 @@ namespace World
                 reserved.Add(_respawnPoints[i].cell);
             for (int i = 0; i < _itemChests.Count; i++)
                 reserved.Add(_itemChests[i].cell);
+            for (int i = 0; i < _itemPickups.Count; i++)
+                reserved.Add(_itemPickups[i].cell);
             for (int i = 0; i < _placedObjectPoints.Count; i++)
                 reserved.Add(_placedObjectPoints[i].cell);
             for (int i = 0; i < _buildingPlacements.Count; i++)
@@ -1530,7 +3145,7 @@ namespace World
             return reserved;
         }
 
-        private bool TryAddAutoObjectPlacement(StageAutoObjectRule rule, IReadOnlyList<GameObject> prefabs, Vector2Int cell, System.Random rng)
+        private bool TryAddAutoObjectPlacement(StageAutoObjectRule rule, IReadOnlyList<GameObject> prefabs, Vector2Int cell, System.Random rng, string ruleName)
         {
             GameObject prefab = PickRandomPrefab(prefabs, rng);
             if (prefab == null)
@@ -1547,10 +3162,103 @@ namespace World
                 prefab = prefab,
                 offset = new Vector3(0f, Mathf.Max(0f, rule.yOffset), 0f),
                 rotationEuler = new Vector3(0f, yaw, 0f),
-                scale = new Vector3(uniformScale, uniformScale, uniformScale)
+                scale = new Vector3(uniformScale, uniformScale, uniformScale),
+                blocksNavigation = !rule.allowOnRoad,
+                autoGenerated = true,
+                sourceRuleName = ruleName
             };
 
             _buildingPlacements.Add(placement);
+            if (!rule.allowOnRoad && !_blockedTileCells.Contains(cell))
+                MarkMiniMapBlockedArea(cell, ResolveMiniMapBlockedRadius(prefab, placement.scale));
+            return true;
+        }
+
+        private void MarkMiniMapBlockedArea(Vector2Int centerCell, int radius)
+        {
+            int clampedRadius = Mathf.Max(0, radius);
+            for (int dy = -clampedRadius; dy <= clampedRadius; dy++)
+            {
+                for (int dx = -clampedRadius; dx <= clampedRadius; dx++)
+                {
+                    Vector2Int cell = new Vector2Int(centerCell.x + dx, centerCell.y + dy);
+                    if (_hasStageMapBounds && !ContainsCell(_stageMapBounds, cell))
+                        continue;
+
+                    _miniMapBlockedCells.Add(cell);
+                }
+            }
+        }
+
+        private int ResolveMiniMapBlockedRadius(GameObject prefab, Vector3 scale)
+        {
+            float largestAxis = Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.z));
+            if (TryGetPrefabFootprintSize(prefab, out Vector2 footprint))
+            {
+                largestAxis = Mathf.Max(
+                    footprint.x * Mathf.Abs(scale.x),
+                    footprint.y * Mathf.Abs(scale.z));
+            }
+
+            float cellSize = Mathf.Max(0.01f, tileSize);
+            float radiusInCells = (largestAxis / cellSize) * 0.6f;
+            return Mathf.Clamp(Mathf.CeilToInt(radiusInCells), 1, 6);
+        }
+
+        private static bool TryGetPrefabFootprintSize(GameObject prefab, out Vector2 sizeXZ)
+        {
+            sizeXZ = Vector2.zero;
+            if (prefab == null)
+                return false;
+
+            Bounds? bounds = null;
+
+            Collider[] colliders = prefab.GetComponentsInChildren<Collider>(true);
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                Collider collider = colliders[i];
+                if (collider == null)
+                    continue;
+
+                Bounds colliderBounds = collider.bounds;
+                if (!bounds.HasValue)
+                    bounds = colliderBounds;
+                else
+                {
+                    Bounds merged = bounds.Value;
+                    merged.Encapsulate(colliderBounds.min);
+                    merged.Encapsulate(colliderBounds.max);
+                    bounds = merged;
+                }
+            }
+
+            if (!bounds.HasValue)
+            {
+                Renderer[] renderers = prefab.GetComponentsInChildren<Renderer>(true);
+                for (int i = 0; i < renderers.Length; i++)
+                {
+                    Renderer renderer = renderers[i];
+                    if (renderer == null)
+                        continue;
+
+                    Bounds rendererBounds = renderer.bounds;
+                    if (!bounds.HasValue)
+                        bounds = rendererBounds;
+                    else
+                    {
+                        Bounds merged = bounds.Value;
+                        merged.Encapsulate(rendererBounds.min);
+                        merged.Encapsulate(rendererBounds.max);
+                        bounds = merged;
+                    }
+                }
+            }
+
+            if (!bounds.HasValue)
+                return false;
+
+            Vector3 size = bounds.Value.size;
+            sizeXZ = new Vector2(Mathf.Max(0.1f, size.x), Mathf.Max(0.1f, size.z));
             return true;
         }
 
@@ -1679,7 +3387,7 @@ namespace World
                 RespawnPointRuntimeData point = _respawnPoints[i];
                 Vector2Int cell = point.cell;
                 Vector3 pos = CellToWorld(cell);
-                pos.y = GetCellTopY(cell);
+                pos.y = GetTerrainSurfaceY(cell, pos);
 
                 EnemySpawner.RuntimeRespawnPointConfig config = new EnemySpawner.RuntimeRespawnPointConfig
                 {
@@ -1696,7 +3404,7 @@ namespace World
             {
                 PreplacedEnemyRuntimeData point = _preplacedEnemySpawns[i];
                 Vector3 pos = CellToWorld(point.cell);
-                pos.y = GetCellTopY(point.cell);
+                pos.y = GetTerrainSurfaceY(point.cell, pos);
 
                 EnemySpawner.PreplacedEnemySpawnConfig config = new EnemySpawner.PreplacedEnemySpawnConfig
                 {
@@ -1710,6 +3418,8 @@ namespace World
                 preplacedConfigs.Add(config);
             }
 
+            float safeRadiusWorld = Mathf.Max(tileSize, (playerSafeRadiusCells + 1) * tileSize);
+            spawner.SetSpawnMinDistanceFromPlayer(safeRadiusWorld);
             spawner.SetRespawnPoints(configs);
             spawner.SetPreplacedEnemies(preplacedConfigs);
         }
@@ -1895,17 +3605,27 @@ namespace World
 
         private void AddPathAsRouteFloor(List<Vector2Int> path, int routeWidth, int padding, RectInt? mapBounds = null)
         {
-            int radius = Mathf.Max(0, (routeWidth - 1) + padding);
+            int coreRadius = Mathf.Max(0, routeWidth - 1);
+            int paddingRadius = Mathf.Max(0, padding);
             for (int i = 0; i < path.Count; i++)
-                AddCellToRouteFloor(path[i], radius, mapBounds);
+                AddCellToRouteFloor(path[i], coreRadius, paddingRadius, mapBounds, true);
         }
 
         private void AddCellToRouteFloor(Vector2Int cell, int radius, RectInt? mapBounds = null)
         {
-            for (int z = -radius; z <= radius; z++)
+            AddCellToRouteFloor(cell, radius, 0, mapBounds, false);
+        }
+
+        private void AddCellToRouteFloor(Vector2Int cell, int coreRadius, int paddingRadius, RectInt? mapBounds, bool allowOrganicPadding)
+        {
+            int outerRadius = Mathf.Max(0, coreRadius + paddingRadius);
+            for (int z = -outerRadius; z <= outerRadius; z++)
             {
-                for (int x = -radius; x <= radius; x++)
+                for (int x = -outerRadius; x <= outerRadius; x++)
                 {
+                    if (!ShouldIncludeRouteBrushOffset(cell, x, z, coreRadius, paddingRadius, allowOrganicPadding))
+                        continue;
+
                     Vector2Int expanded = new Vector2Int(cell.x + x, cell.y + z);
                     if (mapBounds.HasValue && !ContainsCell(mapBounds.Value, expanded))
                         continue;
@@ -1913,6 +3633,25 @@ namespace World
                     _routeFloorCells.Add(expanded);
                 }
             }
+        }
+
+        private bool ShouldIncludeRouteBrushOffset(Vector2Int center, int dx, int dz, int coreRadius, int paddingRadius, bool allowOrganicPadding)
+        {
+            float radialDistance = Mathf.Sqrt((dx * dx) + (dz * dz));
+            float coreThreshold = coreRadius <= 0 ? 0.35f : coreRadius + 0.15f;
+            if (radialDistance <= coreThreshold)
+                return true;
+
+            if (paddingRadius <= 0)
+                return false;
+
+            float outerThreshold = coreRadius + paddingRadius + 0.15f;
+            if (!allowOrganicPadding)
+                return radialDistance <= outerThreshold;
+
+            float jitter = (Hash01(center.x + dx, center.y + dz, seed + 701) * 2f - 1f) * 0.45f;
+            float axialBias = (dx == 0 || dz == 0) ? 0.12f : 0f;
+            return radialDistance <= outerThreshold + jitter + axialBias;
         }
 
         private bool IsAdaptiveDifficultyEnabled()
@@ -1925,8 +3664,9 @@ namespace World
             return !_hasStageMapBounds || ContainsCell(_stageMapBounds, cell);
         }
 
-        private void EnsureTilesAroundCenter()
+        private bool EnsureTilesAroundCenter()
         {
+            bool changed = false;
             for (int z = -activeRadius; z <= activeRadius; z++)
             {
                 for (int x = -activeRadius; x <= activeRadius; x++)
@@ -1941,11 +3681,14 @@ namespace World
                     bool wall = ShouldPlaceWall(cell);
                     GameObject tile = CreateTile(cell, wall);
                     _tiles[cell] = tile;
+                    changed = true;
                 }
             }
+
+            return changed;
         }
 
-        private void TrimFarTiles()
+        private bool TrimFarTiles()
         {
             List<Vector2Int> removeKeys = null;
             foreach (KeyValuePair<Vector2Int, GameObject> pair in _tiles)
@@ -1969,7 +3712,7 @@ namespace World
             }
 
             if (removeKeys == null)
-                return;
+                return false;
 
             for (int i = 0; i < removeKeys.Count; i++)
             {
@@ -1985,6 +3728,8 @@ namespace World
                 else
                     DestroyImmediate(tile);
             }
+
+            return removeKeys.Count > 0;
         }
 
         private bool ShouldPlaceWall(Vector2Int cell)
@@ -1992,6 +3737,8 @@ namespace World
             if (_hasStageMapBounds && !ContainsCell(_stageMapBounds, cell))
                 return true;
             if (IsBoundaryCell(cell))
+                return true;
+            if (_blockingPlacementCells.Contains(cell))
                 return true;
 
             if (_routeFloorCells.Contains(cell))
@@ -2044,6 +3791,11 @@ namespace World
                    cell.y == _stageMapBounds.yMax - 1;
         }
 
+        private bool ShouldHideBlockedTileVisuals()
+        {
+            return stageDefinition != null && stageDefinition.HideBlockedTileVisuals;
+        }
+
         private void ClampPlayerToStageBounds()
         {
             if (player == null || !_hasStageMapBounds)
@@ -2069,6 +3821,11 @@ namespace World
 
         private GameObject CreateTile(Vector2Int cell, bool wall)
         {
+            // Single chunk terrain covers the entire map — skip all tile generation (floor + wall)
+            // Trees placed in blocked areas act as natural obstacles instead
+            if (stageDefinition != null && stageDefinition.UseSingleChunkTerrain)
+                return null;
+
             float heightValue = GetCellHeightValue(cell);
             float topY = HeightToTopY(heightValue);
             Vector3 world = CellToWorld(cell);
@@ -2076,6 +3833,13 @@ namespace World
 
             if (wall)
             {
+                if (ShouldHideBlockedTileVisuals())
+                {
+                    GameObject hiddenWallTile = CreateHiddenBlockedTile(cell, world, topY);
+                    hiddenWallTile.name = $"HiddenWall_{tileId}_{cell.x}_{cell.y}";
+                    return hiddenWallTile;
+                }
+
                 GameObject wallTile;
                 if (wallPrefab != null)
                 {
@@ -2101,22 +3865,592 @@ namespace World
                 return connectorTile;
             }
 
+            if (ShouldUseGeneratedFloorChunkMesh(cell))
+                return null;
+
             GameObject floorTile;
+            bool useRelief = ShouldUseSurfaceRelief(cell);
             if (floorPrefab != null)
             {
                 floorTile = Instantiate(floorPrefab, new Vector3(world.x, topY, world.z), Quaternion.identity, tileRoot);
             }
             else
             {
-                floorTile = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                floorTile.transform.SetParent(tileRoot, true);
-                floorTile.transform.position = new Vector3(world.x, topY - floorThickness * 0.5f, world.z);
-                floorTile.transform.localScale = new Vector3(tileSize, floorThickness, tileSize);
+                floorTile = CreateGeneratedFloorTile(tileRoot, cell, world, topY, useRelief);
             }
 
             floorTile.name = $"Floor_{tileId}_{cell.x}_{cell.y}_{heightValue:0.0}";
             TryApplyMaterial(floorTile, ResolveTileMaterial(cell, false));
             return floorTile;
+        }
+
+        private GameObject CreateGeneratedFloorTile(Transform parent, Vector2Int cell, Vector3 world, float topY, bool useRelief)
+        {
+            GameObject floorTile = new GameObject();
+            floorTile.transform.SetParent(parent, true);
+            floorTile.transform.position = new Vector3(world.x, topY, world.z);
+            floorTile.transform.rotation = Quaternion.identity;
+            floorTile.transform.localScale = Vector3.one;
+
+            MeshFilter meshFilter = floorTile.AddComponent<MeshFilter>();
+            MeshRenderer meshRenderer = floorTile.AddComponent<MeshRenderer>();
+            MeshCollider meshCollider = floorTile.AddComponent<MeshCollider>();
+
+            Mesh mesh = BuildFloorMesh(cell, topY, useRelief);
+            meshFilter.sharedMesh = mesh;
+            meshCollider.sharedMesh = mesh;
+            meshRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+            meshRenderer.receiveShadows = true;
+
+            return floorTile;
+        }
+
+        private bool UsesGeneratedFloorChunkMeshes()
+        {
+            return floorPrefab == null;
+        }
+
+        private bool ShouldUseGeneratedFloorChunkMesh(Vector2Int cell)
+        {
+            if (!UsesGeneratedFloorChunkMeshes())
+                return false;
+            if (ShouldPlaceWall(cell))
+                return false;
+
+            return !IsConnectorHeightValue(GetCellHeightValue(cell));
+        }
+
+        private bool HasActiveGeneratedFloorChunkCell(Vector2Int cell)
+        {
+            return _tiles.ContainsKey(cell) && ShouldUseGeneratedFloorChunkMesh(cell);
+        }
+
+        private static Vector2Int GetGeneratedFloorChunkCoord(Vector2Int cell)
+        {
+            return new Vector2Int(
+                Mathf.FloorToInt(cell.x / (float)GeneratedFloorChunkSizeCells),
+                Mathf.FloorToInt(cell.y / (float)GeneratedFloorChunkSizeCells));
+        }
+
+        private static Vector2Int GetGeneratedFloorChunkMinCell(Vector2Int chunkCoord)
+        {
+            return new Vector2Int(
+                chunkCoord.x * GeneratedFloorChunkSizeCells,
+                chunkCoord.y * GeneratedFloorChunkSizeCells);
+        }
+
+        private Vector3 GetGeneratedFloorChunkOriginLocal(Vector2Int chunkCoord)
+        {
+            Vector2Int minCell = GetGeneratedFloorChunkMinCell(chunkCoord);
+            Vector3 worldOrigin = new Vector3(minCell.x * tileSize, 0f, minCell.y * tileSize);
+            return tileRoot != null ? tileRoot.InverseTransformPoint(worldOrigin) : worldOrigin;
+        }
+
+        private void EnsureGeneratedFloorChunkRoot()
+        {
+            if (_generatedFloorChunkRoot != null)
+                return;
+            if (tileRoot == null)
+                return;
+
+            Transform existing = tileRoot.Find("Generated_Floor_Chunks");
+            if (existing != null)
+            {
+                _generatedFloorChunkRoot = existing;
+                return;
+            }
+
+            GameObject root = new GameObject("Generated_Floor_Chunks");
+            root.transform.SetParent(tileRoot, false);
+            _generatedFloorChunkRoot = root.transform;
+        }
+
+        private void RefreshGeneratedFloorChunks()
+        {
+            ClearGeneratedFloorChunks();
+
+            if (stageDefinition != null && stageDefinition.UseSingleChunkTerrain)
+                return;
+
+            if (!UsesGeneratedFloorChunkMeshes() || tileRoot == null)
+                return;
+
+            Dictionary<Vector2Int, List<Vector2Int>> chunkCells = new Dictionary<Vector2Int, List<Vector2Int>>();
+            foreach (Vector2Int cell in _tiles.Keys)
+            {
+                if (!ShouldUseGeneratedFloorChunkMesh(cell))
+                    continue;
+
+                Vector2Int chunkCoord = GetGeneratedFloorChunkCoord(cell);
+                if (!chunkCells.TryGetValue(chunkCoord, out List<Vector2Int> cellsInChunk))
+                {
+                    cellsInChunk = new List<Vector2Int>();
+                    chunkCells.Add(chunkCoord, cellsInChunk);
+                }
+
+                cellsInChunk.Add(cell);
+            }
+
+            if (chunkCells.Count == 0)
+                return;
+
+            EnsureGeneratedFloorChunkRoot();
+            foreach (KeyValuePair<Vector2Int, List<Vector2Int>> pair in chunkCells)
+            {
+                Material[] materials;
+                Mesh mesh = BuildGeneratedFloorChunkMesh(pair.Key, pair.Value, out materials);
+                if (mesh == null)
+                    continue;
+
+                GameObject chunkObject = new GameObject($"Generated_Floor_Chunk_{pair.Key.x}_{pair.Key.y}");
+                chunkObject.transform.SetParent(_generatedFloorChunkRoot, false);
+                chunkObject.transform.localPosition = GetGeneratedFloorChunkOriginLocal(pair.Key);
+                chunkObject.transform.localRotation = Quaternion.identity;
+                chunkObject.transform.localScale = Vector3.one;
+
+                MeshFilter meshFilter = chunkObject.AddComponent<MeshFilter>();
+                MeshRenderer meshRenderer = chunkObject.AddComponent<MeshRenderer>();
+                MeshCollider meshCollider = chunkObject.AddComponent<MeshCollider>();
+
+                meshFilter.sharedMesh = mesh;
+                meshCollider.sharedMesh = mesh;
+                meshRenderer.sharedMaterials = materials;
+                meshRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+                meshRenderer.receiveShadows = true;
+
+                _generatedFloorChunkObjects[pair.Key] = chunkObject;
+            }
+        }
+
+        private void ClearGeneratedFloorChunks()
+        {
+            _generatedFloorChunkObjects.Clear();
+
+            if (_generatedFloorChunkRoot != null)
+            {
+                if (Application.isPlaying)
+                    Destroy(_generatedFloorChunkRoot.gameObject);
+                else
+                    DestroyImmediate(_generatedFloorChunkRoot.gameObject);
+
+                _generatedFloorChunkRoot = null;
+            }
+
+            if (tileRoot == null)
+                return;
+
+            Transform legacy = tileRoot.Find("Generated_Floor_Mesh");
+            if (legacy == null)
+                return;
+
+            if (Application.isPlaying)
+                Destroy(legacy.gameObject);
+            else
+                DestroyImmediate(legacy.gameObject);
+        }
+
+        private Mesh BuildGeneratedFloorChunkMesh(Vector2Int chunkCoord, List<Vector2Int> floorCells, out Material[] materials)
+        {
+            materials = Array.Empty<Material>();
+            if (floorCells == null || floorCells.Count == 0)
+                return null;
+
+            List<Vector3> vertices = new List<Vector3>(floorCells.Count * 96);
+            List<Vector2> uvs = new List<Vector2>(floorCells.Count * 96);
+            Dictionary<VertexKey, int> topVertexLookup = new Dictionary<VertexKey, int>();
+            List<Material> materialList = new List<Material>();
+            Dictionary<int, int> materialToSubmesh = new Dictionary<int, int>();
+            List<List<int>> submeshTriangles = new List<List<int>>();
+            float half = tileSize * 0.5f;
+            Transform rootTransform = tileRoot;
+            Vector3 chunkOriginLocal = GetGeneratedFloorChunkOriginLocal(chunkCoord);
+            Material fallbackFloorMaterial = floorMaterialA ?? floorMaterialB ?? wallMaterial;
+
+            int GetSubmeshIndex(Material material)
+            {
+                int materialId = material != null ? material.GetInstanceID() : int.MinValue;
+                if (materialToSubmesh.TryGetValue(materialId, out int existing))
+                    return existing;
+
+                int created = materialList.Count;
+                materialToSubmesh[materialId] = created;
+                materialList.Add(material);
+                submeshTriangles.Add(new List<int>());
+                return created;
+            }
+
+            int AddVertex(Vector3 position, Vector2 uv)
+            {
+                int index = vertices.Count;
+                vertices.Add(position);
+                uvs.Add(uv);
+                return index;
+            }
+
+            int AddSharedTopVertex(Vector3 position, Vector2 uv)
+            {
+                VertexKey key = new VertexKey(position);
+                if (topVertexLookup.TryGetValue(key, out int existing))
+                    return existing;
+
+                int created = AddVertex(position, uv);
+                topVertexLookup[key] = created;
+                return created;
+            }
+
+            void AddSideQuad(List<int> triangles, Vector3 topA, Vector3 topB, Vector3 bottomA, Vector3 bottomB, float u0, float u1)
+            {
+                int start = vertices.Count;
+                vertices.Add(topA);
+                vertices.Add(topB);
+                vertices.Add(bottomA);
+                vertices.Add(bottomB);
+
+                uvs.Add(new Vector2(u0, 1f));
+                uvs.Add(new Vector2(u1, 1f));
+                uvs.Add(new Vector2(u0, 0f));
+                uvs.Add(new Vector2(u1, 0f));
+
+                triangles.Add(start);
+                triangles.Add(start + 2);
+                triangles.Add(start + 1);
+                triangles.Add(start + 1);
+                triangles.Add(start + 2);
+                triangles.Add(start + 3);
+            }
+
+            for (int cellIndex = 0; cellIndex < floorCells.Count; cellIndex++)
+            {
+                Vector2Int cell = floorCells[cellIndex];
+                float topY = GetCellTopY(cell);
+                bool useRelief = ShouldUseSurfaceRelief(cell);
+                float reliefDepth = useRelief ? surfaceReliefAmplitude : 0f;
+                float bottomY = topY - floorThickness - reliefDepth;
+                int subdivisions = useRelief ? GeneratedFloorMeshSubdivisions : 1;
+                int vertsPerAxis = subdivisions + 1;
+                float invSubdivisions = 1f / subdivisions;
+
+                Material resolvedMaterial = ResolveTileMaterial(cell, false);
+                if (resolvedMaterial == null)
+                    resolvedMaterial = fallbackFloorMaterial;
+
+                int submeshIndex = GetSubmeshIndex(resolvedMaterial);
+                List<int> triangles = submeshTriangles[submeshIndex];
+
+                int[,] topIndices = new int[vertsPerAxis, vertsPerAxis];
+                int[,] bottomIndices = new int[vertsPerAxis, vertsPerAxis];
+
+                for (int z = 0; z <= subdivisions; z++)
+                {
+                    float tz = z * invSubdivisions;
+                    float worldZ = (cell.y * tileSize) + Mathf.Lerp(-half, half, tz);
+                    for (int x = 0; x <= subdivisions; x++)
+                    {
+                        float tx = x * invSubdivisions;
+                        float worldX = (cell.x * tileSize) + Mathf.Lerp(-half, half, tx);
+                        float worldSurfaceY = topY + (useRelief ? GetSurfaceReliefOffsetAtWorldPosition(worldX, worldZ) : 0f);
+                        Vector2 uv = new Vector2((cell.x + tx) / FloorTextureRepeatTiles, (cell.y + tz) / FloorTextureRepeatTiles);
+                        Vector3 topPosition = rootTransform != null
+                            ? rootTransform.InverseTransformPoint(new Vector3(worldX, worldSurfaceY, worldZ)) - chunkOriginLocal
+                            : new Vector3(worldX, worldSurfaceY, worldZ) - chunkOriginLocal;
+                        Vector3 bottomPosition = rootTransform != null
+                            ? rootTransform.InverseTransformPoint(new Vector3(worldX, bottomY, worldZ)) - chunkOriginLocal
+                            : new Vector3(worldX, bottomY, worldZ) - chunkOriginLocal;
+
+                        topIndices[x, z] = AddSharedTopVertex(topPosition, uv);
+                        bottomIndices[x, z] = AddVertex(bottomPosition, uv);
+                    }
+                }
+
+                for (int z = 0; z < subdivisions; z++)
+                {
+                    for (int x = 0; x < subdivisions; x++)
+                    {
+                        int topSW = topIndices[x, z];
+                        int topSE = topIndices[x + 1, z];
+                        int topNW = topIndices[x, z + 1];
+                        int topNE = topIndices[x + 1, z + 1];
+
+                        triangles.Add(topSW);
+                        triangles.Add(topNW);
+                        triangles.Add(topSE);
+                        triangles.Add(topSE);
+                        triangles.Add(topNW);
+                        triangles.Add(topNE);
+
+                        int bottomSW = bottomIndices[x, z];
+                        int bottomSE = bottomIndices[x + 1, z];
+                        int bottomNW = bottomIndices[x, z + 1];
+                        int bottomNE = bottomIndices[x + 1, z + 1];
+
+                        triangles.Add(bottomSW);
+                        triangles.Add(bottomSE);
+                        triangles.Add(bottomNW);
+                        triangles.Add(bottomSE);
+                        triangles.Add(bottomNE);
+                        triangles.Add(bottomNW);
+                    }
+                }
+
+                bool southOpen = !HasActiveGeneratedFloorChunkCell(cell + Vector2Int.down) || Mathf.Abs(GetCellTopY(cell + Vector2Int.down) - topY) > 0.001f;
+                bool northOpen = !HasActiveGeneratedFloorChunkCell(cell + Vector2Int.up) || Mathf.Abs(GetCellTopY(cell + Vector2Int.up) - topY) > 0.001f;
+                bool westOpen = !HasActiveGeneratedFloorChunkCell(cell + Vector2Int.left) || Mathf.Abs(GetCellTopY(cell + Vector2Int.left) - topY) > 0.001f;
+                bool eastOpen = !HasActiveGeneratedFloorChunkCell(cell + Vector2Int.right) || Mathf.Abs(GetCellTopY(cell + Vector2Int.right) - topY) > 0.001f;
+
+                if (southOpen)
+                {
+                    for (int x = 0; x < subdivisions; x++)
+                    {
+                        float u0 = x * invSubdivisions;
+                        float u1 = (x + 1) * invSubdivisions;
+                        AddSideQuad(
+                            triangles,
+                            vertices[topIndices[x + 1, 0]],
+                            vertices[topIndices[x, 0]],
+                            vertices[bottomIndices[x + 1, 0]],
+                            vertices[bottomIndices[x, 0]],
+                            u0,
+                            u1);
+                    }
+                }
+
+                if (northOpen)
+                {
+                    for (int x = 0; x < subdivisions; x++)
+                    {
+                        float u0 = x * invSubdivisions;
+                        float u1 = (x + 1) * invSubdivisions;
+                        AddSideQuad(
+                            triangles,
+                            vertices[topIndices[x, subdivisions]],
+                            vertices[topIndices[x + 1, subdivisions]],
+                            vertices[bottomIndices[x, subdivisions]],
+                            vertices[bottomIndices[x + 1, subdivisions]],
+                            u0,
+                            u1);
+                    }
+                }
+
+                if (westOpen)
+                {
+                    for (int z = 0; z < subdivisions; z++)
+                    {
+                        float u0 = z * invSubdivisions;
+                        float u1 = (z + 1) * invSubdivisions;
+                        AddSideQuad(
+                            triangles,
+                            vertices[topIndices[0, z]],
+                            vertices[topIndices[0, z + 1]],
+                            vertices[bottomIndices[0, z]],
+                            vertices[bottomIndices[0, z + 1]],
+                            u0,
+                            u1);
+                    }
+                }
+
+                if (eastOpen)
+                {
+                    for (int z = 0; z < subdivisions; z++)
+                    {
+                        float u0 = z * invSubdivisions;
+                        float u1 = (z + 1) * invSubdivisions;
+                        AddSideQuad(
+                            triangles,
+                            vertices[topIndices[subdivisions, z + 1]],
+                            vertices[topIndices[subdivisions, z]],
+                            vertices[bottomIndices[subdivisions, z + 1]],
+                            vertices[bottomIndices[subdivisions, z]],
+                            u0,
+                            u1);
+                    }
+                }
+            }
+
+            Mesh mesh = new Mesh
+            {
+                name = $"Generated_Floor_Chunk_Mesh_{chunkCoord.x}_{chunkCoord.y}"
+            };
+
+            if (vertices.Count > 65535)
+                mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
+
+            mesh.SetVertices(vertices);
+            mesh.SetUVs(0, uvs);
+            mesh.subMeshCount = submeshTriangles.Count;
+            for (int i = 0; i < submeshTriangles.Count; i++)
+                mesh.SetTriangles(submeshTriangles[i], i);
+
+            mesh.RecalculateNormals();
+            mesh.RecalculateBounds();
+
+            materials = materialList.ToArray();
+            if (fallbackFloorMaterial != null)
+            {
+                for (int i = 0; i < materials.Length; i++)
+                {
+                    if (materials[i] == null)
+                        materials[i] = fallbackFloorMaterial;
+                }
+            }
+
+            return mesh;
+        }
+
+        private GameObject CreateHiddenBlockedTile(Vector2Int cell, Vector3 world, float topY)
+        {
+            GameObject root = new GameObject();
+            root.transform.SetParent(tileRoot, true);
+            root.transform.position = Vector3.zero;
+            root.transform.rotation = Quaternion.identity;
+            root.transform.localScale = Vector3.one;
+
+            GameObject floorTile;
+            if (floorPrefab != null)
+            {
+                floorTile = Instantiate(floorPrefab, new Vector3(world.x, topY, world.z), Quaternion.identity, root.transform);
+            }
+            else
+            {
+                floorTile = CreateGeneratedFloorTile(root.transform, cell, world, topY, ShouldUseSurfaceRelief(cell));
+            }
+
+            floorTile.name = $"BlockedFloor_{cell.x}_{cell.y}";
+            TryApplyMaterial(floorTile, ResolveTileMaterial(cell, false));
+
+            GameObject blocker = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            blocker.name = "HiddenBlockedArea";
+            blocker.transform.SetParent(root.transform, true);
+            blocker.transform.position = new Vector3(world.x, topY + wallHeight * 0.5f, world.z);
+            blocker.transform.localScale = new Vector3(tileSize, wallHeight, tileSize);
+            SetRenderersEnabled(blocker, false);
+
+            return root;
+        }
+
+        private Mesh BuildFloorMesh(Vector2Int cell, float topY, bool useRelief)
+        {
+            float half = tileSize * 0.5f;
+            float reliefDepth = useRelief ? surfaceReliefAmplitude : 0f;
+            float bottomY = topY - floorThickness - reliefDepth;
+            const float tilesPerTextureRepeat = 4f;
+            int subdivisions = useRelief ? 6 : 1;
+            int vertsPerAxis = subdivisions + 1;
+            float invSubdivisions = 1f / subdivisions;
+            float bottomLocalY = bottomY - topY;
+
+            List<Vector3> vertices = new List<Vector3>((vertsPerAxis * vertsPerAxis * 2) + (subdivisions * 16));
+            List<Vector2> uvs = new List<Vector2>((vertsPerAxis * vertsPerAxis * 2) + (subdivisions * 16));
+            List<int> triangles = new List<int>((subdivisions * subdivisions * 12) + (subdivisions * 24));
+
+            int topStart = vertices.Count;
+            for (int z = 0; z <= subdivisions; z++)
+            {
+                float tz = z * invSubdivisions;
+                float localZ = Mathf.Lerp(-half, half, tz);
+                for (int x = 0; x <= subdivisions; x++)
+                {
+                    float tx = x * invSubdivisions;
+                    float localX = Mathf.Lerp(-half, half, tx);
+                    float localY = useRelief ? GetSurfaceReliefOffsetAtLocalPosition(cell, localX, localZ) : 0f;
+                    vertices.Add(new Vector3(localX, localY, localZ));
+                    uvs.Add(new Vector2((cell.x + tx) / tilesPerTextureRepeat, (cell.y + tz) / tilesPerTextureRepeat));
+                }
+            }
+
+            int bottomStart = vertices.Count;
+            for (int z = 0; z <= subdivisions; z++)
+            {
+                float tz = z * invSubdivisions;
+                float localZ = Mathf.Lerp(-half, half, tz);
+                for (int x = 0; x <= subdivisions; x++)
+                {
+                    float tx = x * invSubdivisions;
+                    float localX = Mathf.Lerp(-half, half, tx);
+                    vertices.Add(new Vector3(localX, bottomLocalY, localZ));
+                    uvs.Add(new Vector2((cell.x + tx) / tilesPerTextureRepeat, (cell.y + tz) / tilesPerTextureRepeat));
+                }
+            }
+
+            for (int z = 0; z < subdivisions; z++)
+            {
+                for (int x = 0; x < subdivisions; x++)
+                {
+                    int topSW = topStart + (z * vertsPerAxis) + x;
+                    int topSE = topSW + 1;
+                    int topNW = topSW + vertsPerAxis;
+                    int topNE = topNW + 1;
+
+                    triangles.Add(topSW);
+                    triangles.Add(topNW);
+                    triangles.Add(topSE);
+                    triangles.Add(topSE);
+                    triangles.Add(topNW);
+                    triangles.Add(topNE);
+
+                    int botSW = bottomStart + (z * vertsPerAxis) + x;
+                    int botSE = botSW + 1;
+                    int botNW = botSW + vertsPerAxis;
+                    int botNE = botNW + 1;
+
+                    triangles.Add(botSW);
+                    triangles.Add(botSE);
+                    triangles.Add(botNW);
+                    triangles.Add(botSE);
+                    triangles.Add(botNE);
+                    triangles.Add(botNW);
+                }
+            }
+
+            void AddSideQuad(Vector3 topA, Vector3 topB, Vector3 bottomA, Vector3 bottomB, float u0, float u1)
+            {
+                int start = vertices.Count;
+                vertices.Add(topA);
+                vertices.Add(topB);
+                vertices.Add(bottomA);
+                vertices.Add(bottomB);
+
+                uvs.Add(new Vector2(u0, 1f));
+                uvs.Add(new Vector2(u1, 1f));
+                uvs.Add(new Vector2(u0, 0f));
+                uvs.Add(new Vector2(u1, 0f));
+
+                triangles.Add(start);
+                triangles.Add(start + 2);
+                triangles.Add(start + 1);
+                triangles.Add(start + 1);
+                triangles.Add(start + 2);
+                triangles.Add(start + 3);
+            }
+
+            int TopIndex(int x, int z) => topStart + (z * vertsPerAxis) + x;
+            int BottomIndex(int x, int z) => bottomStart + (z * vertsPerAxis) + x;
+
+            for (int x = 0; x < subdivisions; x++)
+            {
+                float u0 = x * invSubdivisions;
+                float u1 = (x + 1) * invSubdivisions;
+                AddSideQuad(vertices[TopIndex(x + 1, 0)], vertices[TopIndex(x, 0)], vertices[BottomIndex(x + 1, 0)], vertices[BottomIndex(x, 0)], u0, u1);
+                AddSideQuad(vertices[TopIndex(x, subdivisions)], vertices[TopIndex(x + 1, subdivisions)], vertices[BottomIndex(x, subdivisions)], vertices[BottomIndex(x + 1, subdivisions)], u0, u1);
+            }
+
+            for (int z = 0; z < subdivisions; z++)
+            {
+                float u0 = z * invSubdivisions;
+                float u1 = (z + 1) * invSubdivisions;
+                AddSideQuad(vertices[TopIndex(0, z)], vertices[TopIndex(0, z + 1)], vertices[BottomIndex(0, z)], vertices[BottomIndex(0, z + 1)], u0, u1);
+                AddSideQuad(vertices[TopIndex(subdivisions, z + 1)], vertices[TopIndex(subdivisions, z)], vertices[BottomIndex(subdivisions, z + 1)], vertices[BottomIndex(subdivisions, z)], u0, u1);
+            }
+
+            Mesh mesh = new Mesh
+            {
+                name = $"ReliefFloor_{cell.x}_{cell.y}"
+            };
+            mesh.SetVertices(vertices);
+            mesh.SetUVs(0, uvs);
+            mesh.SetTriangles(triangles, 0);
+            mesh.RecalculateNormals();
+            mesh.RecalculateBounds();
+            return mesh;
         }
 
         private bool TryCreateConnectorTile(Vector2Int cell, Vector3 world, out GameObject connectorTile)
@@ -2225,6 +4559,297 @@ namespace World
             return HeightToTopY(GetCellHeightValue(cell));
         }
 
+        /// <summary>
+        /// 단일 메시 지형에서는 terrain generator의 실제 표면 Y를 반환하고,
+        /// 타일 기반 지형에서는 기존 GetCellTopY를 반환합니다.
+        /// </summary>
+        private float GetTerrainSurfaceY(Vector2Int cell, Vector3 worldPos)
+        {
+            if (stageDefinition != null && stageDefinition.UseSingleChunkTerrain && _terrainGenerator != null)
+                return _terrainGenerator.GetSurfaceHeight(worldPos.x, worldPos.z);
+            return GetCellTopY(cell);
+        }
+
+        private float GetWalkableSurfaceY(Vector2Int cell, Vector3 worldPosition)
+        {
+            return GetWalkableSurfaceY(cell, worldPosition, 0f, includeSurfaceRelief: true);
+        }
+
+        private float GetWalkableSurfaceY(Vector2Int cell, Vector3 worldPosition, float sampleRadius)
+        {
+            return GetWalkableSurfaceY(cell, worldPosition, sampleRadius, includeSurfaceRelief: true);
+        }
+
+        private float GetWalkableSurfaceY(Vector2Int cell, Vector3 worldPosition, float sampleRadius, bool includeSurfaceRelief)
+        {
+            float topY = GetCellTopY(cell);
+            if (!includeSurfaceRelief || !ShouldUseSurfaceRelief(cell))
+                return topY;
+            if (sampleRadius <= 0.0001f)
+                return topY + GetSurfaceReliefOffsetAtWorldPosition(worldPosition.x, worldPosition.z);
+
+            float centerHeight = topY;
+            float total = centerHeight + GetSurfaceReliefOffsetAtWorldPosition(worldPosition.x, worldPosition.z);
+            float weight = 2f;
+            float stepThreshold = Mathf.Max(0.05f, (stageDefinition != null ? stageDefinition.HeightStep : 1f) * 0.45f);
+            float radius = Mathf.Max(0.01f, sampleRadius);
+            float diagonal = radius * 0.70710678f;
+            Vector3[] offsets =
+            {
+                new Vector3(radius, 0f, 0f),
+                new Vector3(-radius, 0f, 0f),
+                new Vector3(0f, 0f, radius),
+                new Vector3(0f, 0f, -radius),
+                new Vector3(diagonal, 0f, diagonal),
+                new Vector3(diagonal, 0f, -diagonal),
+                new Vector3(-diagonal, 0f, diagonal),
+                new Vector3(-diagonal, 0f, -diagonal)
+            };
+
+            for (int i = 0; i < offsets.Length; i++)
+            {
+                Vector3 samplePos = worldPosition + offsets[i];
+                Vector2Int sampleCell = WorldToCell(samplePos);
+                if (!IsRoadCell(sampleCell) || !ShouldUseSurfaceRelief(sampleCell))
+                    continue;
+
+                float sampleTopY = GetCellTopY(sampleCell);
+                if (Mathf.Abs(sampleTopY - centerHeight) > stepThreshold)
+                    continue;
+
+                total += sampleTopY + GetSurfaceReliefOffsetAtWorldPosition(samplePos.x, samplePos.z);
+                weight += 1f;
+            }
+
+            return total / Mathf.Max(1f, weight);
+        }
+
+        private bool ShouldUseSurfaceRelief(Vector2Int cell)
+        {
+            if (!useSurfaceRelief || surfaceReliefAmplitude <= 0.0001f)
+                return false;
+            if (!IsRoadCell(cell))
+                return false;
+
+            float heightValue = GetCellHeightValue(cell);
+            return !IsConnectorHeightValue(heightValue);
+        }
+
+        private float GetSurfaceReliefOffsetAtLocalPosition(Vector2Int cell, float localX, float localZ)
+        {
+            float centerX = cell.x * tileSize;
+            float centerZ = cell.y * tileSize;
+            return GetSurfaceReliefOffsetAtWorldPosition(centerX + localX, centerZ + localZ);
+        }
+
+        private float GetSurfaceReliefOffsetAtWorldPosition(float worldX, float worldZ)
+        {
+            float tileScale = Mathf.Max(0.0001f, tileSize);
+            float sampleX = (worldX / tileScale) + 0.5f;
+            float sampleZ = (worldZ / tileScale) + 0.5f;
+            float nx = (sampleX + seed * 0.173f) * surfaceReliefNoiseScale;
+            float nz = (sampleZ - seed * 0.117f) * surfaceReliefNoiseScale;
+            float warpX = (Mathf.PerlinNoise(nx * 0.63f + 17.1f, nz * 0.63f - 9.4f) * 2f - 1f) * 0.42f;
+            float warpZ = (Mathf.PerlinNoise(nx * 0.63f - 23.8f, nz * 0.63f + 13.6f) * 2f - 1f) * 0.42f;
+            nx += warpX;
+            nz += warpZ;
+
+            float primary = Mathf.PerlinNoise(nx, nz) * 2f - 1f;
+            float detail = Mathf.PerlinNoise(nx * 1.91f + 11.7f, nz * 1.91f - 5.3f) * 2f - 1f;
+            float micro = Mathf.PerlinNoise(nx * 4.37f - 2.6f, nz * 4.37f + 8.9f) * 2f - 1f;
+            return (primary * 0.58f + detail * 0.27f + micro * 0.15f) * surfaceReliefAmplitude;
+        }
+
+        private void RequestNavMeshRebuild(bool immediate = false)
+        {
+            if (!bakeNavMeshOnGenerate)
+                return;
+
+            _navMeshDirty = true;
+            _scheduledNavMeshRebuildTime = !Application.isPlaying || immediate
+                ? 0f
+                : Time.unscaledTime + navMeshRebuildDelay;
+        }
+
+        private void TryProcessPendingNavMeshRebuild()
+        {
+            if (!_navMeshDirty)
+                return;
+            if (Application.isPlaying && Time.unscaledTime < _scheduledNavMeshRebuildTime)
+                return;
+
+            _navMeshDirty = false;
+            _scheduledNavMeshRebuildTime = 0f;
+            RebuildNavMesh();
+        }
+
+        private void ClearNavMeshData()
+        {
+            _navMeshAsyncOp = null;
+            if (_navMeshInstance.valid)
+                NavMesh.RemoveNavMeshData(_navMeshInstance);
+
+            _navMeshInstance = default;
+            _navMeshData = null;
+        }
+
+        private void GetWalkableCellVerticalBounds(Vector2Int cell, out float minY, out float maxY)
+        {
+            float heightValue = GetCellHeightValue(cell);
+            if (IsConnectorHeightValue(heightValue))
+            {
+                float lowY = HeightToTopY(Mathf.Floor(heightValue)) - floorThickness;
+                float highY = HeightToTopY(Mathf.Ceil(heightValue));
+                minY = Mathf.Min(lowY, highY - floorThickness);
+                maxY = Mathf.Max(lowY + floorThickness, highY);
+                return;
+            }
+
+            float topY = GetCellTopY(cell);
+            float relief = ShouldUseSurfaceRelief(cell) ? surfaceReliefAmplitude : 0f;
+            minY = topY - floorThickness - relief;
+            maxY = topY + relief;
+        }
+
+        [ContextMenu("Rebuild NavMesh from Tiles")]
+        public void RebuildNavMesh()
+        {
+            if (!bakeNavMeshOnGenerate || tileRoot == null)
+            {
+                ClearNavMeshData();
+                return;
+            }
+
+            ClearNavMeshData();
+
+            var sources = new List<NavMeshBuildSource>();
+            float minY = float.PositiveInfinity;
+            float maxY = float.NegativeInfinity;
+            foreach (Vector2Int cell in _tiles.Keys)
+            {
+                if (ShouldPlaceWall(cell))
+                    continue;
+
+                GetWalkableCellVerticalBounds(cell, out float cellMinY, out float cellMaxY);
+                minY = Mathf.Min(minY, cellMinY);
+                maxY = Mathf.Max(maxY, cellMaxY);
+            }
+
+            if (_generatedFloorChunkRoot != null)
+            {
+                MeshFilter[] floorMeshFilters = _generatedFloorChunkRoot.GetComponentsInChildren<MeshFilter>(true);
+                for (int i = 0; i < floorMeshFilters.Length; i++)
+                {
+                    MeshFilter mf = floorMeshFilters[i];
+                    if (mf == null || mf.sharedMesh == null)
+                        continue;
+
+                    sources.Add(new NavMeshBuildSource
+                    {
+                        shape = NavMeshBuildSourceShape.Mesh,
+                        sourceObject = mf.sharedMesh,
+                        transform = mf.transform.localToWorldMatrix,
+                        area = 0
+                    });
+                }
+            }
+
+            foreach (KeyValuePair<Vector2Int, GameObject> pair in _tiles)
+            {
+                if (pair.Value == null || ShouldPlaceWall(pair.Key))
+                    continue;
+
+                MeshFilter[] meshFilters = pair.Value.GetComponentsInChildren<MeshFilter>(true);
+                for (int i = 0; i < meshFilters.Length; i++)
+                {
+                    MeshFilter mf = meshFilters[i];
+                    if (mf == null || mf.sharedMesh == null)
+                        continue;
+
+                    sources.Add(new NavMeshBuildSource
+                    {
+                        shape = NavMeshBuildSourceShape.Mesh,
+                        sourceObject = mf.sharedMesh,
+                        transform = mf.transform.localToWorldMatrix,
+                        area = 0
+                    });
+                }
+            }
+
+            // Single chunk terrain: terrain mesh를 NavMesh source로 추가, 전체 맵 범위로 bake
+            if (stageDefinition != null && stageDefinition.UseSingleChunkTerrain && _terrainGenerator != null)
+            {
+                MeshFilter terrainMf = _terrainGenerator.GetComponent<MeshFilter>();
+                if (terrainMf != null && terrainMf.sharedMesh != null)
+                {
+                    sources.Add(new NavMeshBuildSource
+                    {
+                        shape = NavMeshBuildSourceShape.Mesh,
+                        sourceObject = terrainMf.sharedMesh,
+                        transform = terrainMf.transform.localToWorldMatrix,
+                        area = 0
+                    });
+                }
+            }
+
+            if (sources.Count == 0)
+                return;
+
+            Bounds bounds;
+            if (stageDefinition != null && stageDefinition.UseSingleChunkTerrain)
+            {
+                // 맵 전체를 한 번에 bake
+                RectInt mapBounds = stageDefinition.GetMapBounds();
+                float mapWorldW = mapBounds.width * tileSize;
+                float mapWorldH = mapBounds.height * tileSize;
+                float mapCenterX = (mapBounds.xMin + mapBounds.xMax) * 0.5f * tileSize;
+                float mapCenterZ = (mapBounds.yMin + mapBounds.yMax) * 0.5f * tileSize;
+                float heightRange = stageDefinition.HeightMaxValue * stageDefinition.HeightStep
+                                    + stageDefinition.SurfaceReliefAmplitude + navMeshAgentHeight + 1f;
+                bounds = new Bounds(
+                    new Vector3(mapCenterX, floorY + heightRange * 0.5f, mapCenterZ),
+                    new Vector3(mapWorldW + tileSize * 2f, heightRange * 2f, mapWorldH + tileSize * 2f)
+                );
+            }
+            else
+            {
+                float worldRadius = (keepRadius + 2) * tileSize;
+                float centerY = float.IsInfinity(minY) || float.IsInfinity(maxY)
+                    ? floorY
+                    : (minY + maxY) * 0.5f;
+                float sizeY = float.IsInfinity(minY) || float.IsInfinity(maxY)
+                    ? wallHeight + floorThickness * 2f + 2f
+                    : Mathf.Max(2f, (maxY - minY) + Mathf.Max(1f, navMeshAgentHeight) + 0.5f);
+                bounds = new Bounds(
+                    new Vector3(_centerCell.x * tileSize, centerY, _centerCell.y * tileSize),
+                    new Vector3(worldRadius * 2f, sizeY, worldRadius * 2f)
+                );
+            }
+
+            NavMeshBuildSettings settings = NavMesh.GetSettingsByID(0);
+            settings.agentRadius = navMeshAgentRadius;
+            settings.agentHeight = navMeshAgentHeight;
+            settings.agentSlope = navMeshMaxSlope;
+            settings.agentClimb = navMeshStepHeight;
+
+            if (stageDefinition != null && stageDefinition.UseSingleChunkTerrain)
+            {
+                // 맵 전체 bake — 비동기로 처리해서 메인 스레드 블록 없음
+                if (_navMeshData == null)
+                {
+                    _navMeshData = new NavMeshData();
+                    _navMeshInstance = NavMesh.AddNavMeshData(_navMeshData);
+                }
+                _navMeshAsyncOp = NavMeshBuilder.UpdateNavMeshDataAsync(_navMeshData, settings, sources, bounds);
+            }
+            else
+            {
+                _navMeshData = NavMeshBuilder.BuildNavMeshData(settings, sources, bounds, Vector3.zero, Quaternion.identity);
+                if (_navMeshData != null)
+                    _navMeshInstance = NavMesh.AddNavMeshData(_navMeshData);
+            }
+        }
+
         private string GetTileId(Vector2Int cell, bool wall)
         {
             if (_cellTileIds.TryGetValue(cell, out string tileId) && !string.IsNullOrWhiteSpace(tileId))
@@ -2238,6 +4863,20 @@ namespace World
 
         private Material ResolveTileMaterial(Vector2Int cell, bool wall)
         {
+            if (stageDefinition != null)
+            {
+                if (wall && stageDefinition.DefaultWallMaterialOverride != null)
+                    return stageDefinition.DefaultWallMaterialOverride;
+
+                if (!wall)
+                {
+                    if (_mainRouteTileCells.Contains(cell) && stageDefinition.MainRouteMaterialOverride != null)
+                        return stageDefinition.MainRouteMaterialOverride;
+                    if (stageDefinition.DefaultGroundMaterialOverride != null)
+                        return stageDefinition.DefaultGroundMaterialOverride;
+                }
+            }
+
             StageTileMode mode = wall ? StageTileMode.Wall : StageTileMode.Road;
             string tileId = GetTileId(cell, wall);
             if (tilePaletteCatalog != null &&
@@ -2292,6 +4931,19 @@ namespace World
             Renderer renderer = go.GetComponentInChildren<Renderer>();
             if (renderer != null)
                 renderer.sharedMaterial = material;
+        }
+
+        private static void SetRenderersEnabled(GameObject go, bool enabled)
+        {
+            if (go == null)
+                return;
+
+            Renderer[] renderers = go.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                if (renderers[i] != null)
+                    renderers[i].enabled = enabled;
+            }
         }
 
         private void UpdateMotionSample()
@@ -2437,6 +5089,8 @@ namespace World
 
             CreateEntranceOrExitMarker(_stageEntranceCell, "Entrance", entranceMarkerPrefab, PrimitiveType.Capsule);
             CreateEntranceOrExitMarker(_stageExitCell, "Exit", exitMarkerPrefab, PrimitiveType.Capsule);
+            CreateStageTransitionCorridor(_stageEntranceCell, true);
+            CreateStageTransitionCorridor(_stageExitCell, false);
 
             for (int i = 0; i < _savePointCells.Count; i++)
                 CreateSavePointMarker(_savePointCells[i], i);
@@ -2449,6 +5103,9 @@ namespace World
 
             for (int i = 0; i < _itemChests.Count; i++)
                 CreateItemChestMarker(_itemChests[i], i);
+
+            for (int i = 0; i < _itemPickups.Count; i++)
+                CreateItemPickupMarker(_itemPickups[i], i);
 
             RebuildPlacedObjects();
         }
@@ -2551,6 +5208,10 @@ namespace World
 
         private bool IsWithinObjectStreamingRange(Vector2Int cell, int range)
         {
+            // 단일 메시 지형은 맵 전체가 항상 활성화 — 모든 오브젝트를 항상 스폰
+            if (stageDefinition != null && stageDefinition.UseSingleChunkTerrain)
+                return true;
+
             int dx = Mathf.Abs(cell.x - _centerCell.x);
             int dz = Mathf.Abs(cell.y - _centerCell.y);
             return dx <= range && dz <= range;
@@ -2573,12 +5234,15 @@ namespace World
                 return null;
 
             Vector3 basePos = CellToWorld(placement.cell);
-            basePos.y = GetCellTopY(placement.cell);
+            basePos.y = stageDefinition != null && stageDefinition.UseSingleChunkTerrain && _terrainGenerator != null
+                ? _terrainGenerator.GetSurfaceHeight(basePos.x, basePos.z)
+                : GetCellTopY(placement.cell);
             Vector3 worldPos = basePos + placement.offset;
             Quaternion rot = Quaternion.Euler(placement.rotationEuler);
 
             GameObject spawned = InstantiateWorldObject(placement.prefab, worldPos, rot, placement.scale);
-            spawned.name = $"Building_{index}_{placement.cell.x}_{placement.cell.y}";
+            spawned.name = $"VillageProp_{index}_{placement.cell.x}_{placement.cell.y}";
+            ConfigureBlockedPlacementCollision(spawned, placement.cell);
             return spawned;
         }
 
@@ -2586,7 +5250,8 @@ namespace World
         {
             string id = GetObjectPointId(point);
             Vector3 basePos = CellToWorld(point.cell);
-            basePos.y = GetCellTopY(point.cell);
+            float surfaceY = GetTerrainSurfaceY(point.cell, basePos);
+            basePos.y = surfaceY;
 
             if (TryResolveObjectPrefab(point.type, id, out StageNamedPrefabEntry entry) &&
                 entry != null &&
@@ -2597,11 +5262,56 @@ namespace World
                 Vector3 scale = entry.scale == Vector3.zero ? Vector3.one : entry.scale;
                 GameObject spawned = InstantiateWorldObject(entry.prefab, pos, rot, scale);
                 spawned.name = $"{point.type}_{id}_{index}_{point.cell.x}_{point.cell.y}";
+                if (point.type == StageObjectPointType.Storage)
+                    SnapObjectBottomToSurface(spawned, surfaceY + Mathf.Max(0f, entry.offset.y));
+                ConfigureObjectPointRuntime(spawned, point);
                 return spawned;
             }
 
             GameObject fallback = CreateFallbackObject(point, index, basePos);
+            if (point.type == StageObjectPointType.Storage)
+                SnapObjectBottomToSurface(fallback, surfaceY);
+            ConfigureObjectPointRuntime(fallback, point);
             return fallback;
+        }
+
+        private static void SnapObjectBottomToSurface(GameObject spawned, float surfaceY)
+        {
+            if (spawned == null)
+                return;
+
+            if (!TryCalculateLocalBounds(spawned.transform, out Bounds localBounds))
+                return;
+
+            Vector3 localBottom = new Vector3(localBounds.center.x, localBounds.min.y, localBounds.center.z);
+            float bottomY = spawned.transform.TransformPoint(localBottom).y;
+            float deltaY = surfaceY - bottomY;
+            if (Mathf.Abs(deltaY) <= 0.001f)
+                return;
+
+            spawned.transform.position += Vector3.up * deltaY;
+        }
+
+        private void ConfigureObjectPointRuntime(GameObject spawned, StageObjectPoint point)
+        {
+            if (spawned == null)
+                return;
+
+            switch (point.type)
+            {
+                case StageObjectPointType.Npc:
+                    EnsureTriggerVolume(spawned, 1.2f);
+                    StageNpcStoryTrigger npcTrigger = spawned.GetComponent<StageNpcStoryTrigger>();
+                    if (npcTrigger == null)
+                        npcTrigger = spawned.AddComponent<StageNpcStoryTrigger>();
+                    npcTrigger.Configure(point.npcId);
+                    break;
+                case StageObjectPointType.Storage:
+                    EnsureTriggerVolume(spawned, 1.3f);
+                    if (spawned.GetComponent<StageStoragePoint>() == null)
+                        spawned.AddComponent<StageStoragePoint>();
+                    break;
+            }
         }
 
         private bool TryResolveObjectPrefab(StageObjectPointType type, string id, out StageNamedPrefabEntry entry)
@@ -2619,6 +5329,8 @@ namespace World
             {
                 case StageObjectPointType.Npc:
                     return string.IsNullOrWhiteSpace(point.npcId) ? "npc_01" : point.npcId.Trim();
+                case StageObjectPointType.Storage:
+                    return string.IsNullOrWhiteSpace(point.note) ? "village_storage" : point.note.Trim();
                 case StageObjectPointType.BossPoint:
                     return string.IsNullOrWhiteSpace(point.enemyId) ? "boss_01" : point.enemyId.Trim();
                 case StageObjectPointType.Enemy:
@@ -2637,6 +5349,10 @@ namespace World
                     primitive = PrimitiveType.Cylinder;
                     color = new Color(0.35f, 0.8f, 1f, 1f);
                     break;
+                case StageObjectPointType.Storage:
+                    primitive = PrimitiveType.Cube;
+                    color = new Color(0.65f, 0.45f, 0.24f, 1f);
+                    break;
                 case StageObjectPointType.BossPoint:
                     primitive = PrimitiveType.Cube;
                     color = new Color(0.8f, 0.2f, 0.95f, 1f);
@@ -2650,8 +5366,9 @@ namespace World
 
             GameObject go = GameObject.CreatePrimitive(primitive);
             go.transform.SetParent(_objectRoot, true);
-            go.transform.position = worldPos + new Vector3(0f, 0.8f, 0f);
-            go.transform.localScale = new Vector3(0.8f, 1.6f, 0.8f);
+            bool isStorage = point.type == StageObjectPointType.Storage;
+            go.transform.position = worldPos + new Vector3(0f, isStorage ? 0.45f : 0.8f, 0f);
+            go.transform.localScale = isStorage ? new Vector3(1.4f, 0.9f, 1.0f) : new Vector3(0.8f, 1.6f, 0.8f);
             go.name = $"{point.type}_Fallback_{index}_{point.cell.x}_{point.cell.y}";
 
             Renderer renderer = go.GetComponent<Renderer>();
@@ -2672,28 +5389,212 @@ namespace World
             return go;
         }
 
+        private void ConfigureBlockedPlacementCollision(GameObject spawned, Vector2Int cell)
+        {
+            if (spawned == null || !_blockedTileCells.Contains(cell))
+                return;
+
+            Bounds localBounds;
+            bool hasBounds = TryCalculateLocalBounds(spawned.transform, out localBounds);
+            if (!HasSolidCollider(spawned))
+            {
+                BoxCollider collider = spawned.AddComponent<BoxCollider>();
+                collider.isTrigger = false;
+
+                if (!hasBounds)
+                {
+                    float footprint = Mathf.Max(0.35f, tileSize * 0.75f);
+                    localBounds = new Bounds(
+                        new Vector3(0f, Mathf.Max(0.6f, wallHeight * 0.5f), 0f),
+                        new Vector3(footprint, Mathf.Max(1.2f, wallHeight), footprint));
+                    hasBounds = true;
+                }
+
+                Vector3 size = localBounds.size;
+                size.x = Mathf.Max(0.35f, size.x * 0.85f);
+                size.y = Mathf.Max(1.2f, size.y);
+                size.z = Mathf.Max(0.35f, size.z * 0.85f);
+                collider.center = localBounds.center;
+                collider.size = size;
+
+                localBounds = new Bounds(collider.center, collider.size);
+            }
+
+            if (hasBounds)
+                EnsureNavMeshObstacle(spawned, localBounds);
+        }
+
+        private void EnsureNavMeshObstacle(GameObject spawned, Bounds localBounds)
+        {
+            NavMeshObstacle obstacle = spawned.GetComponent<NavMeshObstacle>();
+            if (obstacle == null)
+                obstacle = spawned.AddComponent<NavMeshObstacle>();
+
+            Vector3 size = localBounds.size;
+            size.x = Mathf.Max(0.35f, size.x * 0.85f);
+            size.y = Mathf.Max(navMeshAgentHeight, size.y);
+            size.z = Mathf.Max(0.35f, size.z * 0.85f);
+
+            obstacle.shape = NavMeshObstacleShape.Box;
+            obstacle.center = localBounds.center;
+            obstacle.size = size;
+            obstacle.carving = true;
+            obstacle.carveOnlyStationary = true;
+        }
+
+        private static bool HasSolidCollider(GameObject root)
+        {
+            if (root == null)
+                return false;
+
+            Collider[] colliders = root.GetComponentsInChildren<Collider>(true);
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                Collider collider = colliders[i];
+                if (collider != null && collider.enabled && !collider.isTrigger)
+                    return true;
+            }
+
+            return false;
+        }
+
+        private static bool TryCalculateLocalBounds(Transform root, out Bounds localBounds)
+        {
+            localBounds = default;
+            if (root == null)
+                return false;
+
+            bool hasBounds = false;
+            Collider[] colliders = root.GetComponentsInChildren<Collider>(true);
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                Collider collider = colliders[i];
+                if (collider == null || !collider.enabled || collider.isTrigger)
+                    continue;
+
+                EncapsulateWorldBounds(root, collider.bounds, ref localBounds, ref hasBounds);
+            }
+
+            if (hasBounds)
+                return true;
+
+            Renderer[] renderers = root.GetComponentsInChildren<Renderer>(true);
+            for (int i = 0; i < renderers.Length; i++)
+            {
+                Renderer renderer = renderers[i];
+                if (renderer == null || !renderer.enabled)
+                    continue;
+
+                EncapsulateWorldBounds(root, renderer.bounds, ref localBounds, ref hasBounds);
+            }
+
+            return hasBounds;
+        }
+
+        private static void EncapsulateWorldBounds(Transform root, Bounds worldBounds, ref Bounds localBounds, ref bool hasBounds)
+        {
+            Vector3 center = worldBounds.center;
+            Vector3 extents = worldBounds.extents;
+
+            EncapsulateLocalPoint(root, center + new Vector3(-extents.x, -extents.y, -extents.z), ref localBounds, ref hasBounds);
+            EncapsulateLocalPoint(root, center + new Vector3(-extents.x, -extents.y, extents.z), ref localBounds, ref hasBounds);
+            EncapsulateLocalPoint(root, center + new Vector3(-extents.x, extents.y, -extents.z), ref localBounds, ref hasBounds);
+            EncapsulateLocalPoint(root, center + new Vector3(-extents.x, extents.y, extents.z), ref localBounds, ref hasBounds);
+            EncapsulateLocalPoint(root, center + new Vector3(extents.x, -extents.y, -extents.z), ref localBounds, ref hasBounds);
+            EncapsulateLocalPoint(root, center + new Vector3(extents.x, -extents.y, extents.z), ref localBounds, ref hasBounds);
+            EncapsulateLocalPoint(root, center + new Vector3(extents.x, extents.y, -extents.z), ref localBounds, ref hasBounds);
+            EncapsulateLocalPoint(root, center + new Vector3(extents.x, extents.y, extents.z), ref localBounds, ref hasBounds);
+        }
+
+        private static void EncapsulateLocalPoint(Transform root, Vector3 worldPoint, ref Bounds localBounds, ref bool hasBounds)
+        {
+            Vector3 localPoint = root.InverseTransformPoint(worldPoint);
+            if (!hasBounds)
+            {
+                localBounds = new Bounds(localPoint, Vector3.zero);
+                hasBounds = true;
+                return;
+            }
+
+            localBounds.Encapsulate(localPoint);
+        }
+
         private void CreateEntranceOrExitMarker(Vector2Int cell, string label, GameObject prefab, PrimitiveType fallback)
         {
+            bool isEntrance = string.Equals(label, "Entrance", StringComparison.OrdinalIgnoreCase);
+            bool isExit = string.Equals(label, "Exit", StringComparison.OrdinalIgnoreCase);
             Vector3 pos = CellToWorld(cell);
-            pos.y = GetCellTopY(cell) + markerYOffset;
-            GameObject marker = InstantiateMarker(prefab, fallback, pos, new Vector3(0.7f, 1.1f, 0.7f));
+            float baseYOffset = isEntrance ? 0.02f : isExit ? 0.08f : markerYOffset;
+            pos.y = GetCellTopY(cell) + baseYOffset;
+            PrimitiveType markerPrimitive = isEntrance || isExit ? PrimitiveType.Cylinder : fallback;
+            Vector3 markerScale = isEntrance
+                ? new Vector3(0.9f, 0.02f, 0.9f)
+                : isExit
+                    ? new Vector3(0.85f, 0.06f, 0.85f)
+                    : new Vector3(0.7f, 1.1f, 0.7f);
+            GameObject marker = InstantiateMarker(prefab, markerPrimitive, pos, markerScale);
+            if (marker == null) return;
             marker.name = $"{label}_{cell.x}_{cell.y}";
+            DisableCollidersInChildren(marker.transform);
+            Collider markerCollider = marker.GetComponent<Collider>();
+            if (markerCollider != null)
+                markerCollider.enabled = false;
 
-            if (string.Equals(label, "Exit", StringComparison.OrdinalIgnoreCase))
+            string targetStageId = isEntrance ? GetEntranceTargetStageId(cell) : isExit ? GetOutTargetStageId(cell) : string.Empty;
+            if (!string.IsNullOrWhiteSpace(targetStageId))
             {
                 ApplyCatalogMarkerVisual(marker, true);
-                string targetStageId = GetOutTargetStageId(cell);
-                if (!string.IsNullOrWhiteSpace(targetStageId))
-                {
-                    EnsureTriggerVolume(marker, 1.3f);
-                    StagePortal portal = marker.GetComponent<StagePortal>();
-                    if (portal == null)
-                        portal = marker.AddComponent<StagePortal>();
-                    portal.Configure(targetStageId);
-                }
+                EnsureTriggerVolume(marker, isEntrance ? 1.5f : 1.35f);
+
+                StagePortal portal = marker.GetComponent<StagePortal>();
+                if (portal == null)
+                    portal = marker.AddComponent<StagePortal>();
+
+                string portalLinkId = GetPortalLinkId(isEntrance ? StageObjectPointType.Entry : StageObjectPointType.Out, cell);
+
+                portal.Configure(
+                    targetStageId,
+                    portalLinkId,
+                    isEntrance ? StagePortalRole.Entry : StagePortalRole.Out,
+                    false,
+                    true);
             }
 
             _markers.Add(marker);
+        }
+
+        private string GetEntranceTargetStageId(Vector2Int cell)
+        {
+            if (stageDefinition == null)
+                return string.Empty;
+
+            // Village entrances are spawn/decor anchors, not backlinks to the previous region.
+            if (stageDefinition.MapArchetype == StageMapArchetype.Village)
+                return string.Empty;
+
+            string fromObjectPoint = string.Empty;
+            IReadOnlyList<StageObjectPoint> objectPoints = stageDefinition.ObjectPoints;
+            for (int i = 0; i < objectPoints.Count; i++)
+            {
+                StageObjectPoint point = objectPoints[i];
+                if (point.type != StageObjectPointType.Entry || point.cell != cell)
+                    continue;
+
+                fromObjectPoint = point.targetStageId;
+                break;
+            }
+
+            if (!string.IsNullOrWhiteSpace(fromObjectPoint))
+                return fromObjectPoint.Trim();
+
+            if (stageCatalog != null)
+            {
+                string previousStageId = stageCatalog.GetPreviousStageId(stageDefinition.StageId);
+                if (!string.IsNullOrWhiteSpace(previousStageId))
+                    return previousStageId;
+            }
+
+            return string.Empty;
         }
 
         private string GetOutTargetStageId(Vector2Int cell)
@@ -2734,6 +5635,7 @@ namespace World
             Vector3 pos = CellToWorld(cell);
             pos.y = GetCellTopY(cell) + markerYOffset;
             GameObject marker = InstantiateMarker(savePointPrefab, PrimitiveType.Sphere, pos, new Vector3(0.6f, 0.6f, 0.6f));
+            if (marker == null) return;
             marker.name = $"SavePoint_{index}_{cell.x}_{cell.y}";
             ApplyCatalogMarkerVisual(marker, false);
             EnsureTriggerVolume(marker, 1.25f);
@@ -2751,6 +5653,7 @@ namespace World
             Vector3 pos = CellToWorld(cell);
             pos.y = GetCellTopY(cell) + markerYOffset;
             GameObject marker = InstantiateMarker(sideEntrancePrefab, PrimitiveType.Cylinder, pos, new Vector3(0.8f, 0.9f, 0.8f));
+            if (marker == null) return;
             marker.name = $"SideEntrance_{index}_{cell.x}_{cell.y}";
             ApplyCatalogMarkerVisual(marker, true);
             EnsureTriggerVolume(marker, 1.4f);
@@ -2760,9 +5663,234 @@ namespace World
                 portal = marker.AddComponent<StagePortal>();
 
             _sideEntranceTargets.TryGetValue(cell, out string targetStageId);
-            portal.Configure(targetStageId);
+            portal.Configure(targetStageId, GetPortalLinkId(StageObjectPointType.DungeonPoint, cell), StagePortalRole.Side, false, true, false);
 
             _markers.Add(marker);
+        }
+
+        public bool TryGetPortalArrivalWorldPosition(string sourceStageId, string portalLinkId, StagePortalRole sourcePortalRole, out Vector3 worldPosition)
+        {
+            worldPosition = Vector3.zero;
+            if (stageDefinition == null)
+                return false;
+
+            StageObjectPointType desiredType = ResolveArrivalPointType(sourcePortalRole);
+            if (TryFindPortalArrivalCell(sourceStageId, portalLinkId, desiredType, out Vector2Int targetCell) &&
+                TryGetSafePortalArrivalWorldPosition(targetCell, out worldPosition))
+            {
+                return true;
+            }
+
+            if (TryGetImplicitPortalArrivalCell(sourceStageId, desiredType, out targetCell) &&
+                TryGetSafePortalArrivalWorldPosition(targetCell, out worldPosition))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        private StageObjectPointType ResolveArrivalPointType(StagePortalRole sourcePortalRole)
+        {
+            switch (sourcePortalRole)
+            {
+                case StagePortalRole.Out:
+                    return StageObjectPointType.Entry;
+                case StagePortalRole.Entry:
+                    return StageObjectPointType.Out;
+                case StagePortalRole.Side:
+                    return StageObjectPointType.DungeonPoint;
+                case StagePortalRole.Waypoint:
+                    return StageObjectPointType.SavePoint;
+                default:
+                    return StageObjectPointType.Entry;
+            }
+        }
+
+        private bool TryFindPortalArrivalCell(string sourceStageId, string portalLinkId, StageObjectPointType desiredType, out Vector2Int cell)
+        {
+            cell = default;
+            IReadOnlyList<StageObjectPoint> objectPoints = stageDefinition.ObjectPoints;
+            if (objectPoints == null || objectPoints.Count == 0)
+                return false;
+
+            string normalizedSourceStageId = string.IsNullOrWhiteSpace(sourceStageId) ? string.Empty : sourceStageId.Trim();
+            string normalizedLinkId = string.IsNullOrWhiteSpace(portalLinkId) ? string.Empty : portalLinkId.Trim();
+
+            if (!string.IsNullOrWhiteSpace(normalizedLinkId))
+            {
+                for (int i = 0; i < objectPoints.Count; i++)
+                {
+                    StageObjectPoint point = objectPoints[i];
+                    if (point.type != desiredType)
+                        continue;
+                    if (!string.Equals(GetPortalLinkId(point.type, point.cell), normalizedLinkId, StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    if (!PortalPointTargetsStage(point, normalizedSourceStageId))
+                        continue;
+
+                    cell = point.cell;
+                    return true;
+                }
+            }
+
+            for (int i = 0; i < objectPoints.Count; i++)
+            {
+                StageObjectPoint point = objectPoints[i];
+                if (point.type != desiredType)
+                    continue;
+                if (!PortalPointTargetsStage(point, normalizedSourceStageId))
+                    continue;
+
+                cell = point.cell;
+                return true;
+            }
+
+            return false;
+        }
+
+        private bool TryGetSafePortalArrivalWorldPosition(Vector2Int portalCell, out Vector3 worldPosition)
+        {
+            const int minDistanceFromPortalCells = 2;
+            const int maxSearchRadiusCells = 4;
+
+            worldPosition = Vector3.zero;
+            RectInt mapBounds = stageDefinition.GetMapBounds();
+
+            for (int radius = minDistanceFromPortalCells; radius <= maxSearchRadiusCells; radius++)
+            {
+                for (int x = -radius; x <= radius; x++)
+                {
+                    for (int y = -radius; y <= radius; y++)
+                    {
+                        if (Mathf.Max(Mathf.Abs(x), Mathf.Abs(y)) != radius)
+                            continue;
+
+                        Vector2Int candidate = portalCell + new Vector2Int(x, y);
+                        if (!ContainsCell(mapBounds, candidate))
+                            continue;
+                        if (!IsRoadCell(candidate))
+                            continue;
+                        if (TryGetGameplaySurfacePosition(candidate, out worldPosition))
+                            return true;
+                    }
+                }
+            }
+
+            return TryGetGameplaySurfacePosition(portalCell, out worldPosition);
+        }
+
+        private bool TryGetImplicitPortalArrivalCell(string sourceStageId, StageObjectPointType desiredType, out Vector2Int cell)
+        {
+            cell = default;
+            if (stageDefinition == null || string.IsNullOrWhiteSpace(sourceStageId))
+                return false;
+
+            switch (desiredType)
+            {
+                case StageObjectPointType.Entry:
+                    if (string.Equals(GetEntranceTargetStageId(stageDefinition.EntranceCell), sourceStageId, StringComparison.OrdinalIgnoreCase))
+                    {
+                        cell = stageDefinition.EntranceCell;
+                        return true;
+                    }
+                    break;
+                case StageObjectPointType.Out:
+                    if (string.Equals(GetOutTargetStageId(stageDefinition.ExitCell), sourceStageId, StringComparison.OrdinalIgnoreCase))
+                    {
+                        cell = stageDefinition.ExitCell;
+                        return true;
+                    }
+                    break;
+                case StageObjectPointType.SavePoint:
+                    if (_savePointCells.Count > 0)
+                    {
+                        cell = _savePointCells[0];
+                        return true;
+                    }
+                    break;
+            }
+
+            return false;
+        }
+
+        private bool PortalPointTargetsStage(StageObjectPoint point, string sourceStageId)
+        {
+            if (string.IsNullOrWhiteSpace(sourceStageId))
+                return false;
+
+            string pointTargetStageId = ResolvePortalTargetStageId(point.type, point.cell);
+            return string.Equals(pointTargetStageId, sourceStageId, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private string ResolvePortalTargetStageId(StageObjectPointType type, Vector2Int cell)
+        {
+            switch (type)
+            {
+                case StageObjectPointType.Entry:
+                    return GetEntranceTargetStageId(cell);
+                case StageObjectPointType.Out:
+                    return GetOutTargetStageId(cell);
+                case StageObjectPointType.DungeonPoint:
+                    return ResolveSideEntranceTargetStageId(ResolveSideEntranceIndex(cell), GetObjectPointTargetStageId(type, cell));
+                default:
+                    return GetObjectPointTargetStageId(type, cell);
+            }
+        }
+
+        private string GetObjectPointTargetStageId(StageObjectPointType type, Vector2Int cell)
+        {
+            if (stageDefinition == null)
+                return string.Empty;
+
+            IReadOnlyList<StageObjectPoint> objectPoints = stageDefinition.ObjectPoints;
+            for (int i = 0; i < objectPoints.Count; i++)
+            {
+                StageObjectPoint point = objectPoints[i];
+                if (point.type != type || point.cell != cell)
+                    continue;
+
+                return string.IsNullOrWhiteSpace(point.targetStageId) ? string.Empty : point.targetStageId.Trim();
+            }
+
+            return string.Empty;
+        }
+
+        private string GetPortalLinkId(StageObjectPointType type, Vector2Int cell)
+        {
+            if (stageDefinition == null)
+                return string.Empty;
+
+            IReadOnlyList<StageObjectPoint> objectPoints = stageDefinition.ObjectPoints;
+            for (int i = 0; i < objectPoints.Count; i++)
+            {
+                StageObjectPoint point = objectPoints[i];
+                if (point.type != type || point.cell != cell)
+                    continue;
+
+                return string.IsNullOrWhiteSpace(point.note) ? string.Empty : point.note.Trim();
+            }
+
+            return string.Empty;
+        }
+
+        private int ResolveSideEntranceIndex(Vector2Int cell)
+        {
+            int matchedIndex = 0;
+            IReadOnlyList<StageObjectPoint> objectPoints = stageDefinition.ObjectPoints;
+            for (int i = 0; i < objectPoints.Count; i++)
+            {
+                StageObjectPoint point = objectPoints[i];
+                if (point.type != StageObjectPointType.DungeonPoint)
+                    continue;
+
+                if (point.cell == cell)
+                    return matchedIndex;
+
+                matchedIndex++;
+            }
+
+            return -1;
         }
 
         private void ApplyCatalogMarkerVisual(GameObject marker, bool isPortalMarker)
@@ -2791,13 +5919,16 @@ namespace World
             if (!enabled || visualAsset == null)
                 return;
 
+            bool useGroundPlacement = !isPortalMarker;
+            float visualLocalYOffset = useGroundPlacement ? yOffset - markerYOffset + 0.02f : yOffset;
+
             Transform visualRoot = null;
             if (visualAsset is GameObject modelAsset)
-                visualRoot = CreateMarkerModelVisual(marker.transform, modelAsset, visualScale, yOffset);
+                visualRoot = CreateMarkerModelVisual(marker.transform, modelAsset, visualScale, useGroundPlacement ? visualLocalYOffset : yOffset);
             else if (visualAsset is Texture2D texture)
-                visualRoot = CreateMarkerImageVisual(marker.transform, texture, visualScale, yOffset);
+                visualRoot = CreateMarkerImageVisual(marker.transform, texture, visualScale, visualLocalYOffset, !useGroundPlacement);
             else if (visualAsset is Sprite sprite)
-                visualRoot = CreateMarkerSpriteVisual(marker.transform, sprite, visualScale, yOffset);
+                visualRoot = CreateMarkerSpriteVisual(marker.transform, sprite, visualScale, visualLocalYOffset, !useGroundPlacement);
 
             if (visualRoot != null && settings.hideBaseMarkerRendererWhenOverridden)
                 HideBaseMarkerRenderers(marker.transform, visualRoot);
@@ -2817,7 +5948,7 @@ namespace World
             return visual.transform;
         }
 
-        private static Transform CreateMarkerImageVisual(Transform markerRoot, Texture2D texture, Vector3 visualScale, float yOffset)
+        private static Transform CreateMarkerImageVisual(Transform markerRoot, Texture2D texture, Vector3 visualScale, float yOffset, bool billboard)
         {
             if (markerRoot == null || texture == null)
                 return null;
@@ -2826,14 +5957,14 @@ namespace World
             quad.name = "CatalogVisual_Image";
             quad.transform.SetParent(markerRoot, false);
             quad.transform.localPosition = new Vector3(0f, yOffset, 0f);
-            quad.transform.localRotation = Quaternion.identity;
+            quad.transform.localRotation = billboard ? Quaternion.identity : Quaternion.LookRotation(Vector3.up, Vector3.forward);
             quad.transform.localScale = visualScale == Vector3.zero ? Vector3.one : visualScale;
 
             Collider collider = quad.GetComponent<Collider>();
             if (collider != null)
                 Destroy(collider);
 
-            if (quad.GetComponent<WorldBillboard>() == null)
+            if (billboard && quad.GetComponent<WorldBillboard>() == null)
                 quad.AddComponent<WorldBillboard>();
 
             Renderer renderer = quad.GetComponent<Renderer>();
@@ -2856,7 +5987,7 @@ namespace World
             return quad.transform;
         }
 
-        private static Transform CreateMarkerSpriteVisual(Transform markerRoot, Sprite sprite, Vector3 visualScale, float yOffset)
+        private static Transform CreateMarkerSpriteVisual(Transform markerRoot, Sprite sprite, Vector3 visualScale, float yOffset, bool billboard)
         {
             if (markerRoot == null || sprite == null)
                 return null;
@@ -2864,7 +5995,7 @@ namespace World
             GameObject go = new GameObject("CatalogVisual_Sprite");
             go.transform.SetParent(markerRoot, false);
             go.transform.localPosition = new Vector3(0f, yOffset, 0f);
-            go.transform.localRotation = Quaternion.identity;
+            go.transform.localRotation = billboard ? Quaternion.identity : Quaternion.LookRotation(Vector3.up, Vector3.forward);
             go.transform.localScale = visualScale == Vector3.zero ? Vector3.one : visualScale;
 
             SpriteRenderer spriteRenderer = go.AddComponent<SpriteRenderer>();
@@ -2872,10 +6003,129 @@ namespace World
             spriteRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             spriteRenderer.receiveShadows = false;
 
-            if (go.GetComponent<WorldBillboard>() == null)
+            if (billboard && go.GetComponent<WorldBillboard>() == null)
                 go.AddComponent<WorldBillboard>();
 
             return go.transform;
+        }
+
+        private void CreateStageTransitionCorridor(Vector2Int cell, bool isEntrance)
+        {
+            if (_markerRoot == null || !TryGetTransitionDirection(cell, isEntrance, out Vector2Int direction))
+                return;
+
+            Vector3 basePosition = CellToWorld(cell);
+            basePosition.y = GetCellTopY(cell);
+
+            GameObject corridorRoot = new GameObject(isEntrance ? $"EntranceCorridor_{cell.x}_{cell.y}" : $"ExitCorridor_{cell.x}_{cell.y}");
+            corridorRoot.transform.SetParent(_markerRoot, false);
+            corridorRoot.transform.position = basePosition;
+            corridorRoot.transform.rotation = Quaternion.LookRotation(new Vector3(direction.x, 0f, direction.y), Vector3.up);
+
+            float corridorWidth = tileSize * 1.9f;
+            float corridorLength = tileSize * 3.4f;
+            float corridorFloorHeight = Mathf.Max(0.06f, floorThickness * 0.35f);
+            float corridorWallHeight = Mathf.Max(1.8f, wallHeight * 0.9f);
+            float corridorWallThickness = Mathf.Max(0.12f, tileSize * 0.14f);
+            float corridorArchHeight = Mathf.Max(0.16f, floorThickness * 0.8f);
+            Material corridorFloorMaterial = ResolveTileMaterial(cell, false);
+            Material corridorWallMaterial = ResolveTileMaterial(cell, true) ?? corridorFloorMaterial;
+
+            CreateCorridorPiece(
+                corridorRoot.transform,
+                "Floor",
+                new Vector3(0f, corridorFloorHeight * 0.5f, tileSize * 0.65f),
+                new Vector3(corridorWidth, corridorFloorHeight, corridorLength),
+                corridorFloorMaterial);
+            CreateCorridorPiece(
+                corridorRoot.transform,
+                "Wall_Left",
+                new Vector3(-(corridorWidth * 0.5f + corridorWallThickness * 0.5f), corridorWallHeight * 0.5f, tileSize * 0.65f),
+                new Vector3(corridorWallThickness, corridorWallHeight, corridorLength),
+                corridorWallMaterial);
+            CreateCorridorPiece(
+                corridorRoot.transform,
+                "Wall_Right",
+                new Vector3(corridorWidth * 0.5f + corridorWallThickness * 0.5f, corridorWallHeight * 0.5f, tileSize * 0.65f),
+                new Vector3(corridorWallThickness, corridorWallHeight, corridorLength),
+                corridorWallMaterial);
+            CreateCorridorPiece(
+                corridorRoot.transform,
+                "Arch",
+                new Vector3(0f, corridorWallHeight + corridorArchHeight * 0.5f, tileSize * 0.65f),
+                new Vector3(corridorWidth + corridorWallThickness * 2f, corridorArchHeight, corridorWallThickness),
+                corridorWallMaterial);
+
+            _markers.Add(corridorRoot);
+        }
+
+        private bool TryGetTransitionDirection(Vector2Int cell, bool isEntrance, out Vector2Int direction)
+        {
+            direction = Vector2Int.zero;
+
+            for (int i = 0; i < _mainPath.Count; i++)
+            {
+                if (_mainPath[i] != cell)
+                    continue;
+
+                if (isEntrance && i < _mainPath.Count - 1)
+                {
+                    direction = ToCardinalDirection(_mainPath[i + 1] - _mainPath[i]);
+                    return direction != Vector2Int.zero;
+                }
+
+                if (!isEntrance && i > 0)
+                {
+                    direction = ToCardinalDirection(_mainPath[i] - _mainPath[i - 1]);
+                    return direction != Vector2Int.zero;
+                }
+            }
+
+            Vector2Int[] candidates =
+            {
+                Vector2Int.up,
+                Vector2Int.right,
+                Vector2Int.down,
+                Vector2Int.left
+            };
+
+            for (int i = 0; i < candidates.Length; i++)
+            {
+                if (!IsMiniMapRoadCell(cell + candidates[i]))
+                    continue;
+
+                direction = candidates[i];
+                return true;
+            }
+
+            return false;
+        }
+
+        private static Vector2Int ToCardinalDirection(Vector2Int delta)
+        {
+            if (delta == Vector2Int.zero)
+                return Vector2Int.zero;
+
+            if (Mathf.Abs(delta.x) >= Mathf.Abs(delta.y))
+                return new Vector2Int(Mathf.Clamp(delta.x, -1, 1), 0);
+
+            return new Vector2Int(0, Mathf.Clamp(delta.y, -1, 1));
+        }
+
+        private static void CreateCorridorPiece(Transform parent, string name, Vector3 localPosition, Vector3 localScale, Material material)
+        {
+            GameObject piece = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            piece.name = name;
+            piece.transform.SetParent(parent, false);
+            piece.transform.localPosition = localPosition;
+            piece.transform.localRotation = Quaternion.identity;
+            piece.transform.localScale = localScale;
+
+            Collider collider = piece.GetComponent<Collider>();
+            if (collider != null)
+                Destroy(collider);
+
+            TryApplyMaterial(piece, material);
         }
 
         private static Shader ResolveImageMarkerShader()
@@ -2937,6 +6187,7 @@ namespace World
             Vector3 pos = CellToWorld(cell);
             pos.y = GetCellTopY(cell) + markerYOffset;
             GameObject marker = InstantiateMarker(enemyRespawnMarkerPrefab, PrimitiveType.Cube, pos, new Vector3(0.45f, 0.45f, 0.45f));
+            if (marker == null) return;
             marker.name = $"Respawn_{index}_{point.enemyId}_{point.maxAlive}_{cell.x}_{cell.y}";
             _markers.Add(marker);
         }
@@ -2946,7 +6197,23 @@ namespace World
             Vector2Int cell = point.cell;
             Vector3 pos = CellToWorld(cell);
             pos.y = GetCellTopY(cell) + markerYOffset;
-            GameObject marker = InstantiateMarker(itemChestPrefab, PrimitiveType.Cube, pos, new Vector3(0.65f, 0.5f, 0.65f));
+
+            GameObject marker;
+            if (TryResolveObjectPrefab(StageObjectPointType.GoldBox, point.chestId, out StageNamedPrefabEntry entry) &&
+                entry != null &&
+                entry.prefab != null)
+            {
+                Vector3 worldPos = pos + entry.offset;
+                Quaternion rot = Quaternion.Euler(entry.rotationEuler);
+                marker = Instantiate(entry.prefab, worldPos, rot, _markerRoot);
+                marker.transform.localScale = entry.scale == Vector3.zero ? Vector3.one : entry.scale;
+            }
+            else
+            {
+                marker = InstantiateMarker(itemChestPrefab, PrimitiveType.Cube, pos, new Vector3(0.65f, 0.5f, 0.65f));
+            }
+
+            if (marker == null) return;
             marker.name = $"ItemChest_{index}_{point.chestId}_{cell.x}_{cell.y}";
             EnsureTriggerVolume(marker, 1.1f);
 
@@ -2956,6 +6223,58 @@ namespace World
             chest.Configure(stageDefinition != null ? stageDefinition.StageId : string.Empty, cell, point.chestId, chestLootCatalog);
 
             _markers.Add(marker);
+        }
+
+        private void CreateItemPickupMarker(ItemPickupRuntimeData point, int index)
+        {
+            if (string.IsNullOrWhiteSpace(point.itemId))
+                return;
+
+            Vector2Int cell = point.cell;
+            Vector3 pos = CellToWorld(cell);
+            pos.y = GetCellTopY(cell) + markerYOffset;
+
+            string stateKey = point.persistPickupState ? BuildItemPickupStateKey(point, index) : string.Empty;
+            if (!string.IsNullOrWhiteSpace(stateKey) && PlayerPrefs.GetInt(stateKey, 0) == 1)
+                return;
+
+            WorldItemTextPickup pickup = WorldItemTextPickup.Spawn(
+                pos,
+                point.itemId,
+                Mathf.Max(1, point.quantity),
+                point.displayName,
+                ResolveWorldPickupItemCatalog(),
+                stateKey);
+
+            if (pickup == null)
+                return;
+
+            pickup.name = $"ItemPickup_{index}_{point.itemId}_{cell.x}_{cell.y}";
+            if (_markerRoot != null)
+                pickup.transform.SetParent(_markerRoot, true);
+            _markers.Add(pickup.gameObject);
+        }
+
+        private string BuildItemPickupStateKey(ItemPickupRuntimeData point, int index)
+        {
+            string stageId = stageDefinition != null && !string.IsNullOrWhiteSpace(stageDefinition.StageId)
+                ? stageDefinition.StageId.Trim()
+                : "stage";
+            string pickupId = !string.IsNullOrWhiteSpace(point.pickupId)
+                ? point.pickupId.Trim()
+                : $"{point.itemId}_{point.cell.x}_{point.cell.y}_{index}";
+            return $"SAMSARA.ItemPickup.Collected.{stageId}.{pickupId}";
+        }
+
+        private ItemCatalog ResolveWorldPickupItemCatalog()
+        {
+            PlayerInventoryRuntime inventoryRuntime = null;
+            if (player != null)
+                inventoryRuntime = player.GetComponentInChildren<PlayerInventoryRuntime>(true);
+            if (inventoryRuntime == null)
+                inventoryRuntime = FindFirstObjectByType<PlayerInventoryRuntime>();
+
+            return inventoryRuntime != null ? inventoryRuntime.ItemCatalog : null;
         }
 
         private GameObject InstantiateMarker(GameObject prefab, PrimitiveType fallbackPrimitive, Vector3 worldPosition, Vector3 worldScale)
@@ -2968,8 +6287,9 @@ namespace World
             else
             {
                 marker = GameObject.CreatePrimitive(fallbackPrimitive);
-                marker.transform.SetParent(_markerRoot, true);
+                marker.transform.SetParent(_markerRoot, false);
                 marker.transform.position = worldPosition;
+                marker.transform.rotation = Quaternion.identity;
             }
 
             marker.transform.localScale = worldScale;
@@ -2978,14 +6298,23 @@ namespace World
 
         private static void EnsureTriggerVolume(GameObject target, float radius)
         {
-            Collider col = target.GetComponent<Collider>();
-            if (col == null)
-                col = target.AddComponent<SphereCollider>();
+            const string triggerVolumeName = "__PortalTriggerVolume";
+            Transform existing = target.transform.Find(triggerVolumeName);
+            GameObject volume = existing != null ? existing.gameObject : new GameObject(triggerVolumeName);
+            if (existing == null)
+                volume.transform.SetParent(target.transform, false);
 
-            if (col is SphereCollider sphere)
-                sphere.radius = radius;
+            volume.transform.localPosition = Vector3.zero;
+            volume.transform.localRotation = Quaternion.identity;
+            volume.transform.localScale = Vector3.one;
 
-            col.isTrigger = true;
+            SphereCollider sphere = volume.GetComponent<SphereCollider>();
+            if (sphere == null)
+                sphere = volume.AddComponent<SphereCollider>();
+
+            sphere.radius = radius;
+            sphere.isTrigger = true;
+            sphere.enabled = true;
 
             Rigidbody rb = target.GetComponent<Rigidbody>();
             if (rb == null)
@@ -3167,6 +6496,12 @@ namespace World
                 h = AppendHash(h, stage.RoutePaddingCells);
                 h = AppendHash(h, stage.OverlapJunctionCount);
                 h = AppendHash(h, Mathf.RoundToInt(stage.RouteRandomness * 1000f));
+                h = AppendHash(h, stage.DefaultRoadTileId);
+                h = AppendHash(h, stage.MainRouteTileId);
+                h = AppendHash(h, stage.DefaultWallTileId);
+                h = AppendHash(h, stage.DefaultGroundMaterialOverride != null ? stage.DefaultGroundMaterialOverride.GetInstanceID() : 0);
+                h = AppendHash(h, stage.MainRouteMaterialOverride != null ? stage.MainRouteMaterialOverride.GetInstanceID() : 0);
+                h = AppendHash(h, stage.DefaultWallMaterialOverride != null ? stage.DefaultWallMaterialOverride.GetInstanceID() : 0);
 
                 h = AppendHash(h, stage.FieldArenaCount);
                 h = AppendHash(h, stage.FieldArenaSize.x);
@@ -3198,6 +6533,14 @@ namespace World
                 h = AppendHash(h, Mathf.RoundToInt(stage.HeightMinValue * 100f));
                 h = AppendHash(h, Mathf.RoundToInt(stage.HeightMaxValue * 100f));
                 h = AppendHash(h, Mathf.RoundToInt(stage.HeightChangeChance * 1000f));
+                h = AppendHash(h, stage.UseSurfaceRelief ? 1 : 0);
+                h = AppendHash(h, Mathf.RoundToInt(stage.SurfaceReliefAmplitude * 1000f));
+                h = AppendHash(h, Mathf.RoundToInt(stage.SurfaceReliefNoiseScale * 1000f));
+                h = AppendHash(h, stage.BakeNavMesh ? 1 : 0);
+                h = AppendHash(h, Mathf.RoundToInt(stage.NavMeshAgentRadius * 1000f));
+                h = AppendHash(h, Mathf.RoundToInt(stage.NavMeshAgentHeight * 1000f));
+                h = AppendHash(h, Mathf.RoundToInt(stage.NavMeshMaxSlope * 1000f));
+                h = AppendHash(h, Mathf.RoundToInt(stage.NavMeshStepHeight * 1000f));
 
                 h = AppendHash(h, Mathf.RoundToInt(stage.BaseWallChance * 1000f));
                 h = AppendHash(h, Mathf.RoundToInt(stage.MaxAdditionalWallChance * 1000f));
@@ -3236,6 +6579,7 @@ namespace World
                     h = AppendHash(h, rule.ruleName);
                     h = AppendHash(h, rule.prefabFolder);
                     h = AppendHash(h, rule.objectCount);
+                    h = AppendHash(h, Mathf.RoundToInt(rule.coverageRatio * 1000f));
                     h = AppendHash(h, rule.minSpacing);
                     h = AppendHash(h, rule.edgePadding);
                     h = AppendHash(h, rule.allowOnRoad ? 1 : 0);
@@ -3308,6 +6652,9 @@ namespace World
                     h = AppendHash(h, Mathf.RoundToInt(p.scale.x * 100f));
                     h = AppendHash(h, Mathf.RoundToInt(p.scale.y * 100f));
                     h = AppendHash(h, Mathf.RoundToInt(p.scale.z * 100f));
+                    h = AppendHash(h, p.blocksNavigation ? 1 : 0);
+                    h = AppendHash(h, p.autoGenerated ? 1 : 0);
+                    h = AppendHash(h, p.sourceRuleName);
                 }
 
                 IReadOnlyList<Vector2Int> manualRespawnCells = stage.ManualRespawnPointCells;
@@ -3336,7 +6683,7 @@ namespace World
                 {
                     StageMonsterSpawnEntry entry = stageMonsters[i];
                     h = AppendHash(h, entry.enemyId);
-                    h = AppendHash(h, entry.monsterPrefab != null ? entry.monsterPrefab.GetInstanceID() : 0);
+                    h = AppendHash(h, ResolveRuntimeMonsterBindingHash(stage, entry.enemyId));
                     h = AppendHash(h, entry.enabled ? 1 : 0);
                     h = AppendHash(h, Mathf.RoundToInt(entry.spawnScale.x * 100f));
                     h = AppendHash(h, Mathf.RoundToInt(entry.spawnScale.y * 100f));
@@ -3356,6 +6703,20 @@ namespace World
                     h = AppendHash(h, s.cell.x);
                     h = AppendHash(h, s.cell.y);
                     h = AppendHash(h, s.chestId);
+                }
+
+                IReadOnlyList<StageItemPickupSetting> manualPickupSettings = stage.ManualItemPickupSettings;
+                h = AppendHash(h, manualPickupSettings.Count);
+                for (int i = 0; i < manualPickupSettings.Count; i++)
+                {
+                    StageItemPickupSetting s = manualPickupSettings[i];
+                    h = AppendHash(h, s.cell.x);
+                    h = AppendHash(h, s.cell.y);
+                    h = AppendHash(h, s.pickupId);
+                    h = AppendHash(h, s.itemId);
+                    h = AppendHash(h, s.quantity);
+                    h = AppendHash(h, s.displayName);
+                    h = AppendHash(h, s.persistPickupState ? 1 : 0);
                 }
 
                 IReadOnlyList<string> sideTargets = stage.SideEntranceTargetStageIds;
@@ -3380,6 +6741,38 @@ namespace World
             unchecked
             {
                 return (current * 31) + (value != null ? value.GetHashCode() : 0);
+            }
+        }
+
+        private static int BuildStableStageSeed(StageDefinition stage)
+        {
+            unchecked
+            {
+                int h = 5381;
+                string stageKey = stage != null && !string.IsNullOrWhiteSpace(stage.StageId)
+                    ? stage.StageId.Trim()
+                    : stage != null ? stage.name : "stage";
+                for (int i = 0; i < stageKey.Length; i++)
+                    h = ((h << 5) + h) ^ stageKey[i];
+
+                h = AppendHash(h, stage != null ? stage.MapWidth : 0);
+                h = AppendHash(h, stage != null ? stage.MapHeight : 0);
+                if (h == 0)
+                    h = 1337;
+                return h;
+            }
+        }
+
+        private static int BuildSessionSeed(string stageKey)
+        {
+            unchecked
+            {
+                int h = 486187739;
+                h = AppendHash(h, stageKey);
+                h = AppendHash(h, Environment.TickCount);
+                if (h == 0)
+                    h = 1337;
+                return h;
             }
         }
 

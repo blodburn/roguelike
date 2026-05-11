@@ -13,11 +13,12 @@ MonoBehaviour:
   m_Name: Stage_Canyon_02
   m_EditorClassIdentifier: Assembly-CSharp::World.StageDefinition
   stageId: R1_S2
-  displayName: Canyon 02
+  displayName: "1-2 \uB5A0\uB3C4\uB294 \uC2DC\uCCB4\uC758 \uB9C8\uC744"
   mapArchetype: 0
   mapWidth: 48
   mapHeight: 48
   backgroundTexture: {fileID: 0}
+  bgmAsset: {fileID: 0}
   tilePaletteCatalog: {fileID: 0}
   objectPrefabCatalog: {fileID: 0}
   seed: 9041
@@ -39,13 +40,20 @@ MonoBehaviour:
   fieldArenaSpacing: 4
   fieldExtraConnections: 1
   dungeonExtraCorridors: 1
+  chunkCatalog: {fileID: 0}
+  chunkCountMin: 8
+  chunkCountMax: 15
+  chunkCorridorWidth: 2
+  chunkSpacing: 1
+  chunkExtraLoops: 1
+  premadeSkipWallGeneration: 1
   savePointCount: 1
   sideEntranceCount: 1
   minSpecialPointSpacing: 8
-  fallbackSideEntranceTargetStageId: stage_01
+  fallbackSideEntranceTargetStageId: R1_S1
   sideEntranceTargetStageIds:
-  - stage_01
-  completionNextStageId: 
+  - R1_S1
+  completionNextStageId: R1_S3
   useAutoRespawnPoints: 1
   autoRespawnPointCount: 2
   minRespawnPointSpacing: 9
@@ -64,6 +72,11 @@ MonoBehaviour:
     monsterPrefab: {fileID: 4602249506009019460, guid: 296824cf8ec334b15be4aa11735a4202, type: 3}
     spawnScale: {x: 1, y: 1, z: 1}
     enabled: 1
+    preplacedCount: 0
+    preplacedPatrolRadius: 3.5
+    autoRespawnPointCount: 0
+    respawnMaxAlive: 4
+    respawnRadius: 0
   useAutoItemChests: 1
   autoItemChestCount: 2
   minItemChestSpacing: 8
@@ -85,6 +98,18 @@ MonoBehaviour:
   heightMinValue: 1
   heightMaxValue: 1
   heightChangeChance: 0.22
+  useSurfaceRelief: 1
+  surfaceReliefAmplitude: 0.12
+  surfaceReliefNoiseScale: 0.6
+  useSingleChunkTerrain: 0
+  terrainSubdivisionsPerCell: 4
+  terrainMaterial: {fileID: 0}
+  blockedAreaMaterial: {fileID: 0}
+  bakeNavMesh: 1
+  navMeshAgentRadius: 0.35
+  navMeshAgentHeight: 2
+  navMeshMaxSlope: 45
+  navMeshStepHeight: 0.4
   baseWallChance: 0.3
   maxAdditionalWallChance: 0.3
   noiseScale: 0.08
@@ -128,8 +153,26 @@ MonoBehaviour:
     mode: 2
     tileId: wall_basic
   defaultRoadTileId: road_basic
+  mainRouteTileId: road_basic
   defaultWallTileId: wall_basic
+  defaultGroundMaterialOverride: {fileID: 0}
+  mainRouteMaterialOverride: {fileID: 0}
+  defaultWallMaterialOverride: {fileID: 0}
   objectPoints: []
   buildingPlacements: []
+  storyNpcCatalog: {fileID: 0}
+  storyScenes: []
+  useAutoTreePlacements: 0
+  hideBlockedTileVisuals: 0
+  autoObjectRules: []
+  autoTreePrefabFolder: Assets/Dry_Trees/Prefab
+  autoTreePrefabs: []
+  autoTreeCount: 80
+  minTreeSpacing: 2
+  autoTreeEdgePadding: 2
+  allowTreesOnRoad: 0
+  autoTreeYOffset: 0
+  randomizeTreeYaw: 1
+  autoTreeScaleRange: {x: 0.9, y: 1.2}
   editorCenterCell: {x: 0, y: 0}
   editorPreviewRadius: 18
